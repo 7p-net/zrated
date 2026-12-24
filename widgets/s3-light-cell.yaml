@@ -17,7 +17,7 @@ lvgl:
                   widgets:
                     - button:
                         id: lc_${room}_${n}
-                        width: 84
+                        width: 78
                         height: 88
                         styles: st_key
                         scrollable: false

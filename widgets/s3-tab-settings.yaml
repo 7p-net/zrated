@@ -127,6 +127,7 @@ lvgl:
                     flex_flow: ROW
                     flex_align_main: END
                     flex_align_cross: CENTER
+                    flex_align_track: CENTER
                     pad_column: 8
                   widgets:
                     - obj:
@@ -164,6 +165,7 @@ lvgl:
                     flex_flow: ROW
                     flex_align_main: END
                     flex_align_cross: CENTER
+                    flex_align_track: CENTER
                     pad_column: 8
                   widgets:
                     - obj:
@@ -224,6 +226,7 @@ lvgl:
                     flex_flow: ROW
                     flex_align_main: CENTER
                     flex_align_cross: CENTER
+                    flex_align_track: CENTER
                     pad_column: 8
                   widgets:
                     - label:

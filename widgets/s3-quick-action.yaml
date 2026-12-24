@@ -1,0 +1,30 @@
+# =============================================================================
+#  widgets/s3-quick-action.yaml  -  Home quick button: one tap runs an action
+#  For a scene, script or anything else without an on/off state worth showing.
+#  vars: slot (0..3), action (e.g. scene.turn_on, script.turn_on,
+#        switch.toggle), entity, name, icon, sub (the second line, e.g. Scene)
+# =============================================================================
+
+packages:
+  face: !include {file: s3-quick.yaml, vars: {slot: '${slot}', name: '${name}', icon: "${icon}"}}
+
+lvgl:
+  pages:
+    - id: !extend pg_home
+      widgets:
+        - button:
+            id: !extend qk_${slot}
+            on_click:
+              - homeassistant.action:
+                  action: ${action}
+                  data:
+                    entity_id: ${entity}
+
+esphome:
+  on_boot:
+    - priority: -100
+      then:
+        - script.execute:
+            id: qk_${slot}_paint
+            lit: false
+            txt: ${sub}

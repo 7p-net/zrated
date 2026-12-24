@@ -15,9 +15,9 @@ lvgl:
             widgets:
               - obj:
                   id: lr_${room}
-                  x: ${8 + col * 388}
+                  x: ${10 + col * 412}
                   y: ${8 + row * 100}
-                  width: 380
+                  width: 354
                   height: 92
                   styles: st_plain
                   scrollable: false
@@ -25,11 +25,12 @@ lvgl:
                     type: flex
                     flex_flow: ROW
                     flex_align_cross: CENTER
+                    flex_align_track: CENTER
                     pad_column: 6
                   widgets:
                     - button:
                         id: lg_${room}
-                        width: 110
+                        width: 104
                         height: 88
                         styles: st_key
                         scrollable: false
@@ -75,7 +76,7 @@ script:
           int n = (int) lv_obj_get_child_count(row) - 1, on = 0;
           for (int i = 1; i <= n; i++)
             if (lv_obj_has_state(lv_obj_get_child(row, i), LV_STATE_CHECKED)) on++;
-          char b[16];
+          char b[32];
           if (on == 0) snprintf(b, sizeof(b), "All off");
           else if (on == n) snprintf(b, sizeof(b), "All on");
           else snprintf(b, sizeof(b), "%d of %d on", on, n);

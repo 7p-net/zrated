@@ -25,9 +25,13 @@ lvgl:
                         flex_flow: ROW
                         flex_align_main: CENTER
                         flex_align_cross: CENTER
+                        flex_align_track: CENTER
                         pad_column: 6
                       checked:
                         border_width: 2
+                        bg_opa: 0%
+                      pressed:
+                        bg_opa: 0%
                       on_click:
                         - lvgl.page.show: ${page}
                       widgets:

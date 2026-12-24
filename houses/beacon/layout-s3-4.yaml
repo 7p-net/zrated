@@ -2,12 +2,8 @@
 #  houses/beacon/layout-s3-4.yaml  -  house beacon, 4.3" Waveshare screens
 #  Tabs (left to right): Home | Lights | Shades | Climate | Media | Scenes,
 #  Settings behind the gear. Function-centric: the same on every beacon 4.3"
-#  panel. The only room-specific part is the four Home quick buttons, which
-#  each device file sets with the qk_* substitutions:
-#    qk_light / qk_light_name / qk_light_icon    the room's primary light
-#    qk_cover / qk_cover_name                    the room's shade
-#    qk_fan / qk_fan_name                        the room's ceiling fan
-#  (the fourth is play / pause on the house speaker)
+#  panel. The only room-specific part, the Home quick buttons, is in each
+#  device file.
 # =============================================================================
 
 packages:
@@ -21,12 +17,6 @@ packages:
   tab_media: !include {file: ../../widgets/s3-tab-media.yaml, vars: {idx: 4}}
   tab_scenes: !include {file: ../../widgets/s3-tab-scenes.yaml, vars: {idx: 5}}
   tab_settings: !include ../../widgets/s3-tab-settings.yaml
-
-  # ---- Home quick buttons (2x2 beside the clock)
-  qk_0: !include {file: ../../widgets/s3-quick-light.yaml, vars: {slot: 0, entity: '${qk_light}', name: '${qk_light_name}', icon: '${qk_light_icon}'}}
-  qk_1: !include {file: ../../widgets/s3-quick-cover.yaml, vars: {slot: 1, entity: '${qk_cover}', name: '${qk_cover_name}', icon: "\U000F1A6C"}}
-  qk_2: !include {file: ../../widgets/s3-quick-media.yaml, vars: {slot: 2, entity: '${ent_media_player}', name: Music}}
-  qk_3: !include {file: ../../widgets/s3-quick-fan.yaml, vars: {slot: 3, entity: '${qk_fan}', name: '${qk_fan_name}', icon: "\U000F1797"}}
 
   # ---- Lights: left column Kitchen, Living, Dining, Office; right Bedroom, Bath, Other
   lr_kitchen: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: kitchen, name: Kitchen, icon: "\U000F0290", group: '${ent_kitchen_group}', col: 0, row: 0}}

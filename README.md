@@ -69,7 +69,7 @@ A panel without a speaker leaves out `common/speaker.yaml`. The 4.3" panels have
 - **Idle steps** are each owned by their function file through `lvgl: on_idle:` (lists from several files are joined): dim and screen off in `display-power`, sleep in `screensaver`.
 - **Widgets add themselves to a page** with `id: !extend <page>`, and to a container with `id: !extend <id>` (lights rows and cells into `lights_card`, list rows into their list card).
 - **Tabs add their own button** to the top bar through `platform/p4-tab-button.yaml` (`widgets/s3-tab-page.yaml` on the 4.3").
-- **4.3" Home quick buttons** are the only room-specific part of a 4.3" panel: the device file sets `qk_light`, `qk_cover`, `qk_fan` (and their names); the fourth is play / pause.
+- **4.3" Home quick buttons** are the only room-specific part of a 4.3" panel: they are included in the device file, any kind (`light`, `cover`, `fan`, `media`, `action`) in any of the four slots; `cfg_qk_*` sets their size.
 - **Positions** come from `vars:` and simple arithmetic in substitutions, for example `y: ${34 + row * 70}`.
 - **Data files** (`*-data-*`) are included once per panel, from the layout, never from inside a widget.
 - **Screen size** comes from `cfg_screen_w` / `cfg_screen_h`, set by the platform file, so full-screen overlays in `common/` fit any panel.
@@ -77,7 +77,9 @@ A panel without a speaker leaves out `common/speaker.yaml`. The 4.3" panels have
 ## Rules that keep it working
 
 - New MDI icons must be added to the glyph list of the matching `mdi_*` font in the platform file, or they draw blank.
-- Panels need ESPHome 2026.11 or newer. In lambdas show and hide with `lv_obj_add_flag` / `lv_obj_remove_flag(obj, LV_OBJ_FLAG_HIDDEN)`.
+- Panels need ESPHome 2026.11 or newer. In lambdas show and hide with `lv_obj_set_hidden(obj, bool)` (LVGL 9.6 deprecates the flag functions).
+- A flex container with `flex_align_cross: CENTER` also needs `flex_align_track: CENTER`, or its row sits at the top.
+- A button whose look should not change when checked or pressed sets `bg_opa: 0%` in `checked:` / `pressed:`; otherwise the LVGL theme paints it orange.
 - Lambdas reach a `buttonmatrix` through `id(x)->obj`; other widgets are `lv_obj_t *` directly.
 - Never name a script parameter `on`, `off`, `yes` or `no`: YAML reads them as true/false.
 - No `!secret` anywhere in this repo: ESPHome cannot read secrets inside remote packages.
@@ -90,7 +92,7 @@ A panel without a speaker leaves out `common/speaker.yaml`. The 4.3" panels have
 | `zrated-office-7` | beacon | CrowPanel 7", audio V1 | builds from this repo |
 | `zrated-office-10` | alpha | CrowPanel 10", audio V1 | builds from this repo (not yet flashed) |
 | `zrated-bedroom` (alpha) | alpha | Waveshare 4.3" | planned (S3 core) |
-| `zrated-beacon-office-w4` | beacon | Waveshare 4.3B | first test (was `zrated-office`) |
+| `zrated-beacon-office-w4` | beacon | Waveshare 4.3B | builds from this repo (was `zrated-office`) |
 | `zrated-bedroom` (beacon) | beacon | Waveshare 4.3B | planned (S3 core) |
 
 Until a panel shows "builds from this repo", it keeps using its old repository

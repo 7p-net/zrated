@@ -30,7 +30,7 @@ script:
             if (id(qk_${slot}_s).state != "on") return std::string("Off");
             float b = id(qk_${slot}_b).state;
             if (std::isnan(b)) return std::string("On");
-            char t[16];
+            char t[32];
             snprintf(t, sizeof(t), "On \xC2\xB7 %d%%", (int) roundf(b / 2.55f));
             return std::string(t);
 

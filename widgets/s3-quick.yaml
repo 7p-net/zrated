@@ -1,7 +1,8 @@
 # =============================================================================
-#  widgets/s3-quick.yaml  -  the face of one Home quick button (160x82)
-#  Included by widgets/s3-quick-light / -cover / -media / -fan.yaml, which add
-#  what the button does. Slots 0-3 fill a 2x2 block right of the clock.
+#  widgets/s3-quick.yaml  -  the face of one Home quick button
+#  Included by widgets/s3-quick-light / -cover / -media / -fan / -action.yaml,
+#  which add what the button does. Slots 0-3 fill a 2x2 block right of the
+#  clock; size and position come from cfg_qk_* (platform/s3-core.yaml).
 #  vars: slot (0..3), name, icon (MDI glyph in mdi_26)
 #  Ids: qk_<slot> (button), qk_<slot>_ico, qk_<slot>_st (state text)
 # =============================================================================
@@ -12,10 +13,10 @@ lvgl:
       widgets:
         - button:
             id: qk_${slot}
-            x: ${452 + (slot % 2) * 172}
-            y: ${178 + (slot // 2) * 94}
-            width: 160
-            height: 82
+            x: ${cfg_qk_x + (slot % 2) * (cfg_qk_w + cfg_qk_gap)}
+            y: ${cfg_qk_y + (slot // 2) * (cfg_qk_h + cfg_qk_gap)}
+            width: ${cfg_qk_w}
+            height: ${cfg_qk_h}
             styles: st_key
             scrollable: false
             pressed:
@@ -29,24 +30,24 @@ lvgl:
                   x: 14
                   align: LEFT_MID
                   text: "${icon}"
-                  text_font: mdi_26
+                  text_font: mdi_36
                   text_color: ${c_soft}
               - label:
-                  x: 52
-                  y: 20
-                  width: 100
+                  x: 62
+                  y: ${(cfg_qk_h // 2) - 26}
+                  width: ${cfg_qk_w - 70}
                   long_mode: DOT
                   text: ${name}
-                  text_font: f_16
+                  text_font: f_20
                   text_color: ${c_text}
               - label:
                   id: qk_${slot}_st
-                  x: 52
-                  y: 44
-                  width: 100
+                  x: 62
+                  y: ${(cfg_qk_h // 2) + 2}
+                  width: ${cfg_qk_w - 70}
                   long_mode: DOT
                   text: '--'
-                  text_font: f_14
+                  text_font: f_16
                   text_color: ${c_dim}
 
 script:

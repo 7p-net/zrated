@@ -1,5 +1,5 @@
 # =============================================================================
-#  widgets/s3-scene-button.yaml  -  one button on the Scenes tab (160x82)
+#  widgets/s3-scene-button.yaml  -  one button on the Scenes tab (Home quick-button size)
 #  vars: n (unique number), action (HA action, e.g. scene.turn_on,
 #        script.turn_on, switch.toggle), entity, name, icon (mdi_26)
 # =============================================================================
@@ -13,8 +13,8 @@ lvgl:
             widgets:
               - button:
                   id: sc_${n}
-                  width: 160
-                  height: 82
+                  width: ${cfg_qk_w}
+                  height: ${cfg_qk_h}
                   styles: st_key
                   scrollable: false
                   pressed:
@@ -30,13 +30,13 @@ lvgl:
                         x: 14
                         align: LEFT_MID
                         text: "${icon}"
-                        text_font: mdi_26
+                        text_font: mdi_36
                         text_color: ${c_gold}
                     - label:
-                        x: 52
+                        x: 62
                         align: LEFT_MID
-                        width: 100
+                        width: ${cfg_qk_w - 70}
                         long_mode: WRAP
                         text: ${name}
-                        text_font: f_16
+                        text_font: f_20
                         text_color: ${c_text}
