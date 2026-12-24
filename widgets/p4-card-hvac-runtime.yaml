@@ -1,0 +1,886 @@
+# =============================================================================
+#  widgets/p4-card-hvac-runtime.yaml  -  HVAC runtime, 488x524
+#  Running / off and for how long, today's runtime, a Blower button (tap toggles the
+#  fan speed), today by half hour, and the last 7 days (kept on the panel).
+#  vars: page, x, y.  Substitutions: ent_hvac_running, ent_hvac_runtime_today (hours),
+#  ent_hvac_fan_speed (sensor shown), ent_hvac_fan_switch (toggled)
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend ${page}
+      on_load:
+        - script.execute: hv_rt_render
+      widgets:
+        - obj:
+            x: ${x}
+            y: ${y}
+            width: 488
+            height: 524
+            styles: st_card
+            scrollable: false
+            widgets:
+            - label:
+                x: 12
+                y: 8
+                text: "\U000F051B"
+                text_font: mdi_20
+                text_color: ${c_dim}
+            - label:
+                x: 38
+                y: 10
+                text: RUNTIME
+                text_font: f_14
+                text_color: ${c_dim}
+                text_letter_space: 2
+            - obj:
+                id: rt_dot
+                x: 18
+                y: 51
+                width: 12
+                height: 12
+                styles: st_rule
+                radius: 6
+                bg_color: ${c_off}
+                bg_opa: COVER
+            - label:
+                id: rt_state
+                x: 40
+                y: 45
+                text: '--'
+                text_font: f_20
+                text_color: ${c_text}
+            - label:
+                id: rt_for
+                x: -16
+                y: 50
+                align: TOP_RIGHT
+                text: ''
+                text_font: f_14
+                text_color: ${c_dim}
+            - obj:
+                x: 16
+                y: 84
+                width: 222
+                height: 96
+                styles: st_tile
+                scrollable: false
+                widgets:
+                - label:
+                    x: 12
+                    y: 10
+                    text: Today
+                    text_font: f_14
+                    text_color: ${c_dim}
+                - label:
+                    id: rt_today
+                    x: 12
+                    y: 32
+                    text: '--'
+                    text_font: f_32
+                    text_color: ${c_text}
+            - button:
+                x: 250
+                y: 84
+                width: 222
+                height: 96
+                styles: st_tile
+                pressed:
+                  bg_opa: 16%
+                on_short_click:
+                - homeassistant.action:
+                    action: switch.toggle
+                    data:
+                      entity_id: ${ent_hvac_fan_switch}
+                widgets:
+                - label:
+                    x: 12
+                    y: 10
+                    text: Blower
+                    text_font: f_14
+                    text_color: ${c_dim}
+                - label:
+                    id: rt_blower
+                    x: 12
+                    y: 32
+                    text: '--'
+                    text_font: f_32
+                    text_color: ${c_text}
+                - label:
+                    x: -12
+                    y: 12
+                    align: TOP_RIGHT
+                    text: "\U000F0210"
+                    text_font: mdi_22
+                    text_color: ${c_heat}
+                - label:
+                    x: 12
+                    y: 72
+                    text: Tap to change speed
+                    text_font: f_12
+                    text_color: ${c_dim}
+            - label:
+                x: 16
+                y: 198
+                text: Today, by half hour
+                text_font: f_14
+                text_color: ${c_dim}
+            - obj:
+                id: rt_seg_0
+                x: 16
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_1
+                x: 26
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_2
+                x: 35
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_3
+                x: 44
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_4
+                x: 54
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_5
+                x: 64
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_6
+                x: 73
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_7
+                x: 82
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_8
+                x: 92
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_9
+                x: 102
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_10
+                x: 111
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_11
+                x: 120
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_12
+                x: 130
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_13
+                x: 140
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_14
+                x: 149
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_15
+                x: 158
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_16
+                x: 168
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_17
+                x: 178
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_18
+                x: 187
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_19
+                x: 196
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_20
+                x: 206
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_21
+                x: 216
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_22
+                x: 225
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_23
+                x: 234
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_24
+                x: 244
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_25
+                x: 254
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_26
+                x: 263
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_27
+                x: 272
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_28
+                x: 282
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_29
+                x: 292
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_30
+                x: 301
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_31
+                x: 310
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_32
+                x: 320
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_33
+                x: 330
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_34
+                x: 339
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_35
+                x: 348
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_36
+                x: 358
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_37
+                x: 368
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_38
+                x: 377
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_39
+                x: 386
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_40
+                x: 396
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_41
+                x: 406
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_42
+                x: 415
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_43
+                x: 424
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_44
+                x: 434
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_45
+                x: 444
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_46
+                x: 453
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - obj:
+                id: rt_seg_47
+                x: 462
+                y: 222
+                width: 8
+                height: 26
+                styles: st_rule
+                radius: 2
+            - label:
+                x: 16
+                y: 254
+                text: 12a
+                text_font: f_12
+                text_color: ${c_dim}
+            - label:
+                x: 130
+                y: 254
+                text: 6a
+                text_font: f_12
+                text_color: ${c_dim}
+            - label:
+                x: 244
+                y: 254
+                text: 12p
+                text_font: f_12
+                text_color: ${c_dim}
+            - label:
+                x: 358
+                y: 254
+                text: 6p
+                text_font: f_12
+                text_color: ${c_dim}
+            - label:
+                x: -16
+                y: 254
+                align: TOP_RIGHT
+                text: 12a
+                text_font: f_12
+                text_color: ${c_dim}
+            - label:
+                x: 16
+                y: 288
+                text: Last 7 days, hours
+                text_font: f_14
+                text_color: ${c_dim}
+            - obj:
+                x: 16
+                y: 452
+                width: 456
+                height: 1
+                styles: st_rule
+            - obj:
+                id: rt_wb_0
+                x: 31
+                y: 449
+                width: 36
+                height: 3
+                styles: st_rule
+                radius: 4
+                bg_color: ${c_cool}
+                bg_opa: COVER
+            - label:
+                id: rt_wv_0
+                x: 19
+                y: 430
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_text}
+            - label:
+                id: rt_wd_0
+                x: 19
+                y: 460
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_dim}
+            - obj:
+                id: rt_wb_1
+                x: 96
+                y: 449
+                width: 36
+                height: 3
+                styles: st_rule
+                radius: 4
+                bg_color: ${c_cool}
+                bg_opa: COVER
+            - label:
+                id: rt_wv_1
+                x: 84
+                y: 430
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_text}
+            - label:
+                id: rt_wd_1
+                x: 84
+                y: 460
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_dim}
+            - obj:
+                id: rt_wb_2
+                x: 161
+                y: 449
+                width: 36
+                height: 3
+                styles: st_rule
+                radius: 4
+                bg_color: ${c_cool}
+                bg_opa: COVER
+            - label:
+                id: rt_wv_2
+                x: 149
+                y: 430
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_text}
+            - label:
+                id: rt_wd_2
+                x: 149
+                y: 460
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_dim}
+            - obj:
+                id: rt_wb_3
+                x: 226
+                y: 449
+                width: 36
+                height: 3
+                styles: st_rule
+                radius: 4
+                bg_color: ${c_cool}
+                bg_opa: COVER
+            - label:
+                id: rt_wv_3
+                x: 214
+                y: 430
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_text}
+            - label:
+                id: rt_wd_3
+                x: 214
+                y: 460
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_dim}
+            - obj:
+                id: rt_wb_4
+                x: 291
+                y: 449
+                width: 36
+                height: 3
+                styles: st_rule
+                radius: 4
+                bg_color: ${c_cool}
+                bg_opa: COVER
+            - label:
+                id: rt_wv_4
+                x: 279
+                y: 430
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_text}
+            - label:
+                id: rt_wd_4
+                x: 279
+                y: 460
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_dim}
+            - obj:
+                id: rt_wb_5
+                x: 356
+                y: 449
+                width: 36
+                height: 3
+                styles: st_rule
+                radius: 4
+                bg_color: ${c_cool}
+                bg_opa: COVER
+            - label:
+                id: rt_wv_5
+                x: 344
+                y: 430
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_text}
+            - label:
+                id: rt_wd_5
+                x: 344
+                y: 460
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_dim}
+            - obj:
+                id: rt_wb_6
+                x: 421
+                y: 449
+                width: 36
+                height: 3
+                styles: st_rule
+                radius: 4
+                bg_color: ${c_heat}
+                bg_opa: COVER
+            - label:
+                id: rt_wv_6
+                x: 409
+                y: 430
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_text}
+            - label:
+                id: rt_wd_6
+                x: 409
+                y: 460
+                width: 60
+                text_align: CENTER
+                text: '-'
+                text_font: f_12
+                text_color: ${c_dim}
+
+globals:
+  - id: run_buckets            # 48 half-hour buckets for today
+    type: std::vector<uint8_t>
+    initial_value: std::vector<uint8_t>(48, 0)
+  - id: run_day
+    type: int
+    initial_value: '-1'
+  - id: rw                     # runtime (h) of the last 6 full days, oldest first
+    type: std::array<float, 6>
+    restore_value: true
+    initial_value: '{NAN, NAN, NAN, NAN, NAN, NAN}'
+  - id: rw_day                 # day_of_year rw was last rolled for
+    type: int
+    restore_value: true
+    initial_value: '-1'
+  - id: rw_today
+    type: float
+    initial_value: NAN
+  - id: rt_since               # millis() of the last on/off change, 0 = unknown
+    type: uint32_t
+    initial_value: '0'
+  - id: rt_seen
+    type: bool
+    initial_value: 'false'
+interval:
+  - interval: 60s
+    then:
+      - script.execute: runtime_tick
+      - script.execute: hv_rt_render
+script:
+  - id: runtime_tick
+    then:
+    - lambda: |-
+        // today's 48 half-hour buckets, plus the 7-day bars (6 stored days + today)
+        auto t = id(ha_time).now();
+        if (!t.is_valid()) return;
+        auto &bk = id(run_buckets);
+        if (t.day_of_year != id(run_day)) {
+          for (auto &v : bk) v = 0;
+          id(run_day) = t.day_of_year;
+        }
+        if (id(rw_day) < 0) id(rw_day) = t.day_of_year;
+        if (id(rw_day) != t.day_of_year) {
+          int gap = (t.day_of_year - id(rw_day) + 366) % 366;
+          for (int g = 0; g < gap && g < 6; g++) {
+            for (int i = 0; i < 5; i++) id(rw)[i] = id(rw)[i + 1];
+            id(rw)[5] = (g == 0) ? id(rw_today) : NAN;    // first step stores the day that just ended
+          }
+          id(rw_day) = t.day_of_year;
+          id(rw_today) = 0;
+        }
+        int now_b = (t.hour * 60 + t.minute) / 30;
+        if (id(rt_run).has_state() && id(rt_run).state) bk[now_b] = 1;
+        lv_obj_t *seg[48] = {id(rt_seg_0), id(rt_seg_1), id(rt_seg_2), id(rt_seg_3), id(rt_seg_4), id(rt_seg_5), id(rt_seg_6), id(rt_seg_7), id(rt_seg_8), id(rt_seg_9), id(rt_seg_10), id(rt_seg_11), id(rt_seg_12), id(rt_seg_13), id(rt_seg_14), id(rt_seg_15), id(rt_seg_16), id(rt_seg_17), id(rt_seg_18), id(rt_seg_19), id(rt_seg_20), id(rt_seg_21), id(rt_seg_22), id(rt_seg_23), id(rt_seg_24), id(rt_seg_25), id(rt_seg_26), id(rt_seg_27), id(rt_seg_28), id(rt_seg_29), id(rt_seg_30), id(rt_seg_31), id(rt_seg_32), id(rt_seg_33), id(rt_seg_34), id(rt_seg_35), id(rt_seg_36), id(rt_seg_37), id(rt_seg_38), id(rt_seg_39), id(rt_seg_40), id(rt_seg_41), id(rt_seg_42), id(rt_seg_43), id(rt_seg_44), id(rt_seg_45), id(rt_seg_46), id(rt_seg_47)};
+        for (int i = 0; i < 48; i++) {
+          if (bk[i]) {
+            lv_obj_set_style_bg_color(seg[i], lv_color_hex(${c_cool}), 0);
+            lv_obj_set_style_bg_opa(seg[i], LV_OPA_COVER, 0);
+          } else {
+            lv_obj_set_style_bg_color(seg[i], lv_color_hex(0xFFFFFF), 0);
+            lv_obj_set_style_bg_opa(seg[i], i <= now_b ? LV_OPA_20 : LV_OPA_10, 0);
+          }
+        }
+        // 7-day bars
+        lv_obj_t *bar[7] = {id(rt_wb_0), id(rt_wb_1), id(rt_wb_2), id(rt_wb_3), id(rt_wb_4), id(rt_wb_5), id(rt_wb_6)};
+        lv_obj_t *val[7] = {id(rt_wv_0), id(rt_wv_1), id(rt_wv_2), id(rt_wv_3), id(rt_wv_4), id(rt_wv_5), id(rt_wv_6)};
+        lv_obj_t *day[7] = {id(rt_wd_0), id(rt_wd_1), id(rt_wd_2), id(rt_wd_3), id(rt_wd_4), id(rt_wd_5), id(rt_wd_6)};
+        float v[7];
+        for (int i = 0; i < 6; i++) v[i] = id(rw)[i];
+        v[6] = id(rw_today);
+        float mx = 1.0f;
+        for (float x : v) if (!std::isnan(x) && x > mx) mx = x;
+        static const char *dn[] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+        char b[16];
+        for (int i = 0; i < 7; i++) {
+          int hgt = std::isnan(v[i]) ? 0 : (int) roundf(v[i] / mx * 110.0f);
+          if (!std::isnan(v[i]) && hgt < 3) hgt = 3;
+          lv_obj_set_height(bar[i], hgt);
+          lv_obj_set_y(bar[i], 452 - hgt);
+          lv_obj_set_y(val[i], 432 - hgt);
+          if (std::isnan(v[i])) snprintf(b, sizeof(b), "-"); else snprintf(b, sizeof(b), "%.1f", v[i]);
+          lv_label_set_text(val[i], b);
+          lv_label_set_text(day[i], i == 6 ? "Today" : dn[((t.day_of_week - 1) - (6 - i) + 14) % 7]);
+        }
+  - id: hv_rt_render
+    mode: restart
+    then:
+    - delay: 100ms
+    - lambda: |-
+        char b[48];
+        bool run = id(rt_run).has_state() && id(rt_run).state;
+        lv_label_set_text(id(rt_state), run ? "Running" : "Off");
+        lv_obj_set_style_bg_color(id(rt_dot), lv_color_hex(run ? ${c_cool} : ${c_off}), 0);
+        if (id(rt_since) == 0) b[0] = 0;
+        else {
+          uint32_t mins = (millis() - id(rt_since)) / 60000UL;
+          if (mins < 60) snprintf(b, sizeof(b), "for %u min", (unsigned) mins);
+          else snprintf(b, sizeof(b), "for %u h %u min", (unsigned) (mins / 60), (unsigned) (mins % 60));
+        }
+        lv_label_set_text(id(rt_for), b);
+        float rt = id(rt_runtime).state;
+        if (std::isnan(rt)) snprintf(b, sizeof(b), "--");
+        else { int mm = (int) roundf(rt * 60.0f); snprintf(b, sizeof(b), "%d h %02d m", mm / 60, mm % 60); }
+        lv_label_set_text(id(rt_today), b);
+        std::string fs = id(rt_fan).state;
+        if (!fs.empty() && fs[0] >= 'a' && fs[0] <= 'z') fs[0] -= 32;
+        lv_label_set_text(id(rt_blower), fs.empty() ? "--" : fs.c_str());
+sensor:
+  - platform: homeassistant
+    id: rt_runtime
+    entity_id: ${ent_hvac_runtime_today}
+    internal: true
+    on_value:
+      - lambda: 'id(rw_today) = x;'
+      - script.execute: runtime_tick
+      - script.execute: hv_rt_render
+text_sensor:
+  - platform: homeassistant
+    id: rt_fan
+    entity_id: ${ent_hvac_fan_speed}
+    internal: true
+    on_value:
+      - script.execute: hv_rt_render
+binary_sensor:
+  - platform: homeassistant
+    id: rt_run
+    entity_id: ${ent_hvac_running}
+    internal: true
+    on_state:
+      - lambda: |-
+          // the first report after boot only tells the state, not when it started
+          if (id(rt_seen)) id(rt_since) = millis();
+          id(rt_seen) = true;
+      - script.execute: runtime_tick
+      - script.execute: hv_rt_render

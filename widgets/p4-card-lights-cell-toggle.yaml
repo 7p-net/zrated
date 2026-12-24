@@ -1,0 +1,55 @@
+# =============================================================================
+#  widgets/p4-card-lights-cell-toggle.yaml  -  on/off only (light, switch, fan...): tap toggles
+#  vars: page, row, col (0..2), room, entity, name (label), icon (MDI glyph, mdi_22)
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend ${page}
+      widgets:
+        - obj:
+            id: !extend lights_card
+            widgets:
+              - button:
+                  id: c_${room}_${col}
+                  x: ${161 + col * 67}
+                  y: ${34 + row * 70}
+                  width: 64
+                  height: 64
+                  styles: st_flat
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    text_color: ${c_gold_hi}
+                    bg_color: ${c_gold}
+                    bg_opa: 20%
+                  on_click:
+                    - homeassistant.action:
+                        action: homeassistant.toggle
+                        data:
+                          entity_id: ${entity}
+                  widgets:
+                    - label:
+                        id: c_${room}_${col}_ico
+                        align: TOP_MID
+                        y: 7
+                        text: "${icon}"
+                        text_font: mdi_22
+                    - label:
+                        align: BOTTOM_MID
+                        y: -6
+                        text: ${name}
+                        text_font: f_14
+text_sensor:
+  - platform: homeassistant
+    id: st_c_${room}_${col}
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - lvgl.widget.update:
+            id: c_${room}_${col}
+            state:
+              checked: !lambda 'return x == "on";'

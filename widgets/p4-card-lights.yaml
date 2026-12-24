@@ -1,0 +1,33 @@
+# =============================================================================
+#  widgets/p4-card-lights.yaml  -  rooms of lights, 366x528 (rows and cells added separately)
+#  Add rows with p4-card-lights-row.yaml and cells with p4-card-lights-cell-*.yaml.
+#  Row r sits at y = 34 + 70 r (7 rows fit). Cell c (0..2) at x = 161 + 67 c.
+#  vars: x, y (top-left, px), page (default page id)
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend ${page}
+      widgets:
+        - obj:
+            x: ${x}
+            y: ${y}
+            width: 366
+            height: 528
+            id: lights_card
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 12
+                  y: 8
+                  text: 󱉓
+                  text_font: mdi_20
+                  text_color: ${c_dim}
+              - label:
+                  x: 38
+                  y: 10
+                  text: LIGHTS
+                  text_font: f_14
+                  text_color: ${c_dim}
+                  text_letter_space: 2

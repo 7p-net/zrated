@@ -1,0 +1,32 @@
+# =============================================================================
+#  widgets/p4-card-list.yaml  -  a titled card that holds rows (p4-card-list-row-*.yaml)
+#  vars: page, card (id for the rows to attach to), x, y, w, h, title (CAPS), icon (MDI, mdi_20)
+#  Row r sits at y = 34 + 60 r; a 528 px tall card holds 8 rows.
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend ${page}
+      widgets:
+        - obj:
+            id: ${card}
+            x: ${x}
+            y: ${y}
+            width: ${w}
+            height: ${h}
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 12
+                  y: 8
+                  text: "${icon}"
+                  text_font: mdi_20
+                  text_color: ${c_dim}
+              - label:
+                  x: 38
+                  y: 10
+                  text: ${title}
+                  text_font: f_14
+                  text_color: ${c_dim}
+                  text_letter_space: 2

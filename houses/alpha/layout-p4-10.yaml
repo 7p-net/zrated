@@ -1,0 +1,68 @@
+# =============================================================================
+#  houses/alpha/layout-p4-10.yaml  -  house alpha, 10" CrowPanel screens
+#  Which tabs this panel shows (buttons appear in this order) and where each
+#  widget sits on them. Only placement here: every widget's behaviour lives in
+#  widgets/ and common/, so a fix there reaches every panel.
+#  Tabs: Home | Sensors | Plants | HVAC | Settings.
+# =============================================================================
+
+packages:
+  # ---- tabs, left to right
+  tab_home: !include {file: ../../widgets/p4-tab-page.yaml, vars: {tab: home, page: pg_home, label: Home, icon: "\U000F02DC"}}
+  tab_sensors: !include {file: ../../widgets/p4-tab-page.yaml, vars: {tab: sensors, page: pg_sensors, label: Sensors, icon: "\U000F0F54"}}
+  tab_plants: !include ../../widgets/p4-tab-plants.yaml
+  tab_hvac: !include {file: ../../widgets/p4-tab-page.yaml, vars: {tab: hvac, page: pg_hvac, label: HVAC, icon: "\U000F1352"}}
+  tab_settings: !include ../../widgets/p4-tab-settings.yaml
+  # ---- home: weather and thermostat left, lights middle, fans and access right
+  card_weather: !include {file: ../../widgets/p4-card-weather.yaml, vars: {page: pg_home, x: 8, y: 64}}
+  card_thermostat: !include {file: ../../widgets/p4-card-thermostat.yaml, vars: {page: pg_home, x: 8, y: 304}}
+  card_lights: !include {file: ../../widgets/p4-card-lights.yaml, vars: {page: pg_home, x: 334, y: 64}}
+  # Bedroom
+  lights_bedroom: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 0, room: bedroom, name: Bedroom, icon: "\U000F02E3", group: '${ent_bedroom_group}'}}
+  lights_bedroom_0: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 0, col: 0, room: bedroom, entity: '${ent_bedroom_1}', name: Left, icon: "\U000F06B5", title: 'Bedroom left lamp'}}
+  lights_bedroom_1: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 0, col: 1, room: bedroom, entity: '${ent_bedroom_2}', name: Right, icon: "\U000F06B5", title: 'Bedroom right lamp'}}
+  lights_bedroom_2: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 0, col: 2, room: bedroom, entity: '${ent_bedroom_3}', name: Ceiling, icon: "\U000F0769", title: 'Bedroom ceiling'}}
+  # Kitchen
+  lights_kitchen: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 1, room: kitchen, name: Kitchen, icon: "\U000F028F", group: '${ent_kitchen_group}'}}
+  lights_kitchen_2: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 1, col: 2, room: kitchen, entity: '${ent_kitchen_3}', name: Ceiling, icon: "\U000F179B", title: 'Kitchen ceiling'}}
+  # Office
+  lights_office: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 2, room: office, name: Office, icon: "\U000F0F48", group: '${ent_office_group}'}}
+  lights_office_2: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 2, col: 2, room: office, entity: '${ent_office_3}', name: Lamp, icon: "\U000F06B5", title: 'Office lamp'}}
+  # Living
+  lights_living: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 3, room: living, name: Living, icon: "\U000F04B9", group: '${ent_living_group}'}}
+  lights_living_2: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 3, col: 2, room: living, entity: '${ent_living_3}', name: Ceiling, icon: "\U000F0769", title: 'Living room ceiling'}}
+  # Bathroom
+  lights_bathroom: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 4, room: bathroom, name: Bathroom, icon: "\U000F1818", group: '${ent_bathroom_group}'}}
+  lights_bathroom_1: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 4, col: 1, room: bathroom, entity: '${ent_bathroom_2}', name: Vanity, icon: "\U000F11E1", title: 'Vanity'}}
+  lights_bathroom_2: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 4, col: 2, room: bathroom, entity: '${ent_bathroom_3}', name: Guest, icon: "\U000F179B", title: 'Guest bath'}}
+  # Outdoor
+  lights_outdoor: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 5, room: outdoor, name: Outdoor, icon: "\U000F1054", group: '${ent_outdoor_group}'}}
+  lights_outdoor_0: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 5, col: 0, room: outdoor, entity: '${ent_outdoor_1}', name: Backyard, icon: "\U000F12BA", title: 'Backyard'}}
+  lights_outdoor_1: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 5, col: 1, room: outdoor, entity: '${ent_outdoor_2}', name: Patio, icon: "\U000F1054", title: 'Front patio'}}
+  lights_outdoor_2: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 5, col: 2, room: outdoor, entity: '${ent_outdoor_3}', name: Garage, icon: "\U000F12D3", title: 'Garage'}}
+  card_fans: !include {file: ../../widgets/p4-card-list.yaml, vars: {page: pg_home, card: card_fans, x: 708, y: 64, w: 308, h: 278, title: FANS, icon: "\U000F0210"}}
+  row_fan_attic: !include {file: ../../widgets/p4-card-list-row-toggle.yaml, vars: {page: pg_home, card: card_fans, w: 308, row: 0, key: fan_attic, name: 'Attic Fan', icon: "\U000F112B", entity: '${ent_fan_attic}'}}
+  row_fan_attic_2: !include {file: ../../widgets/p4-card-list-row-toggle.yaml, vars: {page: pg_home, card: card_fans, w: 308, row: 1, key: fan_attic_2, name: 'Attic Fan 2', icon: "\U000F0210", entity: '${ent_fan_attic_2}'}}
+  row_fan_living: !include {file: ../../widgets/p4-card-list-row-toggle.yaml, vars: {page: pg_home, card: card_fans, w: 308, row: 2, key: fan_living, name: 'Living Room Fan', icon: "\U000F04B9", entity: '${ent_fan_living}'}}
+  row_fan_hvac: !include {file: ../../widgets/p4-card-list-row-action.yaml, vars: {page: pg_home, card: card_fans, w: 308, row: 3, key: fan_hvac, name: 'HVAC Fan', icon: "\U000F1352", entity: '${ent_hvac_fan_speed}', action: switch.toggle, target: '${ent_hvac_fan_switch}'}}
+  card_access: !include {file: ../../widgets/p4-card-list.yaml, vars: {page: pg_home, card: card_access, x: 708, y: 350, w: 308, h: 242, title: ACCESS, icon: "\U000F081A"}}
+  row_front_door: !include {file: ../../widgets/p4-card-list-row-lock.yaml, vars: {page: pg_home, card: card_access, w: 308, row: 0, key: front_door, name: 'Front Door', icon: "\U000F08EB", entity: '${ent_front_door_lock}'}}
+  row_garage_door: !include {file: ../../widgets/p4-card-list-row-cover.yaml, vars: {page: pg_home, card: card_access, w: 308, row: 1, key: garage_door, name: 'Garage Door', icon: "\U000F06D9", entity: '${ent_garage_door}'}}
+  row_attic_vent: !include {file: ../../widgets/p4-card-list-row-cover.yaml, vars: {page: pg_home, card: card_access, w: 308, row: 2, key: attic_vent, name: 'Attic Vent', icon: "\U000F146E", entity: '${ent_attic_vent}'}}
+  # ---- sensors tab: three list cards
+  card_inside: !include {file: ../../widgets/p4-card-list.yaml, vars: {page: pg_sensors, card: card_inside, x: 16, y: 64, w: 320, h: 338, title: 'INSIDE', icon: "\U000F0F54"}}
+  row_hallway: !include {file: ../../widgets/p4-card-list-row-reading.yaml, vars: {page: pg_sensors, card: card_inside, w: 320, row: 0, key: hallway, name: 'Hallway', icon: "\U000F0F54", entity: '${ent_temp_hallway}', unit: '°'}}
+  row_bedroom: !include {file: ../../widgets/p4-card-list-row-reading-sub.yaml, vars: {page: pg_sensors, card: card_inside, w: 320, row: 1, key: bedroom, name: 'Bedroom', icon: "\U000F02E3", entity: '${ent_temp_bedroom}', unit: '°', sub_entity: '${ent_hum_bedroom}', sub_label: Humidity, sub_unit: '%'}}
+  row_office: !include {file: ../../widgets/p4-card-list-row-reading-sub.yaml, vars: {page: pg_sensors, card: card_inside, w: 320, row: 2, key: office, name: 'Office', icon: "\U000F1239", entity: '${ent_temp_office}', unit: '°', sub_entity: '${ent_hum_office}', sub_label: Humidity, sub_unit: '%'}}
+  row_bath: !include {file: ../../widgets/p4-card-list-row-reading-sub.yaml, vars: {page: pg_sensors, card: card_inside, w: 320, row: 3, key: bath, name: 'Bath', icon: "\U000F09A0", entity: '${ent_temp_bath}', unit: '°', sub_entity: '${ent_hum_bath}', sub_label: Humidity, sub_unit: '%'}}
+  row_sunroom: !include {file: ../../widgets/p4-card-list-row-reading-sub.yaml, vars: {page: pg_sensors, card: card_inside, w: 320, row: 4, key: sunroom, name: 'Sunroom', icon: "\U000F05A8", entity: '${ent_temp_sunroom}', unit: '°', sub_entity: '${ent_hum_sunroom}', sub_label: Humidity, sub_unit: '%'}}
+  card_attic_garage: !include {file: ../../widgets/p4-card-list.yaml, vars: {page: pg_sensors, card: card_attic_garage, x: 352, y: 64, w: 320, h: 158, title: 'ATTIC & GARAGE', icon: "\U000F112B"}}
+  row_attic: !include {file: ../../widgets/p4-card-list-row-reading-sub.yaml, vars: {page: pg_sensors, card: card_attic_garage, w: 320, row: 0, key: attic, name: 'Attic', icon: "\U000F112B", entity: '${ent_temp_attic}', unit: '°', sub_entity: '${ent_hum_attic}', sub_label: Humidity, sub_unit: '%'}}
+  row_garage: !include {file: ../../widgets/p4-card-list-row-reading-sub.yaml, vars: {page: pg_sensors, card: card_attic_garage, w: 320, row: 1, key: garage, name: 'Garage', icon: "\U000F06D9", entity: '${ent_temp_garage}', unit: '°', sub_entity: '${ent_hum_garage}', sub_label: Humidity, sub_unit: '%'}}
+  card_soil: !include {file: ../../widgets/p4-card-list.yaml, vars: {page: pg_sensors, card: card_soil, x: 688, y: 64, w: 320, h: 218, title: 'SOIL MOISTURE', icon: "\U000F0E66"}}
+  row_soil_center: !include {file: ../../widgets/p4-card-list-row-reading-sub.yaml, vars: {page: pg_sensors, card: card_soil, w: 320, row: 0, key: soil_center, name: 'Center Bed', icon: "\U000F024A", entity: '${ent_soil_center_bed}', unit: '%', sub_entity: '${ent_soil_center_bed_battery}', sub_label: 'Sensor battery', sub_unit: '%'}}
+  row_soil_left: !include {file: ../../widgets/p4-card-list-row-reading-sub.yaml, vars: {page: pg_sensors, card: card_soil, w: 320, row: 1, key: soil_left, name: 'Left Side', icon: "\U000F024A", entity: '${ent_soil_left_side}', unit: '%', sub_entity: '${ent_soil_left_side_battery}', sub_label: 'Sensor battery', sub_unit: '%'}}
+  row_soil_right: !include {file: ../../widgets/p4-card-list-row-reading-sub.yaml, vars: {page: pg_sensors, card: card_soil, w: 320, row: 2, key: soil_right, name: 'Right Side Palm', icon: "\U000F1055", entity: '${ent_soil_right_palm}', unit: '%', sub_entity: '${ent_soil_right_palm_battery}', sub_label: 'Sensor battery', sub_unit: '%'}}
+  # ---- HVAC tab
+  card_hvac_air: !include {file: ../../widgets/p4-card-hvac-air.yaml, vars: {page: pg_hvac, x: 16, y: 64}}
+  card_hvac_runtime: !include {file: ../../widgets/p4-card-hvac-runtime.yaml, vars: {page: pg_hvac, x: 520, y: 64}}

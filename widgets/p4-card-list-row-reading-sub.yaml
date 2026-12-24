@@ -1,0 +1,70 @@
+# =============================================================================
+#  widgets/p4-card-list-row-reading-sub.yaml  -  a number on the right plus a second reading underneath
+#  vars also: sub_entity, sub_label (e.g. Humidity), sub_unit (e.g. %)
+#  vars: page, card, w, row, key, name, icon (MDI, mdi_22), entity, unit (appended, e.g. \xc2\xb0 or %)
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend ${page}
+      widgets:
+        - obj:
+            id: !extend ${card}
+            widgets:
+              - obj:
+                  x: 12
+                  y: ${31 + row * 60}
+                  width: ${w - 24}
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
+                  hidden: ${row == 0}
+              - label:
+                  x: 14
+                  y: ${50 + row * 60}
+                  text: "${icon}"
+                  text_font: mdi_22
+                  text_color: ${c_dim}
+              - label:
+                  x: 52
+                  y: ${42 + row * 60}
+                  text: ${name}
+                  text_font: f_16
+                  text_color: ${c_text}
+              - label:
+                  id: rr_${key}_sub
+                  x: 52
+                  y: ${66 + row * 60}
+                  text: '--'
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - label:
+                  id: rr_${key}
+                  x: -14
+                  y: ${48 + row * 60}
+                  align: TOP_RIGHT
+                  text: '--'
+                  text_font: f_24
+                  text_color: ${c_text}
+sensor:
+  - platform: homeassistant
+    id: rr_${key}_v
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - lambda: |-
+            char b[24];
+            if (std::isnan(x)) { lv_label_set_text(id(rr_${key}), "--"); return; }
+            snprintf(b, sizeof(b), fabsf(x - roundf(x)) < 0.05f ? "%.0f" : "%.1f", x);
+            lv_label_set_text(id(rr_${key}), (std::string(b) + "${unit}").c_str());
+  - platform: homeassistant
+    id: rr_${key}_s
+    entity_id: ${sub_entity}
+    internal: true
+    on_value:
+      then:
+        - lambda: |-
+            char b[16];
+            if (std::isnan(x)) snprintf(b, sizeof(b), "--"); else snprintf(b, sizeof(b), "%.0f", x);
+            lv_label_set_text(id(rr_${key}_sub), (std::string("${sub_label} ") + b + (std::isnan(x) ? "" : "${sub_unit}")).c_str());

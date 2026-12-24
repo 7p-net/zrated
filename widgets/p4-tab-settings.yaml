@@ -1,0 +1,630 @@
+# =============================================================================
+#  widgets/p4-tab-settings.yaml  -  Settings: display, sound, device. Include last.
+#  Needs common/display-power, common/screensaver, common/speaker, common/alerts.
+# =============================================================================
+
+packages:
+  tab_button: !include
+    file: ../platform/p4-tab-button.yaml
+    vars:
+      tab: settings
+      page: pg_settings
+      label: Settings
+      icon: "\U000F0493"
+
+script:
+  # redraw the values whenever a display or volume setting changes
+  - id: !extend settings_changed
+    then:
+      - script.execute: settings_render
+  - id: settings_render
+    mode: restart
+    then:
+      - delay: 50ms
+      - lambda: |-
+          char b[96];
+          auto put = [&](lv_obj_t *l, float v, const char *suffix) {
+            if (v <= 0) snprintf(b, sizeof(b), "Never"); else snprintf(b, sizeof(b), "%.0f%s", v, suffix);
+            lv_label_set_text(l, b);
+          };
+          put(id(set_bright), id(n_bright).state, "%");
+          put(id(set_dimlvl), id(n_dimlvl).state, "%");
+          put(id(set_dim_to), id(n_dim_to).state, "");
+          put(id(set_off_to), id(n_off_to).state, "");
+          snprintf(b, sizeof(b), "%.0f%%", id(n_alert).state);
+          lv_label_set_text(id(set_alert), b);
+          snprintf(b, sizeof(b), "%.0f%%", id(n_announce).state);
+          lv_label_set_text(id(set_announce), b);
+          snprintf(b, sizeof(b), "${friendly_name}\nESPHome %s", ESPHOME_VERSION);
+          lv_label_set_text(id(set_about), b);
+
+lvgl:
+  pages:
+    - id: pg_settings
+      bg_color: ${c_bg}
+      bg_grad_color: ${c_bg2}
+      bg_grad_dir: VER
+      scrollable: false
+      on_load:
+        - script.execute: settings_render
+      widgets:
+        - obj:
+            x: 8
+            y: 64
+            width: 500
+            height: 330
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 12
+                  y: 8
+                  text: 󰒓
+                  text_font: mdi_20
+                  text_color: ${c_dim}
+              - label:
+                  x: 38
+                  y: 10
+                  text: DISPLAY
+                  text_font: f_14
+                  text_color: ${c_dim}
+                  text_letter_space: 2
+              - label:
+                  x: 14
+                  y: 58
+                  text: Brightness
+                  text_font: f_16
+                  text_color: ${c_text}
+              - button:
+                  x: 252
+                  y: 44
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.decrement:
+                        id: n_bright
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: '-'
+                        text_font: f_26
+              - obj:
+                  x: 322
+                  y: 44
+                  width: 80
+                  height: 52
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: set_bright
+                        text: --
+                        text_font: f_18
+                        text_color: ${c_text}
+                        align: CENTER
+              - button:
+                  x: 406
+                  y: 44
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.increment:
+                        id: n_bright
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: +
+                        text_font: f_26
+              - label:
+                  x: 14
+                  y: 126
+                  text: Dimmed level
+                  text_font: f_16
+                  text_color: ${c_text}
+              - button:
+                  x: 252
+                  y: 112
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.decrement:
+                        id: n_dimlvl
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: '-'
+                        text_font: f_26
+              - obj:
+                  x: 322
+                  y: 112
+                  width: 80
+                  height: 52
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: set_dimlvl
+                        text: --
+                        text_font: f_18
+                        text_color: ${c_text}
+                        align: CENTER
+              - button:
+                  x: 406
+                  y: 112
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.increment:
+                        id: n_dimlvl
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: +
+                        text_font: f_26
+              - label:
+                  x: 14
+                  y: 194
+                  text: Dim after (min)
+                  text_font: f_16
+                  text_color: ${c_text}
+              - button:
+                  x: 252
+                  y: 180
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.decrement:
+                        id: n_dim_to
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: '-'
+                        text_font: f_26
+              - obj:
+                  x: 322
+                  y: 180
+                  width: 80
+                  height: 52
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: set_dim_to
+                        text: --
+                        text_font: f_18
+                        text_color: ${c_text}
+                        align: CENTER
+              - button:
+                  x: 406
+                  y: 180
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.increment:
+                        id: n_dim_to
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: +
+                        text_font: f_26
+              - label:
+                  x: 14
+                  y: 262
+                  text: Screensaver after (min)
+                  text_font: f_16
+                  text_color: ${c_text}
+              - button:
+                  x: 252
+                  y: 248
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.decrement:
+                        id: n_off_to
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: '-'
+                        text_font: f_26
+              - obj:
+                  x: 322
+                  y: 248
+                  width: 80
+                  height: 52
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: set_off_to
+                        text: --
+                        text_font: f_18
+                        text_color: ${c_text}
+                        align: CENTER
+              - button:
+                  x: 406
+                  y: 248
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.increment:
+                        id: n_off_to
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: +
+                        text_font: f_26
+        - obj:
+            x: 516
+            y: 64
+            width: 500
+            height: 280
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 12
+                  y: 8
+                  text: 󰂞
+                  text_font: mdi_20
+                  text_color: ${c_dim}
+              - label:
+                  x: 38
+                  y: 10
+                  text: SOUND
+                  text_font: f_14
+                  text_color: ${c_dim}
+                  text_letter_space: 2
+              - label:
+                  x: 14
+                  y: 58
+                  text: Alert volume
+                  text_font: f_16
+                  text_color: ${c_text}
+              - button:
+                  x: 252
+                  y: 44
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.decrement:
+                        id: n_alert
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: '-'
+                        text_font: f_26
+              - obj:
+                  x: 322
+                  y: 44
+                  width: 80
+                  height: 52
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: set_alert
+                        text: --
+                        text_font: f_18
+                        text_color: ${c_text}
+                        align: CENTER
+              - button:
+                  x: 406
+                  y: 44
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.increment:
+                        id: n_alert
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: +
+                        text_font: f_26
+              - label:
+                  x: 14
+                  y: 126
+                  text: Announcement volume
+                  text_font: f_16
+                  text_color: ${c_text}
+              - button:
+                  x: 252
+                  y: 112
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.decrement:
+                        id: n_announce
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: '-'
+                        text_font: f_26
+              - obj:
+                  x: 322
+                  y: 112
+                  width: 80
+                  height: 52
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: set_announce
+                        text: --
+                        text_font: f_18
+                        text_color: ${c_text}
+                        align: CENTER
+              - button:
+                  x: 406
+                  y: 112
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.increment:
+                        id: n_announce
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: +
+                        text_font: f_26
+              - button:
+                  x: 14
+                  y: 196
+                  width: 224
+                  height: 60
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - script.execute: play_chime
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: Test chime
+                        text_font: f_16
+              - button:
+                  x: 248
+                  y: 196
+                  width: 224
+                  height: 60
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - homeassistant.action:
+                        action: tts.speak
+                        data:
+                          entity_id: ${ent_tts}
+                          media_player_entity_id: ${ent_self_media_player}
+                          message: ${cfg_tts_test_message}
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: Test announcement
+                        text_font: f_16
+        - obj:
+            x: 516
+            y: 352
+            width: 500
+            height: 240
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 12
+                  y: 8
+                  text: 󰌹
+                  text_font: mdi_20
+                  text_color: ${c_dim}
+              - label:
+                  x: 38
+                  y: 10
+                  text: DEVICE
+                  text_font: f_14
+                  text_color: ${c_dim}
+                  text_letter_space: 2
+              - label:
+                  id: set_about
+                  x: 14
+                  y: 40
+                  text: --
+                  text_font: f_16
+                  text_color: ${c_soft}
+                  text_line_space: 8
+              - button:
+                  x: 14
+                  y: 150
+                  width: 224
+                  height: 60
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_long_press:
+                    - button.press: btn_restart
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: Hold to restart
+                        text_font: f_16

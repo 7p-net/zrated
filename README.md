@@ -1,0 +1,140 @@
+# Z-Rated
+
+One repository for every Z-Rated wall panel in every house. Anything that does something is written once, in its own function file, and every panel that needs it calls it. A house only decides placement and names: which tabs it shows, where each widget sits, its entity ids and its colours. A fix to a function file reaches every panel on its next build.
+
+## Layout
+
+| Folder | Holds | Rule |
+|---|---|---|
+| `common/` | Behaviour shared by every panel, on any board: `screensaver`, `display-power` (brightness, dimming, screen off, wake), `alerts` (notification pop-up), `popups` (light, fan, shade), `speaker` (chime and volumes), `boot` (logo) | written once; no house values, no board details |
+| `platform/` | One base per chip family: `p4-core` (1024x600 CrowPanels), later `s3-core` (800x480 Waveshare). Top bar or header, fonts, styles, default colours, page plumbing | provides the font, style and colour names `common/` and `widgets/` use |
+| `hw/` | One board each: display, touch, backlight, Wi-Fi chip, audio | hardware only |
+| `widgets/` | Reusable screen pieces with their own logic: cards (weather, thermostat, lights rows and cells, list rows, HVAC), whole tabs (Media, Printer, Markets, Plants, Settings), shared data files (`*-data-*`) | placed by `vars:` (page, x, y ...), never by editing the file |
+| `houses/<house>/` | `house.yaml`: every entity id, address, time zone, theme colour. `layout-<platform>-<size>.yaml`: which tabs a panel shows and where each widget sits | placement and names only, no lambdas or scripts |
+| `devices/` | One manifest per panel: platform, hardware, the common functions it calls, its layout, its house | a list of includes |
+| `sounds/` | Notification chime | |
+
+A house never copies a widget to change it. If a house needs something a widget can't do, the widget gets a new `vars:` option or a new widget file is added to `widgets/`, where every house can use it.
+
+## Naming rules
+
+**Houses** go by code names, never by who lives there: `alpha`, `beacon`. A new house gets a new code name.
+
+**Files.** Lowercase, hyphens only.
+
+**Panels** are `zrated-<room>-<size>` (`zrated-office-7`, `zrated-office-10`, `zrated-bedroom` for the 4.3").
+
+- `common/<function>.yaml`: no platform prefix, works on every board
+- `platform/`, `hw/`, `widgets/`: `<platform>-<kind>-<name>.yaml`
+  - platform: `p4` (CrowPanel 7" and 10", 1024x600) or `s3` (Waveshare 4.3", 800x480)
+  - kind: `core`, `hw`, `audio`, `tab`, `card`, `data`, `bar`
+  - sub-parts add a level: `p4-card-lights-row.yaml`, `p4-card-lights-cell-fan.yaml`
+- `houses/<house>/house.yaml` and `houses/<house>/layout-<platform>-<size>.yaml` (`layout-p4-7`, `layout-p4-10`, `layout-s3-4`). Only files under `houses/` may name a house.
+- `devices/<device_name>.yaml`: the file name equals the panel's ESPHome `device_name`.
+
+**Substitution keys.**
+
+| Prefix | Meaning | Lives in | Example |
+|---|---|---|---|
+| `ent_` | a Home Assistant entity id | `house.yaml` (or the device file if it belongs to one panel) | `ent_climate`, `ent_kitchen_group`, `ent_kitchen_1` |
+| `cfg_` | a setting | default in the file that uses it, override in `house.yaml` | `cfg_tz`, `cfg_climate_min`, `cfg_gear_tick` |
+| `c_` | a theme colour | default in the platform file, override in `house.yaml` | `c_bg`, `c_gold` |
+| no prefix | include `vars:` for one widget | the layout's include line | `x`, `y`, `page`, `row`, `col`, `room` |
+
+**Lights.** A room is `ent_<room>_group`, its cells are `ent_<room>_1..3`, a ceiling fan's fan entity is `ent_<room>_fan`.
+
+**Ids inside the code.** Pages `pg_<tab>`, tab buttons `tab_<tab>`, lights `grp_<room>` and `c_<room>_<col>`, overlays `ov_<name>`. Sensors are prefixed by what they feed: `st_` state, `br_` brightness, `pct_` fan speed, `wx_` weather, `th_` thermostat, `mp_` media, `pr_` printer.
+
+## How a panel is put together
+
+The ESPHome file on the device is only the hook to this repo plus secrets (see "Moving a panel over" below). It pulls `devices/<device_name>.yaml`, which lists, in order:
+
+1. `platform` for the chip family
+2. `hw` (board) and `audio`
+3. the `common/` functions, in this order: `popups`, `alerts`, `speaker`, `screensaver`, `display-power`, `boot`. The order sets which overlay draws on top (boot logo above everything).
+4. `layout`: the house's layout file for this panel, which includes the tabs left to right (settings last) and places every widget: `!include {file: ../../widgets/p4-card-weather.yaml, vars: {page: pg_home, x: 8, y: 64}}`
+5. `house` last, so its values override the defaults
+
+A panel without a speaker leaves out `common/speaker.yaml` (the 4.3" panels will use a piezo version).
+
+## How the pieces connect
+
+- **Events** let one file react to another without knowing it exists. The owner declares an almost empty script; others add to it with `- id: !extend <script>`:
+  - `on_ha_connected` (platform): Home Assistant just connected
+  - `settings_changed` (platform): a display or volume setting changed; the Settings tab redraws
+  - `on_wake` (`common/display-power`): the screen woke; the screensaver hides itself
+  - `play_chime` (`common/alerts`): a notification is showing; `common/speaker` plays the preamble
+  - `media_changed`, `media_art_changed` (`widgets/p4-data-media`): now playing changed
+- **Idle steps** are each owned by their function file through `lvgl: on_idle:` (lists from several files are joined): dim and screen off in `display-power`, sleep in `screensaver`.
+- **Widgets add themselves to a page** with `id: !extend <page>`, and to a container with `id: !extend <id>` (lights rows and cells into `lights_card`, list rows into their list card).
+- **Tabs add their own button** to the top bar through `platform/p4-tab-button.yaml`.
+- **Positions** come from `vars:` and simple arithmetic in substitutions, for example `y: ${34 + row * 70}`.
+- **Data files** (`*-data-*`) are included once per panel, from the layout, never from inside a widget.
+- **Screen size** comes from `cfg_screen_w` / `cfg_screen_h`, set by the platform file, so full-screen overlays in `common/` fit any panel.
+
+## Rules that keep it working
+
+- New MDI icons must be added to the glyph list of the matching `mdi_*` font in the platform file, or they draw blank.
+- Code must build on ESPHome 2026.10 (LVGL 9.5) and newer. Use `lv_obj_set_flag(obj, LV_OBJ_FLAG_HIDDEN, v)`, not `lv_obj_set_hidden`.
+- No `!secret` anywhere in this repo: ESPHome cannot read secrets inside remote packages.
+- Test a change on one panel before others pull `main`.
+
+## Panels
+
+| Device | House | Hardware | Status |
+|---|---|---|---|
+| `zrated-office-7` | beacon | CrowPanel 7", audio V1 | builds from this repo |
+| `zrated-office-10` | alpha | CrowPanel 10", audio V1 | builds from this repo (not yet flashed) |
+| `zrated-bedroom` (alpha) | alpha | Waveshare 4.3" | planned (S3 core) |
+| `zrated-bedroom` (beacon) | beacon | Waveshare 4.3B | planned (S3 core) |
+
+Until a panel shows "builds from this repo", it keeps using its old repository
+(its previous repository).
+
+## Moving a panel over
+
+The panel's YAML in the ESPHome dashboard shrinks to this. Replace
+`<device>` with the file name in `devices/` and keep the panel's existing
+`secrets.yaml` entries. `custom/logo.bmp` stays next to it, as today.
+
+```yaml
+packages:
+  zrated:
+    url: https://github.com/zembrzycki/zrated
+    ref: main
+    files: [devices/<device>.yaml]
+    refresh: 300s
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password     # some secrets files call it ota_pass
+```
+
+1. Paste the block over the panel's YAML and press Install. The device name
+   in `devices/` matches the current one, so Home Assistant keeps the same
+   device and entities.
+2. If the build fails, paste the old file back: nothing on the panel changes
+   until an install succeeds.
+3. **A panel whose name changes**: for the first install only, add `use_address` under
+   `wifi:` with the old name, so ESPHome uploads to the panel at its old
+   address. Remove it once the panel is back online under the new name.
+   ```yaml
+   wifi:
+     use_address: <old-device-name>.local
+   ```
+   Home Assistant then finds it as a new device. Add it with the API key,
+   delete the old offline device, and update anything that
+   pointed at the old names:
+   - the panel's own entities, now `*.z_rated_office_10_*`
+     (e.g. `media_player.z_rated_office_10_speaker`)
+   - the notification action, now `esphome.zrated_office_10_notification_show`
+4. After a push to this repo, ESPHome can take up to 5 minutes (`refresh`)
+   to see it. To pick it up at once, set `refresh: 0s` for one build.

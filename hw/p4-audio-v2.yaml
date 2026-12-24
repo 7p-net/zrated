@@ -1,0 +1,72 @@
+# =============================================================================
+#  hw/p4-audio-v2.yaml  -  CrowPanel Advanced audio, board V2.0
+#  From the V2.0 schematic: ES8311 DAC (I2C 45/46, MCLK 24, SCLK 22, LRCK 21,
+#  DSDIN 23) into an NS4263B amp; GPIO30 drives the amp's pin 1 through R147.
+#  Amp polarity is inferred. No sound? set amp_inverted to "true".
+#  Chime file: substitution chime_file (core default).
+# =============================================================================
+substitutions:
+  amp_inverted: "false"
+
+i2s_audio:
+  - id: i2s_out
+    i2s_lrclk_pin: GPIO21
+    i2s_bclk_pin: GPIO22
+    i2s_mclk_pin: GPIO24
+
+audio_dac:
+  - platform: es8311
+    id: es_dac
+    i2c_id: bus_a
+    bits_per_sample: 16bit
+    sample_rate: 48000
+
+switch:
+  - platform: gpio
+    id: amp_enable
+    name: "Speaker Amp"
+    pin:
+      number: GPIO30
+      inverted: ${amp_inverted}
+    restore_mode: ALWAYS_ON
+
+speaker:
+  - platform: i2s_audio
+    id: spk_hw
+    i2s_audio_id: i2s_out
+    i2s_dout_pin: GPIO23
+    dac_type: external
+    channel: mono
+    sample_rate: 48000
+    audio_dac: es_dac
+  # one hardware speaker, two sources: chimes and HA announcements
+  - platform: mixer
+    id: spk_mixer
+    output_speaker: spk_hw
+    num_channels: 1
+    source_speakers:
+      - id: mix_chime
+      - id: mix_media
+  - platform: resampler
+    id: spk_chime
+    output_speaker: mix_chime
+  - platform: resampler
+    id: spk_media
+    output_speaker: mix_media
+
+media_player:
+  - platform: speaker
+    id: panel_player
+    name: "Speaker"
+    announcement_pipeline:
+      speaker: spk_media
+      format: FLAC
+      num_channels: 1
+    # Notification chime, stored in flash. Downloaded once at build time.
+    files:
+      - id: chime_sound
+        file: ${cfg_chime_file}
+
+rtttl:
+  id: rtttl_player
+  speaker: spk_chime

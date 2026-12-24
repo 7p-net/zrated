@@ -1,0 +1,351 @@
+# =============================================================================
+#  widgets/p4-card-thermostat.yaml  -  thermostat with modes, set point, fan, outdoor and supply, 318x288
+#  vars: x, y (top-left, px), page (default page id)
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend ${page}
+      widgets:
+        - obj:
+            x: ${x}
+            y: ${y}
+            width: 318
+            height: 288
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 12
+                  y: 8
+                  text: "\U000F050F"
+                  text_font: mdi_20
+                  text_color: ${c_dim}
+              - label:
+                  id: th_title
+                  x: 38
+                  y: 10
+                  text: THERMOSTAT
+                  text_font: f_14
+                  text_color: ${c_dim}
+                  text_letter_space: 2
+              - label:
+                  x: 14
+                  y: 67
+                  text: Inside
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - obj:
+                  x: 76
+                  y: 62
+                  width: 112
+                  height: 28
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: th_in
+                        text: --
+                        text_font: f_18
+                        text_color: ${c_text}
+                        align: RIGHT_MID
+              - label:
+                  x: 14
+                  y: 111
+                  text: ${cfg_th_outdoor_label}
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - obj:
+                  x: 76
+                  y: 106
+                  width: 112
+                  height: 28
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: th_out
+                        text: --
+                        text_font: f_18
+                        text_color: ${c_text}
+                        align: RIGHT_MID
+              - label:
+                  x: 14
+                  y: 155
+                  text: ${cfg_th_supply_label}
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - obj:
+                  x: 76
+                  y: 150
+                  width: 112
+                  height: 28
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: th_sup
+                        text: --
+                        text_font: f_18
+                        text_color: ${c_text}
+                        align: RIGHT_MID
+              - button:
+                  x: 222
+                  y: 46
+                  width: 72
+                  height: 48
+                  styles: st_icon
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  on_click:
+                    - lambda: float t = id(th_target); if (std::isnan(t)) return; t += ${cfg_climate_step}; if (t > ${cfg_climate_max}) t = ${cfg_climate_max}; if (t < ${cfg_climate_min}) t = ${cfg_climate_min}; id(th_target) = t;
+                    - script.execute: th_show
+                    - script.execute: th_send
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: "\U000F0143"
+                        text_font: mdi_36
+              - obj:
+                  x: 210
+                  y: 94
+                  width: 96
+                  height: 52
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: th_sp
+                        text: --
+                        text_font: f_36
+                        text_color: ${c_text}
+                        align: CENTER
+              - button:
+                  x: 222
+                  y: 146
+                  width: 72
+                  height: 48
+                  styles: st_icon
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  on_click:
+                    - lambda: float t = id(th_target); if (std::isnan(t)) return; t += -${cfg_climate_step}; if (t > ${cfg_climate_max}) t = ${cfg_climate_max}; if (t < ${cfg_climate_min}) t = ${cfg_climate_min}; id(th_target) = t;
+                    - script.execute: th_show
+                    - script.execute: th_send
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: "\U000F0140"
+                        text_font: mdi_36
+              - obj:
+                  x: 12
+                  y: 212
+                  width: 294
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
+              - button:
+                  id: th_off
+                  x: 12
+                  y: 230
+                  width: 64
+                  height: 48
+                  styles: st_icon
+                  scrollable: false
+                  text_color: ${c_off}
+                  checked:
+                    text_color: ${c_text}
+                    bg_opa: 0%
+                    border_width: 0
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  on_click:
+                    - homeassistant.action:
+                        action: climate.set_hvac_mode
+                        data:
+                          entity_id: ${ent_climate}
+                          hvac_mode: 'off'
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: "\U000F0425"
+                        text_font: mdi_28
+              - button:
+                  id: th_heat
+                  x: 89
+                  y: 230
+                  width: 64
+                  height: 48
+                  styles: st_icon
+                  scrollable: false
+                  text_color: ${c_off}
+                  checked:
+                    text_color: ${c_text}
+                    bg_opa: 0%
+                    border_width: 0
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  on_click:
+                    - homeassistant.action:
+                        action: climate.set_hvac_mode
+                        data:
+                          entity_id: ${ent_climate}
+                          hvac_mode: heat
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: "\U000F0238"
+                        text_font: mdi_28
+              - button:
+                  id: th_cool
+                  x: 165
+                  y: 230
+                  width: 64
+                  height: 48
+                  styles: st_icon
+                  scrollable: false
+                  text_color: ${c_off}
+                  checked:
+                    text_color: ${c_text}
+                    bg_opa: 0%
+                    border_width: 0
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  on_click:
+                    - homeassistant.action:
+                        action: climate.set_hvac_mode
+                        data:
+                          entity_id: ${ent_climate}
+                          hvac_mode: cool
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: "\U000F0717"
+                        text_font: mdi_28
+              - button:
+                  x: 242
+                  y: 230
+                  width: 64
+                  height: 48
+                  styles: st_icon
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  on_click:
+                    - homeassistant.action:
+                        action: switch.toggle
+                        data:
+                          entity_id: ${ent_hvac_fan_switch}
+                  widgets:
+                    - label:
+                        id: th_fan
+                        align: CENTER
+                        text: "\U000F1472"
+                        text_font: mdi_28
+
+globals:
+  - id: th_target
+    type: float
+    initial_value: NAN
+script:
+  - id: th_show
+    mode: restart
+    then:
+      - lambda: |-
+          char b[16];
+          if (std::isnan(id(th_target))) return;
+          float t = id(th_target);
+          snprintf(b, sizeof(b), t == (int) t ? "%.0f\xC2\xB0" : "%.1f\xC2\xB0", t);
+          lv_label_set_text(id(th_sp), b);
+  - id: th_send
+    mode: restart
+    then:
+      - delay: 700ms
+      - homeassistant.action:
+          action: climate.set_temperature
+          data:
+            entity_id: ${ent_climate}
+            temperature: !lambda 'return id(th_target);'
+      - delay: 3s
+sensor:
+  - platform: homeassistant
+    id: th_cur
+    entity_id: ${ent_climate}
+    internal: true
+    attribute: current_temperature
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: th_in
+            text: !lambda 'char b[16]; if (std::isnan(x)) return std::string("--"); snprintf(b, sizeof(b), "%.1f\xC2\xB0", x); return std::string(b);'
+  - platform: homeassistant
+    id: th_set
+    entity_id: ${ent_climate}
+    internal: true
+    attribute: temperature
+    on_value:
+      then:
+        - lambda: if (!id(th_send).is_running()) id(th_target) = x;
+        - script.execute: th_show
+  - platform: homeassistant
+    id: th_outdoor
+    entity_id: ${ent_outdoor_temp}
+    internal: true
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: th_out
+            text: !lambda 'char b[16]; if (std::isnan(x)) return std::string("--"); snprintf(b, sizeof(b), "%.1f\xC2\xB0", x); return std::string(b);'
+  - platform: homeassistant
+    id: th_supply
+    entity_id: ${ent_supply_temp}
+    internal: true
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: th_sup
+            text: !lambda 'char b[16]; if (std::isnan(x)) return std::string("--"); snprintf(b, sizeof(b), "%.1f\xC2\xB0", x); return std::string(b);'
+text_sensor:
+  - platform: homeassistant
+    id: th_mode
+    entity_id: ${ent_climate}
+    internal: true
+    on_value:
+      then:
+        - lvgl.widget.update:
+            id: th_off
+            state:
+              checked: !lambda 'return x == "off";'
+        - lvgl.widget.update:
+            id: th_heat
+            state:
+              checked: !lambda 'return x == "heat";'
+        - lvgl.widget.update:
+            id: th_cool
+            state:
+              checked: !lambda 'return x == "cool";'
+  - platform: homeassistant
+    id: th_action
+    entity_id: ${ent_climate}
+    internal: true
+    attribute: hvac_action
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: th_title
+            text: !lambda 'std::string s = "THERMOSTAT \xC2\xB7 "; for (auto c : x) s += (char) toupper(c); return s;'
+  - platform: homeassistant
+    id: hvac_fan_state
+    entity_id: ${ent_hvac_fan_switch}
+    internal: true
+    on_value:
+      then:
+        - lambda: 'lv_label_set_text(id(th_fan), x == "on" ? "\U000F1474" : "\U000F1472");'

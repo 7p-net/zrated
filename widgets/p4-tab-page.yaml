@@ -1,0 +1,23 @@
+# =============================================================================
+#  widgets/p4-tab-page.yaml  -  a tab whose page is filled by cards (Home, Sensors, HVAC ...)
+#  vars: tab (short name), page (page id, pg_<tab>), label, icon (MDI, mdi_20)
+#  The first page in the device file is shown at boot; pg_home must exist.
+# =============================================================================
+
+packages:
+  tab_button: !include
+    file: ../platform/p4-tab-button.yaml
+    vars:
+      tab: ${tab}
+      page: ${page}
+      label: ${label}
+      icon: "${icon}"
+
+lvgl:
+  pages:
+    - id: ${page}
+      bg_color: ${c_bg}
+      bg_grad_color: ${c_bg2}
+      bg_grad_dir: VER
+      scrollable: false
+      widgets: []

@@ -1,0 +1,229 @@
+# =============================================================================
+#  widgets/p4-card-media.yaml  -  now playing with art and volume, 308x528
+#  Needs widgets/p4-data-media.yaml in the device file (include it once).
+#  vars: x, y (top-left, px), page (default page id)
+# =============================================================================
+
+
+lvgl:
+  pages:
+    - id: !extend ${page}
+      widgets:
+        - obj:
+            x: ${x}
+            y: ${y}
+            width: 308
+            height: 528
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 12
+                  y: 8
+                  text: "\U000F075A"
+                  text_font: mdi_20
+                  text_color: ${c_dim}
+              - label:
+                  x: 38
+                  y: 10
+                  text: MEDIA
+                  text_font: f_14
+                  text_color: ${c_dim}
+                  text_letter_space: 2
+              - image:
+                  id: img_home_art
+                  x: 28
+                  y: 44
+                  width: 250
+                  height: 250
+                  src: art_blank
+              - label:
+                  id: hm_title
+                  x: 10
+                  y: 308
+                  text: --
+                  text_font: f_20
+                  text_color: ${c_text}
+                  width: 286
+                  height: 26
+                  long_mode: DOT
+                  text_align: CENTER
+              - label:
+                  id: hm_state
+                  x: 10
+                  y: 340
+                  text: ''
+                  text_font: f_14
+                  text_color: ${c_dim}
+                  width: 286
+                  height: 18
+                  long_mode: DOT
+                  text_align: CENTER
+              - button:
+                  x: 30
+                  y: 378
+                  width: 64
+                  height: 56
+                  styles: st_icon
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  on_click:
+                    - homeassistant.action:
+                        action: media_player.media_previous_track
+                        data:
+                          entity_id: ${ent_media_player}
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: "\U000F04AE"
+                        text_font: mdi_36
+              - button:
+                  x: 114
+                  y: 374
+                  width: 80
+                  height: 64
+                  styles: st_icon
+                  scrollable: false
+                  text_color: ${c_text}
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  on_click:
+                    - homeassistant.action:
+                        action: media_player.media_play_pause
+                        data:
+                          entity_id: ${ent_media_player}
+                  widgets:
+                    - label:
+                        id: hm_play
+                        align: CENTER
+                        text: "\U000F040A"
+                        text_font: mdi_52
+              - button:
+                  x: 214
+                  y: 378
+                  width: 64
+                  height: 56
+                  styles: st_icon
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  on_click:
+                    - homeassistant.action:
+                        action: media_player.media_next_track
+                        data:
+                          entity_id: ${ent_media_player}
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: "\U000F04AD"
+                        text_font: mdi_36
+              - obj:
+                  x: 12
+                  y: 455
+                  width: 282
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
+              - button:
+                  x: 30
+                  y: 470
+                  width: 64
+                  height: 48
+                  styles: st_icon
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  on_click:
+                    - homeassistant.action:
+                        action: ${ent_script_volume_down}
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: "\U000F075E"
+                        text_font: mdi_28
+              - obj:
+                  x: 114
+                  y: 470
+                  width: 80
+                  height: 48
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: hm_vol_lbl
+                        text: --
+                        text_font: f_18
+                        text_color: ${c_text}
+                        align: CENTER
+              - button:
+                  x: 214
+                  y: 470
+                  width: 64
+                  height: 48
+                  styles: st_icon
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  on_click:
+                    - homeassistant.action:
+                        action: ${ent_script_volume_up}
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: "\U000F075D"
+                        text_font: mdi_28
+
+image:
+  - platform: online_image
+    id: art_online
+    url: ${cfg_ha_url}/local/${cfg_media_art_file}
+    format: BMP
+    type: RGB565
+    resize: 250x250
+    update_interval: never
+    on_download_finished:
+      - lvgl.image.update:
+          id: img_home_art
+          src: art_online
+    on_error:
+      - logger.log: Album art download failed
+script:
+  - id: !extend media_changed
+    then:
+      - lambda: |-
+          std::string title = id(mp_title).state;
+          std::string st = id(mp_state).state;
+          std::string artist = id(mp_artist).state;
+          if (title.empty() || title == "unknown" || title == "unavailable") title = "Nothing playing";
+          if (!st.empty()) st[0] = toupper(st[0]);
+          std::string sub = (artist.empty() || artist == "unknown") ? st : artist + " - " + st;
+          lv_label_set_text(id(hm_title), title.c_str());
+          lv_label_set_text(id(hm_state), sub.c_str());
+          std::string album = id(mp_album).state;
+          if (album == "unknown" || album == "unavailable" || album == "None") album = "";
+          std::string who = (artist == "unknown" || artist == "unavailable" || artist == "None") ? "" : artist;
+          const char *g = id(mp_state).state == "playing" ? "\U000F03E4" : "\U000F040A";
+          lv_label_set_text(id(hm_play), g);
+  - id: !extend media_art_changed
+    then:
+      - online_image.set_url:
+          id: art_online
+          url: !lambda 'return id(mp_art_url);'
+          update: true
+sensor:
+  - platform: homeassistant
+    id: hm_vol_level
+    entity_id: ${ent_media_volume}
+    internal: true
+    attribute: volume_level
+    on_value:
+      then:
+        - lvgl.label.update:
+            id: hm_vol_lbl
+            text: !lambda 'char b[8]; snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100)); return std::string(b);'

@@ -1,0 +1,506 @@
+# =============================================================================
+#  widgets/p4-card-hvac-air.yaml  -  HVAC air temperatures, 488x524
+#  Status and set point, return (hallway) / plenum / attic, the drop across the coil
+#  against a healthy range, and a 24 h graph of the three. Uses its own HA sensors.
+#  vars: page, x, y.  Substitutions: ent_climate, ent_hvac_return_temp, ent_hvac_plenum_temp,
+#  ent_hvac_attic_temp, ent_hvac_running, cfg_coil_drop_low/high/scale, cfg_hvac_return_label
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend ${page}
+      on_load:
+        - script.execute: hv_air_render
+      widgets:
+        - obj:
+            x: ${x}
+            y: ${y}
+            width: 488
+            height: 524
+            styles: st_card
+            scrollable: false
+            widgets:
+            - label:
+                x: 12
+                y: 8
+                text: "\U000F0510"
+                text_font: mdi_20
+                text_color: ${c_dim}
+            - label:
+                x: 38
+                y: 10
+                text: AIR TEMPERATURES
+                text_font: f_14
+                text_color: ${c_dim}
+                text_letter_space: 2
+            - label:
+                id: hv_st_icon
+                x: 16
+                y: 44
+                text: "\U000F001B"
+                text_font: mdi_22
+                text_color: ${c_dim}
+            - label:
+                id: hv_st_txt
+                x: 50
+                y: 45
+                text: '--'
+                text_font: f_20
+                text_color: ${c_text}
+            - label:
+                id: hv_st_set
+                x: -16
+                y: 50
+                align: TOP_RIGHT
+                text: ''
+                text_font: f_14
+                text_color: ${c_dim}
+            - obj:
+                x: 16
+                y: 84
+                width: 144
+                height: 96
+                styles: st_tile
+                scrollable: false
+                widgets:
+                - label:
+                    x: 12
+                    y: 10
+                    text: ${cfg_hvac_return_label}
+                    text_font: f_14
+                    text_color: ${c_dim}
+                - label:
+                    id: hv_c_ret
+                    x: 12
+                    y: 32
+                    text: '--'
+                    text_font: f_32
+                    text_color: ${c_text}
+            - obj:
+                x: 172
+                y: 84
+                width: 144
+                height: 96
+                styles: st_tile
+                scrollable: false
+                widgets:
+                - label:
+                    x: 12
+                    y: 10
+                    text: Plenum
+                    text_font: f_14
+                    text_color: ${c_dim}
+                - label:
+                    id: hv_c_ple
+                    x: 12
+                    y: 32
+                    text: '--'
+                    text_font: f_32
+                    text_color: ${c_cool}
+            - obj:
+                x: 328
+                y: 84
+                width: 144
+                height: 96
+                styles: st_tile
+                scrollable: false
+                widgets:
+                - label:
+                    x: 12
+                    y: 10
+                    text: Attic
+                    text_font: f_14
+                    text_color: ${c_dim}
+                - label:
+                    id: hv_c_att
+                    x: 12
+                    y: 32
+                    text: '--'
+                    text_font: f_32
+                    text_color: ${c_heat}
+            - label:
+                x: 16
+                y: 198
+                text: Drop across the coil
+                text_font: f_14
+                text_color: ${c_dim}
+            - label:
+                id: hv_drop_val
+                x: -116
+                y: 195
+                align: TOP_RIGHT
+                text: '--'
+                text_font: f_18
+                text_color: ${c_text}
+            - label:
+                id: hv_drop_st
+                x: -16
+                y: 198
+                align: TOP_RIGHT
+                text: ''
+                text_font: f_14
+                text_color: ${c_dim}
+            - obj:
+                x: 16
+                y: 226
+                width: 456
+                height: 8
+                styles: st_rule
+                radius: 4
+            - obj:
+                id: hv_drop_fill
+                x: 16
+                y: 226
+                width: 1
+                height: 8
+                styles: st_rule
+                radius: 4
+                bg_color: ${c_cool}
+                bg_opa: COVER
+            - obj:
+                id: hv_tick_lo
+                x: 16
+                y: 221
+                width: 2
+                height: 18
+                styles: st_rule
+                bg_color: ${c_text}
+                bg_opa: 70%
+                radius: 1
+            - obj:
+                id: hv_tick_hi
+                x: 16
+                y: 221
+                width: 2
+                height: 18
+                styles: st_rule
+                bg_color: ${c_text}
+                bg_opa: 70%
+                radius: 1
+            - label:
+                x: 16
+                y: 244
+                text: 0°
+                text_font: f_12
+                text_color: ${c_dim}
+            - label:
+                x: -16
+                y: 244
+                align: TOP_RIGHT
+                text: ${cfg_coil_drop_scale}°
+                text_font: f_12
+                text_color: ${c_dim}
+            - label:
+                x: 0
+                y: 244
+                align: TOP_MID
+                text: 'healthy ${cfg_coil_drop_low}° to ${cfg_coil_drop_high}°'
+                text_font: f_12
+                text_color: ${c_dim}
+            - obj:
+                x: 16
+                y: 280
+                width: 10
+                height: 10
+                styles: st_rule
+                bg_color: ${c_text}
+                bg_opa: COVER
+                radius: 2
+            - label:
+                x: 32
+                y: 276
+                text: ${cfg_hvac_return_label}
+                text_font: f_14
+                text_color: ${c_dim}
+            - obj:
+                x: 126
+                y: 280
+                width: 10
+                height: 10
+                styles: st_rule
+                bg_color: ${c_cool}
+                bg_opa: COVER
+                radius: 2
+            - label:
+                x: 142
+                y: 276
+                text: Plenum
+                text_font: f_14
+                text_color: ${c_dim}
+            - obj:
+                x: 236
+                y: 280
+                width: 10
+                height: 10
+                styles: st_rule
+                bg_color: ${c_heat}
+                bg_opa: COVER
+                radius: 2
+            - label:
+                x: 252
+                y: 276
+                text: Attic
+                text_font: f_14
+                text_color: ${c_dim}
+            - label:
+                x: -16
+                y: 276
+                align: TOP_RIGHT
+                text: Last 24 h
+                text_font: f_14
+                text_color: ${c_dim}
+            - obj:
+                x: 16
+                y: 302
+                width: 456
+                height: 1
+                styles: st_rule
+            - obj:
+                x: 16
+                y: 394
+                width: 456
+                height: 1
+                styles: st_rule
+            - obj:
+                x: 16
+                y: 486
+                width: 456
+                height: 1
+                styles: st_rule
+            - label:
+                id: hv_g_hi
+                x: -16
+                y: 304
+                align: TOP_RIGHT
+                text: ''
+                text_font: f_12
+                text_color: ${c_dim}
+            - label:
+                id: hv_g_mid
+                x: -16
+                y: 396
+                align: TOP_RIGHT
+                text: ''
+                text_font: f_12
+                text_color: ${c_dim}
+            - label:
+                id: hv_g_lo
+                x: -16
+                y: 470
+                align: TOP_RIGHT
+                text: ''
+                text_font: f_12
+                text_color: ${c_dim}
+            - line:
+                id: hv_ln_att
+                x: 16
+                y: 302
+                width: 456
+                height: 184
+                points:
+                - 0,183
+                - 455,183
+                line_width: 2
+                line_color: ${c_heat}
+                line_rounded: true
+            - line:
+                id: hv_ln_ret
+                x: 16
+                y: 302
+                width: 456
+                height: 184
+                points:
+                - 0,183
+                - 455,183
+                line_width: 2
+                line_color: ${c_text}
+                line_rounded: true
+            - line:
+                id: hv_ln_ple
+                x: 16
+                y: 302
+                width: 456
+                height: 184
+                points:
+                - 0,183
+                - 455,183
+                line_width: 2
+                line_color: ${c_cool}
+                line_rounded: true
+            - label:
+                x: 16
+                y: 494
+                text: 24 h ago
+                text_font: f_12
+                text_color: ${c_dim}
+            - label:
+                x: -16
+                y: 494
+                align: TOP_RIGHT
+                text: now
+                text_font: f_12
+                text_color: ${c_dim}
+
+globals:
+  - id: hv_hist                # 3 series x 48 half-hour samples
+    type: std::array<float, 144>
+    initial_value: '{}'
+  - id: hv_hist_n
+    type: int
+    initial_value: '0'
+interval:
+  - interval: 30min
+    then:
+      - script.execute: hist_sample
+script:
+  - id: hist_sample
+    then:
+    - lambda: |-
+        // shift each series left one slot and append the current reading
+        float src[3] = {id(hv_ret).state, id(hv_ple).state, id(hv_att).state};
+        auto &h = id(hv_hist);
+        for (int s = 0; s < 3; s++) {
+          float *row = &h[s * 48];
+          for (int i = 0; i < 48 - 1; i++) row[i] = row[i + 1];
+          float v = src[s];
+          if (std::isnan(v)) v = row[48 - 2];
+          row[48 - 1] = v;
+        }
+        if (id(hv_hist_n) < 48) id(hv_hist_n) += 1;
+    - script.execute: hist_render
+  - id: hist_render
+    then:
+    - lambda: |-
+        // return (hallway), plenum and attic on one scale, last 24 h
+        static lv_point_precise_t pts[3][48];
+        lv_obj_t *ln[3] = {id(hv_ln_ret)->obj, id(hv_ln_ple)->obj, id(hv_ln_att)->obj};
+        const int ser[3] = {0, 1, 2};
+        const int W = 456, H = 184;
+        auto &h = id(hv_hist);
+        int n = id(hv_hist_n);
+        if (n < 1) return;
+        float lo = NAN, hi = NAN;
+        for (int k = 0; k < 3; k++)
+          for (int i = 48 - n; i < 48; i++) {
+            float v = h[ser[k] * 48 + i];
+            if (std::isnan(v)) continue;
+            if (std::isnan(lo) || v < lo) lo = v;
+            if (std::isnan(hi) || v > hi) hi = v;
+          }
+        if (std::isnan(lo)) return;
+        if (hi - lo < 4.0f) { float m = (hi + lo) / 2.0f; lo = m - 2.0f; hi = m + 2.0f; }
+        lo = floorf(lo / 5.0f) * 5.0f; hi = ceilf(hi / 5.0f) * 5.0f;
+        for (int k = 0; k < 3; k++) {
+          int cnt = 0;
+          for (int i = 48 - n; i < 48; i++) {
+            float v = h[ser[k] * 48 + i];
+            if (std::isnan(v)) continue;
+            pts[k][cnt].x = (W - 1) - (int) roundf((48 - 1 - i) * (W - 1) / 47.0f);
+            pts[k][cnt].y = (H - 2) - (int) roundf((v - lo) / (hi - lo) * (H - 3)) + 1;
+            cnt++;
+          }
+          if (cnt == 1) { pts[k][1] = pts[k][0]; pts[k][0].x = W - 4; cnt = 2; }
+          if (cnt == 0) { pts[k][0].x = 0; pts[k][0].y = H - 1; pts[k][1].x = 0; pts[k][1].y = H - 1; cnt = 2; }
+          lv_line_set_points(ln[k], pts[k], cnt);
+        }
+        char b[16];
+        snprintf(b, sizeof(b), "%.0f\xC2\xB0", hi); lv_label_set_text(id(hv_g_hi), b);
+        snprintf(b, sizeof(b), "%.0f\xC2\xB0", (hi + lo) / 2.0f); lv_label_set_text(id(hv_g_mid), b);
+        snprintf(b, sizeof(b), "%.0f\xC2\xB0", lo); lv_label_set_text(id(hv_g_lo), b);
+  - id: hv_air_render
+    mode: restart
+    then:
+    - delay: 100ms
+    - lambda: |-
+        char b[48];
+        // status line
+        std::string a = id(hv_action).state, m = id(hv_mode).state;
+        std::string lab = a.empty() ? m : a;
+        uint32_t c = ${c_dim};
+        if (lab == "cooling") c = ${c_cool}; else if (lab == "heating") c = ${c_heat};
+        if (lab == "fan") lab = "Fan only";
+        if (!lab.empty() && lab[0] >= 'a' && lab[0] <= 'z') lab[0] -= 32;
+        lv_label_set_text(id(hv_st_txt), lab.empty() ? "--" : lab.c_str());
+        lv_obj_set_style_text_color(id(hv_st_icon), lv_color_hex(c), 0);
+        float sp = id(hv_target).state;
+        if (m == "off" || std::isnan(sp)) b[0] = 0; else snprintf(b, sizeof(b), "Set to %.0f\xC2\xB0", sp);
+        lv_label_set_text(id(hv_st_set), b);
+        // three readings
+        auto temp = [&](lv_obj_t *l, float v) {
+          if (std::isnan(v)) snprintf(b, sizeof(b), "--"); else snprintf(b, sizeof(b), "%.1f\xC2\xB0", v);
+          lv_label_set_text(l, b);
+        };
+        float r = id(hv_ret).state, p = id(hv_ple).state;
+        temp(id(hv_c_ret), r); temp(id(hv_c_ple), p); temp(id(hv_c_att), id(hv_att).state);
+        // drop across the coil
+        const float lo = ${cfg_coil_drop_low}, hi = ${cfg_coil_drop_high}, mx = ${cfg_coil_drop_scale}, W = 456;
+        auto px = [&](float x) { return (int) roundf(std::max(0.0f, std::min(1.0f, x / mx)) * W); };
+        lv_obj_set_x(id(hv_tick_lo), 16 + px(lo) - 1);
+        lv_obj_set_x(id(hv_tick_hi), 16 + px(hi) - 1);
+        bool run = id(hv_run).has_state() && id(hv_run).state;
+        if (std::isnan(r) || std::isnan(p)) {
+          lv_label_set_text(id(hv_drop_val), "--");
+          lv_label_set_text(id(hv_drop_st), "");
+          lv_obj_set_width(id(hv_drop_fill), 0);
+        } else {
+          float d = r - p;
+          snprintf(b, sizeof(b), "%.1f\xC2\xB0", d);
+          lv_label_set_text(id(hv_drop_val), b);
+          bool ok = d >= lo && d <= hi;
+          lv_label_set_text(id(hv_drop_st), !run ? "Not running" : ok ? "Normal" : (d < lo ? "Low" : "High"));
+          lv_obj_set_style_text_color(id(hv_drop_st), lv_color_hex(!run ? ${c_dim} : ok ? ${c_up} : ${c_warn}), 0);
+          lv_obj_set_width(id(hv_drop_fill), std::max(px(d), 1));
+          lv_obj_set_style_bg_color(id(hv_drop_fill), lv_color_hex(run ? ${c_cool} : ${c_off}), 0);
+        }
+sensor:
+  - platform: homeassistant
+    id: hv_ret
+    entity_id: ${ent_hvac_return_temp}
+    internal: true
+    on_value:
+      - script.execute: hv_air_render
+      - if:
+          condition:
+            lambda: return id(hv_hist_n) == 0;
+          then:
+            - script.execute: hist_sample
+  - platform: homeassistant
+    id: hv_ple
+    entity_id: ${ent_hvac_plenum_temp}
+    internal: true
+    on_value:
+      - script.execute: hv_air_render
+  - platform: homeassistant
+    id: hv_att
+    entity_id: ${ent_hvac_attic_temp}
+    internal: true
+    on_value:
+      - script.execute: hv_air_render
+  - platform: homeassistant
+    id: hv_target
+    entity_id: ${ent_climate}
+    attribute: temperature
+    internal: true
+    on_value:
+      - script.execute: hv_air_render
+text_sensor:
+  - platform: homeassistant
+    id: hv_action
+    entity_id: ${ent_climate}
+    attribute: hvac_action
+    internal: true
+    on_value:
+      - script.execute: hv_air_render
+  - platform: homeassistant
+    id: hv_mode
+    entity_id: ${ent_climate}
+    internal: true
+    on_value:
+      - script.execute: hv_air_render
+binary_sensor:
+  - platform: homeassistant
+    id: hv_run
+    entity_id: ${ent_hvac_running}
+    internal: true
+    on_state:
+      - script.execute: hv_air_render

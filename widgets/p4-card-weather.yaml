@@ -1,0 +1,405 @@
+# =============================================================================
+#  widgets/p4-card-weather.yaml  -  clock / weather / 5-day forecast, 318x232
+#  Forecast comes from weather.get_forecasts (no HA template needed).
+#  vars: x, y (top-left, px), page (default page id)
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend ${page}
+      widgets:
+        - obj:
+            x: ${x}
+            y: ${y}
+            width: 318
+            height: 232
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 12
+                  y: 8
+                  text: 󰖕
+                  text_font: mdi_20
+                  text_color: ${c_dim}
+              - label:
+                  x: 38
+                  y: 10
+                  text: WEATHER
+                  text_font: f_14
+                  text_color: ${c_dim}
+                  text_letter_space: 2
+              - label:
+                  id: wx_icon
+                  x: 14
+                  y: 38
+                  text: 󰖐
+                  text_font: mdi_52
+                  text_color: ${c_gold}
+              - label:
+                  id: wx_temp
+                  x: 78
+                  y: 36
+                  text: --°
+                  text_font: f_40
+                  text_color: ${c_text}
+              - label:
+                  id: wx_cond
+                  x: 80
+                  y: 82
+                  text: --
+                  text_font: f_14
+                  text_color: ${c_soft}
+              - label:
+                  id: wx_stats
+                  x: -14
+                  y: 38
+                  text: --
+                  text_font: f_14
+                  text_color: ${c_soft}
+                  align: TOP_RIGHT
+                  text_align: RIGHT
+                  text_line_space: 4
+              - obj:
+                  x: 12
+                  y: 112
+                  width: 292
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
+              - obj:
+                  x: 12
+                  y: 118
+                  width: 57
+                  height: 108
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: fc_day0
+                        y: 2
+                        text: --
+                        text_font: f_14
+                        text_color: ${c_dim}
+                        align: TOP_MID
+                    - label:
+                        id: fc_ico0
+                        y: 24
+                        text: 󰖐
+                        text_font: mdi_26
+                        text_color: ${c_soft}
+                        align: TOP_MID
+                    - label:
+                        id: fc_hi0
+                        y: 58
+                        text: --
+                        text_font: f_16
+                        text_color: ${c_text}
+                        align: TOP_MID
+                    - label:
+                        id: fc_lo0
+                        y: 82
+                        text: ''
+                        text_font: f_14
+                        text_color: ${c_dim}
+                        align: TOP_MID
+              - obj:
+                  x: 71
+                  y: 118
+                  width: 57
+                  height: 108
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: fc_day1
+                        y: 2
+                        text: --
+                        text_font: f_14
+                        text_color: ${c_dim}
+                        align: TOP_MID
+                    - label:
+                        id: fc_ico1
+                        y: 24
+                        text: 󰖐
+                        text_font: mdi_26
+                        text_color: ${c_soft}
+                        align: TOP_MID
+                    - label:
+                        id: fc_hi1
+                        y: 58
+                        text: --
+                        text_font: f_16
+                        text_color: ${c_text}
+                        align: TOP_MID
+                    - label:
+                        id: fc_lo1
+                        y: 82
+                        text: ''
+                        text_font: f_14
+                        text_color: ${c_dim}
+                        align: TOP_MID
+              - obj:
+                  x: 130
+                  y: 118
+                  width: 57
+                  height: 108
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: fc_day2
+                        y: 2
+                        text: --
+                        text_font: f_14
+                        text_color: ${c_dim}
+                        align: TOP_MID
+                    - label:
+                        id: fc_ico2
+                        y: 24
+                        text: 󰖐
+                        text_font: mdi_26
+                        text_color: ${c_soft}
+                        align: TOP_MID
+                    - label:
+                        id: fc_hi2
+                        y: 58
+                        text: --
+                        text_font: f_16
+                        text_color: ${c_text}
+                        align: TOP_MID
+                    - label:
+                        id: fc_lo2
+                        y: 82
+                        text: ''
+                        text_font: f_14
+                        text_color: ${c_dim}
+                        align: TOP_MID
+              - obj:
+                  x: 189
+                  y: 118
+                  width: 57
+                  height: 108
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: fc_day3
+                        y: 2
+                        text: --
+                        text_font: f_14
+                        text_color: ${c_dim}
+                        align: TOP_MID
+                    - label:
+                        id: fc_ico3
+                        y: 24
+                        text: 󰖐
+                        text_font: mdi_26
+                        text_color: ${c_soft}
+                        align: TOP_MID
+                    - label:
+                        id: fc_hi3
+                        y: 58
+                        text: --
+                        text_font: f_16
+                        text_color: ${c_text}
+                        align: TOP_MID
+                    - label:
+                        id: fc_lo3
+                        y: 82
+                        text: ''
+                        text_font: f_14
+                        text_color: ${c_dim}
+                        align: TOP_MID
+              - obj:
+                  x: 248
+                  y: 118
+                  width: 57
+                  height: 108
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: fc_day4
+                        y: 2
+                        text: --
+                        text_font: f_14
+                        text_color: ${c_dim}
+                        align: TOP_MID
+                    - label:
+                        id: fc_ico4
+                        y: 24
+                        text: 󰖐
+                        text_font: mdi_26
+                        text_color: ${c_soft}
+                        align: TOP_MID
+                    - label:
+                        id: fc_hi4
+                        y: 58
+                        text: --
+                        text_font: f_16
+                        text_color: ${c_text}
+                        align: TOP_MID
+                    - label:
+                        id: fc_lo4
+                        y: 82
+                        text: ''
+                        text_font: f_14
+                        text_color: ${c_dim}
+                        align: TOP_MID
+
+interval:
+  - interval: ${cfg_forecast_refresh}
+    then:
+      - script.execute: fetch_forecast
+script:
+  - id: wx_render
+    mode: restart
+    then:
+      - delay: 100ms
+      - lambda: |2
+
+          std::string c = id(wx_state).state;
+          auto glyph = [](const std::string &c) -> const char * {
+            if (c == "sunny") return "\U000F0599";
+            if (c == "clear-night") return "\U000F0594";
+            if (c == "partlycloudy") return "\U000F0595";
+            if (c == "rainy") return "\U000F0597";
+            if (c == "pouring") return "\U000F0596";
+            if (c == "lightning") return "\U000F0593";
+            if (c == "lightning-rainy") return "\U000F067E";
+            if (c == "fog") return "\U000F0591";
+            if (c == "snowy" || c == "snowy-rainy") return "\U000F0598";
+            if (c == "windy" || c == "windy-variant") return "\U000F059D";
+            if (c == "hail") return "\U000F0592";
+            return "\U000F0590";
+          };
+          std::string nice = c;
+          if (c == "partlycloudy") nice = "Partly cloudy";
+          else if (c == "clear-night") nice = "Clear";
+          else if (c == "lightning-rainy") nice = "Storms";
+          else if (!nice.empty()) { nice[0] = toupper(nice[0]); for (auto &ch : nice) if (ch == '-') ch = ' '; }
+          lv_label_set_text(id(wx_icon), glyph(c));
+          lv_label_set_text(id(wx_cond), nice.c_str());
+          char b[96];
+          if (!std::isnan(id(wx_t).state)) { snprintf(b, sizeof(b), "%.0f\xC2\xB0", id(wx_t).state); lv_label_set_text(id(wx_temp), b); }
+          static const char *dirs[] = {"N", "NE", "E", "SE", "S", "SW", "W", "NW"};
+          float br = id(wx_bearing).state;
+          const char *dir = std::isnan(br) ? "" : dirs[((int) ((br + 22.5f) / 45.0f)) % 8];
+          snprintf(b, sizeof(b), "%.0f%% RH\n%.2f inHg\n%s %.0f mph", id(wx_rh).state, id(wx_pres).state, dir, id(wx_wind).state);
+          lv_label_set_text(id(wx_stats), b);
+  - id: fetch_forecast
+    mode: single
+    then:
+      - if:
+          condition:
+            api.connected: null
+          then:
+            - homeassistant.action:
+                action: weather.get_forecasts
+                data:
+                  entity_id: ${ent_weather}
+                  type: daily
+                capture_response: true
+                on_success:
+                  - lambda: |2
+
+                      auto glyph = [](const std::string &c) -> const char * {
+                        if (c == "sunny") return "\U000F0599";
+                        if (c == "clear-night") return "\U000F0594";
+                        if (c == "partlycloudy") return "\U000F0595";
+                        if (c == "rainy") return "\U000F0597";
+                        if (c == "pouring") return "\U000F0596";
+                        if (c == "lightning") return "\U000F0593";
+                        if (c == "lightning-rainy") return "\U000F067E";
+                        if (c == "fog") return "\U000F0591";
+                        if (c == "snowy" || c == "snowy-rainy") return "\U000F0598";
+                        if (c == "windy" || c == "windy-variant") return "\U000F059D";
+                        if (c == "hail") return "\U000F0592";
+                        return "\U000F0590";
+                      };
+                      lv_obj_t *day[] = {id(fc_day0), id(fc_day1), id(fc_day2), id(fc_day3), id(fc_day4)};
+                      lv_obj_t *ico[] = {id(fc_ico0), id(fc_ico1), id(fc_ico2), id(fc_ico3), id(fc_ico4)};
+                      lv_obj_t *hi[] = {id(fc_hi0), id(fc_hi1), id(fc_hi2), id(fc_hi3), id(fc_hi4)};
+                      lv_obj_t *lo[] = {id(fc_lo0), id(fc_lo1), id(fc_lo2), id(fc_lo3), id(fc_lo4)};
+                      JsonObjectConst root = response["response"].is<JsonObjectConst>() ? response["response"].as<JsonObjectConst>() : response;
+                      JsonArrayConst days = root["${ent_weather}"]["forecast"];
+                      static const char *names[] = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+                      static const int off[] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};
+                      int i = 0;
+                      for (JsonObjectConst d : days) {
+                        if (i >= 5) break;
+                        int y = 0, m = 0, dd = 0;
+                        const char *iso = d["datetime"] | "";
+                        if (sscanf(iso, "%d-%d-%d", &y, &m, &dd) == 3 && m >= 1 && m <= 12) {
+                          if (m < 3) y -= 1;
+                          lv_label_set_text(day[i], names[(y + y / 4 - y / 100 + y / 400 + off[m - 1] + dd) % 7]);
+                        }
+                        lv_label_set_text(ico[i], glyph(std::string(d["condition"] | "")));
+                        char b[16];
+                        float h = d["temperature"] | NAN;
+                        float l = d["templow"] | NAN;
+                        if (std::isnan(h)) snprintf(b, sizeof(b), "--"); else snprintf(b, sizeof(b), "%.0f\xC2\xB0", h);
+                        lv_label_set_text(hi[i], b);
+                        if (std::isnan(l)) b[0] = 0; else snprintf(b, sizeof(b), "%.0f\xC2\xB0", l);
+                        lv_label_set_text(lo[i], b);
+                        i++;
+                      }
+                on_error:
+                  - logger.log:
+                      level: WARN
+                      format: 'Forecast failed: %s'
+                      args:
+                        - error.c_str()
+  - id: !extend on_ha_connected
+    then:
+      - script.execute: fetch_forecast
+sensor:
+  - platform: homeassistant
+    id: wx_t
+    entity_id: ${ent_weather}
+    internal: true
+    attribute: temperature
+    on_value:
+      then:
+        - script.execute: wx_render
+  - platform: homeassistant
+    id: wx_rh
+    entity_id: ${ent_weather}
+    internal: true
+    attribute: humidity
+    on_value:
+      then:
+        - script.execute: wx_render
+  - platform: homeassistant
+    id: wx_pres
+    entity_id: ${ent_weather}
+    internal: true
+    attribute: pressure
+    on_value:
+      then:
+        - script.execute: wx_render
+  - platform: homeassistant
+    id: wx_wind
+    entity_id: ${ent_weather}
+    internal: true
+    attribute: wind_speed
+    on_value:
+      then:
+        - script.execute: wx_render
+  - platform: homeassistant
+    id: wx_bearing
+    entity_id: ${ent_weather}
+    internal: true
+    attribute: wind_bearing
+    on_value:
+      then:
+        - script.execute: wx_render
+text_sensor:
+  - platform: homeassistant
+    id: wx_state
+    entity_id: ${ent_weather}
+    internal: true
+    on_value:
+      then:
+        - script.execute: wx_render

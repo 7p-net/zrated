@@ -1,0 +1,551 @@
+# =============================================================================
+#  platform/p4-core.yaml  -  base for the 1024x600 ESP32-P4 CrowPanels (7" and 10")
+#  What only the P4 panels have: the top bar with clock, date, tab strip and
+#  status icons; fonts; styles; colour defaults; page plumbing. Behaviour shared
+#  with other panels lives in common/, screens in widgets/ and houses/.
+#
+#  Fonts, styles and colours defined here are the names common/ and widgets/
+#  rely on: an S3 platform file must provide the same ones.
+#
+#  Events other files hook into with !extend (see README):
+#    script on_ha_connected    5 s after Home Assistant connects
+#    script settings_changed   a display or volume setting changed
+#  Written for LVGL 9.5 (ESPHome 2026.10) and newer: no lv_obj_set_hidden.
+# =============================================================================
+
+substitutions:
+  device_name: zrated-panel
+  friendly_name: Z-Rated Panel
+  cfg_ha_url: http://homeassistant.local
+  cfg_tz: America/New_York
+  ent_tts: tts.piper
+  ent_self_media_player: media_player.zrated_panel_speaker
+  cfg_tts_test_message: This is a test announcement.
+  cfg_font_url: https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Regular.ttf
+  cfg_clock_font_url: https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Light.ttf
+  c_bg: '0x000000'
+  c_bg2: '0x000000'             # page gradient bottom colour (same as c_bg = flat)
+  c_card: '0x191919'
+  c_bar: '0x2C2C2C'             # top bar
+  c_line: '0x2A2A2A'
+  c_btn_top: '0x383838'
+  c_btn_bot: '0x2C2C2C'
+  c_btn_border: '0x444444'
+  c_gold: '0xCC9900'
+  c_gold_hi: '0xE6B422'
+  c_text: '0xFFFFFF'
+  c_soft: '0xBBBBBB'
+  c_dim: '0x999999'
+  c_off: '0x5F5F5F'            # inactive HVAC mode icon
+  c_up: '0x4CAF50'
+  c_down: '0xEF5350'
+  c_cool: '0x4FC3F7'            # cooling / cold readings
+  c_heat: '0xFFA726'            # heating / hot readings
+  c_warn: '0xFFD54F'            # out of range
+  cfg_th_outdoor_label: Outside # thermostat card, left reading
+  cfg_th_supply_label: Supply   # thermostat card, right reading
+  cfg_hvac_return_label: Return # widgets/p4-card-hvac-air: name of the return-air reading
+  cfg_coil_drop_low: '14'       # widgets/p4-card-hvac-air: healthy drop across the coil (deg)
+  cfg_coil_drop_high: '22'
+  cfg_coil_drop_scale: '30'
+  cfg_screen_w: '1024'
+  cfg_screen_h: '600'
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+  min_version: 2026.10.0
+  on_boot:
+    - priority: -100
+      then:
+        - lvgl.page.show: pg_home
+api:
+  on_client_connected:
+    - if:
+        condition:
+          lambda: return client_info.find("Home Assistant ") == 0;
+        then:
+          - lvgl.widget.show: ico_ha
+          - delay: 5s
+          - script.execute: on_ha_connected
+  on_client_disconnected:
+    - if:
+        condition:
+          lambda: return client_info.find("Home Assistant ") == 0;
+        then:
+          - lvgl.widget.hide: ico_ha
+time:
+  - platform: homeassistant
+    id: ha_time
+    timezone: ${cfg_tz}
+http_request:
+  timeout: 5s
+  verify_ssl: false
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          auto t = id(ha_time).now();
+          if (!t.is_valid()) return;
+          char b[24];
+          int h = t.hour % 12;
+          if (h == 0) h = 12;
+          snprintf(b, sizeof(b), "%d:%02d %s", h, t.minute, t.hour < 12 ? "AM" : "PM");
+          if (strcmp(lv_label_get_text(id(lbl_time)), b) != 0) lv_label_set_text(id(lbl_time), b);
+          t.strftime(b, sizeof(b), "%a, %b %d");
+          if (strcmp(lv_label_get_text(id(lbl_date)), b) != 0) lv_label_set_text(id(lbl_date), b);
+
+button:
+  - platform: restart
+    id: btn_restart
+    name: Restart
+
+font:
+  # Screensaver clock: digits only, light weight
+  - file: ${cfg_clock_font_url}
+    id: f_clock
+    size: 150
+    bpp: 4
+    glyphs: '0123456789:'
+  # Text fonts. GF_Latin_Core covers accents, curly quotes and dashes.
+  - file: ${cfg_font_url}
+    id: f_12
+    size: 12
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_14
+    size: 14
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_16
+    size: 16
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_18
+    size: 18
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_20
+    size: 20
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_24
+    size: 24
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_26
+    size: 26
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_28
+    size: 28
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_32
+    size: 32
+    bpp: 4
+    glyphsets: [GF_Latin_Kernel]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_36
+    size: 36
+    bpp: 4
+    glyphsets: [GF_Latin_Kernel]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_40
+    size: 40
+    bpp: 4
+    glyphsets: [GF_Latin_Kernel]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_44
+    size: 44
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_48
+    size: 48
+    bpp: 4
+    glyphsets: [GF_Latin_Kernel]
+    ignore_missing_glyphs: true
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_22
+    size: 22
+    bpp: 4
+    glyphs:
+      - "\U000F0156"
+      - "\U000F0210"
+      - "\U000F0290"
+      - "\U000F02C8"
+      - "\U000F02E3"
+      - "\U000F0335"
+      - "\U000F03E4"
+      - "\U000F040A"
+      - "\U000F04AD"
+      - "\U000F04AE"
+      - "\U000F04B9"
+      - "\U000F0590"
+      - "\U000F0591"
+      - "\U000F0592"
+      - "\U000F0593"
+      - "\U000F0594"
+      - "\U000F0595"
+      - "\U000F0596"
+      - "\U000F0597"
+      - "\U000F0598"
+      - "\U000F0599"
+      - "\U000F059D"
+      - "\U000F067E"
+      - "\U000F06B5"
+      - "\U000F075D"
+      - "\U000F075E"
+      - "\U000F0769"
+      - "\U000F08DD"
+      - "\U000F0A70"
+      - "\U000F0B8D"
+      - "\U000F0F48"
+      - "\U000F109E"
+      - "\U000F1798"
+      - "\U000F179B"
+      - "\U000F1817"
+      - "\U000F1819"
+      - "\U000F181C"
+      - "\U000F1A6B"
+      - "\U000F1A6C"
+      - "\U000F112B"
+      - "\U000F1352"
+      - "\U000F08EB"
+      - "\U000F06D9"
+      - "\U000F146E"
+      - "\U000F0F54"
+      - "\U000F1239"
+      - "\U000F09A0"
+      - "\U000F05A8"
+      - "\U000F024A"
+      - "\U000F1055"
+      - "\U000F001B"
+      - "\U000F028F"
+      - "\U000F1818"
+      - "\U000F1054"
+      - "\U000F11E1"
+      - "\U000F12BA"
+      - "\U000F12D3"
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_28
+    size: 28
+    bpp: 4
+    glyphs:
+      - "\U000F0238"
+      - "\U000F0425"
+      - "\U000F0717"
+      - "\U000F075D"
+      - "\U000F075E"
+      - "\U000F1472"
+      - "\U000F1474"
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_20
+    size: 20
+    bpp: 4
+    glyphs:
+      - "\U000F009E"
+      - "\U000F012A"
+      - "\U000F0210"
+      - "\U000F02DC"
+      - "\U000F0339"
+      - "\U000F040C"
+      - "\U000F042B"
+      - "\U000F0493"
+      - "\U000F050F"
+      - "\U000F0595"
+      - "\U000F075A"
+      - "\U000F1253"
+      - "\U000F0510"
+      - "\U000F051B"
+      - "\U000F0F54"
+      - "\U000F112B"
+      - "\U000F0E66"
+      - "\U000F081A"
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_26
+    size: 26
+    bpp: 4
+    glyphs:
+      - "\U000F0156"
+      - "\U000F0210"
+      - "\U000F0290"
+      - "\U000F02C8"
+      - "\U000F02E3"
+      - "\U000F0335"
+      - "\U000F03E4"
+      - "\U000F040A"
+      - "\U000F04AD"
+      - "\U000F04AE"
+      - "\U000F04B9"
+      - "\U000F0590"
+      - "\U000F0591"
+      - "\U000F0592"
+      - "\U000F0593"
+      - "\U000F0594"
+      - "\U000F0595"
+      - "\U000F0596"
+      - "\U000F0597"
+      - "\U000F0598"
+      - "\U000F0599"
+      - "\U000F059D"
+      - "\U000F067E"
+      - "\U000F06B5"
+      - "\U000F075D"
+      - "\U000F075E"
+      - "\U000F0769"
+      - "\U000F08DD"
+      - "\U000F0A70"
+      - "\U000F0B8D"
+      - "\U000F0F48"
+      - "\U000F109E"
+      - "\U000F1798"
+      - "\U000F179B"
+      - "\U000F1817"
+      - "\U000F1819"
+      - "\U000F181C"
+      - "\U000F1A6B"
+      - "\U000F1A6C"
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_36
+    size: 36
+    bpp: 4
+    glyphs:
+      - "\U000F0140"
+      - "\U000F0143"
+      - "\U000F03E4"
+      - "\U000F040A"
+      - "\U000F04AD"
+      - "\U000F04AE"
+      - "\U000F075D"
+      - "\U000F075E"
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_52
+    size: 52
+    bpp: 4
+    glyphs:
+      - "\U000F0045"
+      - "\U000F005D"
+      - "\U000F009E"
+      - "\U000F0140"
+      - "\U000F0143"
+      - "\U000F03E4"
+      - "\U000F040A"
+      - "\U000F0425"
+      - "\U000F04DB"
+      - "\U000F0590"
+      - "\U000F0591"
+      - "\U000F0592"
+      - "\U000F0593"
+      - "\U000F0594"
+      - "\U000F0595"
+      - "\U000F0596"
+      - "\U000F0597"
+      - "\U000F0598"
+      - "\U000F0599"
+      - "\U000F059D"
+      - "\U000F067E"
+      - "\U000F1472"
+      - "\U000F1473"
+      - "\U000F1474"
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_88
+    size: 88
+    bpp: 4
+    glyphs:
+      - "\U000F042B"
+
+script:
+  - id: on_ha_connected
+    then:
+      - logger.log:
+          format: Home Assistant connected
+          level: DEBUG
+  - id: settings_changed
+    then:
+      - logger.log:
+          format: Settings changed
+          level: VERY_VERBOSE
+
+lvgl:
+  touchscreens:
+    - my_touchscreen
+  buffer_size: 50%
+  byte_order: little_endian
+  color_depth: 16
+  log_level: WARN
+  text_font: f_16
+  text_color: ${c_soft}
+  bg_color: ${c_bg}
+  style_definitions:
+    - id: st_card
+      bg_color: ${c_card}
+      bg_opa: COVER
+      border_color: ${c_line}
+      border_width: 1
+      radius: 14
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+    - id: st_tile                 # soft inner tile inside a card
+      bg_color: '0xFFFFFF'
+      bg_opa: 6%
+      border_width: 0
+      radius: 12
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+    - id: st_plain
+      bg_opa: 0%
+      border_width: 0
+      radius: 0
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+    - id: st_rule
+      bg_color: ${c_line}
+      bg_opa: COVER
+      border_width: 0
+      radius: 0
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+    - id: st_btn
+      bg_color: ${c_btn_top}
+      bg_grad_color: ${c_btn_bot}
+      bg_grad_dir: VER
+      bg_opa: COVER
+      border_color: ${c_btn_border}
+      border_width: 1
+      radius: 10
+      text_color: ${c_text}
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+    - id: st_icon
+      bg_opa: 0%
+      border_width: 0
+      radius: 10
+      text_color: ${c_soft}
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+    - id: st_flat
+      bg_opa: 0%
+      border_width: 1
+      border_opa: 0%
+      radius: 10
+      text_color: ${c_soft}
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+    - id: st_group
+      bg_opa: 0%
+      border_width: 1
+      border_color: ${c_gold}
+      border_opa: 0%
+      radius: 10
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+    - id: st_tab
+      bg_opa: 0%
+      radius: 0
+      border_side: BOTTOM
+      border_width: 3
+      border_color: ${c_gold}
+      border_opa: 0%
+      text_color: '0xAAAAAA'
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+  top_layer:
+    widgets:
+      - obj:
+          id: top_bar
+          x: 0
+          y: 0
+          width: ${cfg_screen_w}
+          height: 56
+          styles: st_plain
+          scrollable: false
+          bg_color: ${c_bar}
+          bg_opa: COVER
+          widgets:
+            - label:
+                id: lbl_time
+                x: 14
+                y: 4
+                text: --:--
+                text_font: f_24
+                text_color: ${c_text}
+            - label:
+                id: lbl_date
+                x: 14
+                y: 34
+                text: ''
+                text_font: f_14
+                text_color: ${c_dim}
+            # tab buttons are added by widgets/p4-tab-*.yaml, left to right in include order
+            - obj:
+                id: tab_bar
+                x: 152
+                y: 0
+                width: 734
+                height: 56
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: ROW
+                  flex_align_main: START
+                  flex_align_cross: CENTER
+                  flex_align_track: CENTER
+                  pad_column: 0
+                widgets: []
+            # status icons; widgets/p4-bar-*.yaml add to it
+            - obj:
+                id: status_bar
+                x: 886
+                y: 0
+                width: 138
+                height: 56
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: ROW
+                  flex_align_main: END
+                  flex_align_cross: CENTER
+                  flex_align_track: CENTER
+                  pad_column: 10
+                pad_right: 14
+                widgets:
+                  - label:
+                      id: ico_ha
+                      text: 󰌹
+                      text_font: mdi_20
+                      text_color: ${c_soft}
+                      hidden: true

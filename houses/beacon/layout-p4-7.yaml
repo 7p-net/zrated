@@ -1,0 +1,58 @@
+# =============================================================================
+#  houses/beacon/layout-p4-7.yaml  -  house beacon, 7" CrowPanel screens
+#  Which tabs this panel shows (buttons appear in this order) and where each
+#  widget sits on them. Only placement here: every widget's behaviour lives in
+#  widgets/ and common/, so a fix there reaches every panel.
+#  Tabs: Home | Media | Printer | Markets | Settings.
+# =============================================================================
+
+packages:
+  # ---- shared data (include once; used by the media card and the media tab)
+  data_media: !include ../../widgets/p4-data-media.yaml
+  # ---- tabs, left to right
+  tab_home: !include {file: ../../widgets/p4-tab-page.yaml, vars: {tab: home, page: pg_home, label: Home, icon: "\U000F02DC"}}
+  tab_media: !include ../../widgets/p4-tab-media.yaml
+  tab_printer: !include ../../widgets/p4-tab-printer.yaml
+  tab_markets: !include ../../widgets/p4-tab-markets.yaml
+  tab_settings: !include ../../widgets/p4-tab-settings.yaml
+  # ---- home tab cards
+  card_weather: !include {file: ../../widgets/p4-card-weather.yaml, vars: {page: pg_home, x: 8, y: 64}}
+  card_thermostat: !include {file: ../../widgets/p4-card-thermostat.yaml, vars: {page: pg_home, x: 8, y: 304}}
+  card_lights: !include {file: ../../widgets/p4-card-lights.yaml, vars: {page: pg_home, x: 334, y: 64}}
+  card_media: !include {file: ../../widgets/p4-card-media.yaml, vars: {page: pg_home, x: 708, y: 64}}
+  bar_amps: !include ../../widgets/p4-bar-amps.yaml
+  # Kitchen
+  lights_kitchen: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 0, room: kitchen, name: Kitchen, icon: "\U000F0290", group: '${ent_kitchen_group}'}}
+  lights_kitchen_0: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 0, col: 0, room: kitchen, entity: '${ent_kitchen_1}', name: Ceiling, icon: "\U000F179B", title: Kitchen ceiling}}
+  lights_kitchen_1: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 0, col: 1, room: kitchen, entity: '${ent_kitchen_2}', name: Pendant, icon: "\U000F0769", title: Kitchen pendant}}
+  lights_kitchen_2: !include {file: ../../widgets/p4-card-lights-cell-toggle.yaml, vars: {page: pg_home, row: 0, col: 2, room: kitchen, entity: '${ent_kitchen_3}', name: Counter, icon: "\U000F181C"}}
+  # Living
+  lights_living: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 1, room: living, name: Living, icon: "\U000F04B9", group: '${ent_living_group}'}}
+  lights_living_0: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 1, col: 0, room: living, entity: '${ent_living_1}', name: Ceiling, icon: "\U000F179B", title: Living ceiling}}
+  lights_living_1: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 1, col: 1, room: living, entity: '${ent_living_2}', name: Pendant, icon: "\U000F0769", title: Living pendant}}
+  lights_living_2: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 1, col: 2, room: living, entity: '${ent_living_3}', name: Lamp, icon: "\U000F08DD", title: Living lamp}}
+  # Dining
+  lights_dining: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 2, room: dining, name: Dining, icon: "\U000F0A70", group: '${ent_dining_group}'}}
+  lights_dining_0: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 2, col: 0, room: dining, entity: '${ent_dining_1}', name: Ceiling, icon: "\U000F179B", title: Dining ceiling}}
+  lights_dining_1: !include {file: ../../widgets/p4-card-lights-cell-fan.yaml, vars: {page: pg_home, row: 2, col: 1, room: dining, entity: '${ent_dining_2}', name: Fan, icon: "\U000F1798", title: Dining fan, fan: '${ent_dining_fan}'}}
+  lights_dining_2: !include {file: ../../widgets/p4-card-lights-cell-shade.yaml, vars: {page: pg_home, row: 2, col: 2, room: dining, entity: '${ent_dining_3}', name: Shade, icon: "\U000F1A6B", title: Dining shade}}
+  # Office
+  lights_office: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 3, room: office, name: Office, icon: "\U000F0F48", group: '${ent_office_group}'}}
+  lights_office_0: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 3, col: 0, room: office, entity: '${ent_office_1}', name: Lamp, icon: "\U000F06B5", title: Office lamp}}
+  lights_office_1: !include {file: ../../widgets/p4-card-lights-cell-fan.yaml, vars: {page: pg_home, row: 3, col: 1, room: office, entity: '${ent_office_2}', name: Fan, icon: "\U000F1798", title: Office fan, fan: '${ent_office_fan}'}}
+  lights_office_2: !include {file: ../../widgets/p4-card-lights-cell-shade.yaml, vars: {page: pg_home, row: 3, col: 2, room: office, entity: '${ent_office_3}', name: Shade, icon: "\U000F1A6B", title: Office shade}}
+  # Bedroom
+  lights_bedroom: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 4, room: bedroom, name: Bedroom, icon: "\U000F02E3", group: '${ent_bedroom_group}'}}
+  lights_bedroom_0: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 4, col: 0, room: bedroom, entity: '${ent_bedroom_1}', name: Lamp, icon: "\U000F06B5", title: Bedroom lamp}}
+  lights_bedroom_1: !include {file: ../../widgets/p4-card-lights-cell-fan.yaml, vars: {page: pg_home, row: 4, col: 1, room: bedroom, entity: '${ent_bedroom_2}', name: Fan, icon: "\U000F1798", title: Bedroom fan, fan: '${ent_bedroom_fan}'}}
+  lights_bedroom_2: !include {file: ../../widgets/p4-card-lights-cell-shade.yaml, vars: {page: pg_home, row: 4, col: 2, room: bedroom, entity: '${ent_bedroom_3}', name: Shade, icon: "\U000F1A6B", title: Bedroom shade}}
+  # Bath
+  lights_bathroom: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 5, room: bathroom, name: Bath, icon: "\U000F1819", group: '${ent_bathroom_group}'}}
+  lights_bathroom_0: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 5, col: 0, room: bathroom, entity: '${ent_bathroom_1}', name: Vanity, icon: "\U000F179B", title: Bath vanity}}
+  lights_bathroom_1: !include {file: ../../widgets/p4-card-lights-cell-toggle.yaml, vars: {page: pg_home, row: 5, col: 1, room: bathroom, entity: '${ent_bathroom_2}', name: Boys, icon: "\U000F06B5"}}
+  lights_bathroom_2: !include {file: ../../widgets/p4-card-lights-cell-toggle.yaml, vars: {page: pg_home, row: 5, col: 2, room: bathroom, entity: '${ent_bathroom_3}', name: Fan, icon: "\U000F0210"}}
+  # Other
+  lights_other: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 6, room: other, name: Other, icon: "\U000F0B8D", group: '${ent_other_group}'}}
+  lights_other_0: !include {file: ../../widgets/p4-card-lights-cell-toggle.yaml, vars: {page: pg_home, row: 6, col: 0, room: other, entity: '${ent_other_1}', name: Hallway, icon: "\U000F109E"}}
+  lights_other_1: !include {file: ../../widgets/p4-card-lights-cell-toggle.yaml, vars: {page: pg_home, row: 6, col: 1, room: other, entity: '${ent_other_2}', name: Closet, icon: "\U000F02C8"}}
+  lights_other_2: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 6, col: 2, room: other, entity: '${ent_other_3}', name: Patio, icon: "\U000F1817", title: Other patio}}

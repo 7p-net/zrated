@@ -1,0 +1,183 @@
+# =============================================================================
+#  houses/alpha/house.yaml  -  house alpha
+#  Every Home Assistant entity id, setting and theme colour for house alpha's panels.
+#  Keys: ent_* = entity ids, cfg_* = settings, c_* = theme colours (see README).
+#  Included LAST in each device file so these values override the core defaults.
+# =============================================================================
+
+substitutions:
+  # ---- connection and region
+  cfg_ha_url: http://10.0.4.82
+  cfg_tz: America/New_York
+  # ---- theme: deep blue to teal, orange accent
+  c_bg: '0x071B33'
+  c_bg2: '0x0B4A57'
+  c_bar: '0x06162A'
+  c_card: '0x10304A'
+  c_line: '0x24485F'
+  c_btn_top: '0x1C4058'
+  c_btn_bot: '0x16344A'
+  c_btn_border: '0x2E5470'
+  c_gold: '0xFF9500'
+  c_gold_hi: '0xFFB547'
+  c_text: '0xF2F6FA'
+  c_soft: '0xC9D6E2'
+  c_dim: '0x9FB3C8'
+  c_off: '0x5F7389'
+  c_up: '0x5BD68A'
+  c_down: '0xF28B95'
+  c_cool: '0x9CCFFF'
+  c_heat: '0xFF9500'
+  c_warn: '0xFFB547'
+  # ---- weather and climate (widgets/p4-card-weather, p4-card-thermostat)
+  ent_weather: weather.forecast_home
+  cfg_forecast_refresh: 30min
+  ent_climate: climate.nest
+  cfg_climate_min: '60'
+  cfg_climate_max: '85'
+  cfg_climate_step: '1'
+  ent_hvac_fan_switch: switch.hvac_fan_speed
+  ent_outdoor_temp: sensor.attic_temperature_temperature
+  cfg_th_outdoor_label: Attic
+  ent_supply_temp: sensor.hvac_plenum
+  cfg_th_supply_label: Plenum
+  # ---- HVAC tab (widgets/p4-card-hvac-air, p4-card-hvac-runtime)
+  ent_hvac_return_temp: sensor.hallway_hallway_temperature
+  cfg_hvac_return_label: Hallway
+  ent_hvac_plenum_temp: sensor.hvac_plenum
+  ent_hvac_attic_temp: sensor.attic_temperature_temperature
+  ent_hvac_running: binary_sensor.hvac_daily_runtime
+  ent_hvac_runtime_today: sensor.hvac_daily_runtime
+  ent_hvac_fan_speed: sensor.hvac_fan_speed
+  cfg_coil_drop_low: '14'
+  cfg_coil_drop_high: '22'
+  cfg_coil_drop_scale: '30'
+  # ---- announcements (widgets/p4-tab-settings)
+  ent_tts: tts.google_translate_en_com
+  cfg_tts_test_message: This is a test announcement.
+  # ---- lights (widgets/p4-card-lights-*)
+  ent_bedroom_group: light.bedroom_group
+  ent_bedroom_1: light.bedroom_lamp_left
+  ent_bedroom_2: light.bedroom_lamp_right
+  ent_bedroom_3: light.bedroom_light
+  ent_kitchen_group: light.kitchen_group
+  ent_kitchen_3: light.kitchen_light
+  ent_office_group: light.office_group
+  ent_office_3: light.outlet_office_lamp
+  ent_living_group: light.living_group
+  ent_living_3: light.living_light
+  ent_bathroom_group: light.bathroom_group
+  ent_bathroom_2: light.bathroom_vanity
+  ent_bathroom_3: light.2nd_bath_light
+  ent_outdoor_group: light.outdoor_group
+  ent_outdoor_1: light.backyard_lights
+  ent_outdoor_2: light.front_patio_light
+  ent_outdoor_3: light.garage_light
+  # ---- fans and access (widgets/p4-card-list-row-*)
+  ent_fan_attic: fan.attic
+  ent_fan_attic_2: fan.attic_fan2
+  ent_fan_living: fan.living_room_fan
+  ent_front_door_lock: lock.front_door_lock
+  ent_garage_door: cover.garage_door_controller_garage_door
+  ent_attic_vent: cover.attic_vent
+  # ---- sensors tab (widgets/p4-card-list-row-reading*)
+  ent_temp_hallway: sensor.hallway_hallway_temperature
+  ent_temp_bedroom: sensor.primary_bedroom_temperature
+  ent_hum_bedroom: sensor.primary_bedroom_humidity
+  ent_temp_office: sensor.office_temperature
+  ent_hum_office: sensor.office_humidity
+  ent_temp_bath: sensor.main_bath_temperature
+  ent_hum_bath: sensor.main_bath_humidity
+  ent_temp_sunroom: sensor.back_sunroom_temperature
+  ent_hum_sunroom: sensor.back_sunroom_humidity
+  ent_temp_attic: sensor.attic_temperature_temperature
+  ent_hum_attic: sensor.attic_temperature_humidity
+  ent_temp_garage: sensor.garage_door_controller_garage_temperature
+  ent_hum_garage: sensor.garage_door_controller_garage_humidity
+  ent_soil_center_bed: sensor.add_sign_flower_bed_soil_moisture
+  ent_soil_center_bed_battery: sensor.add_sign_flower_bed_battery
+  ent_soil_left_side: sensor.side_drive_soil_moisture
+  ent_soil_left_side_battery: sensor.side_drive_battery
+  ent_soil_right_palm: sensor.palm_tree_soil_moisture
+  ent_soil_right_palm_battery: sensor.palm_tree_battery
+  # ---- plants tab (widgets/p4-tab-plants)
+  cfg_plant_moisture_suffix: _soil_moisture
+  cfg_plant_temp_suffix: _temperature
+  cfg_plant_min_moisture_suffix: _min_soil_moisture
+  cfg_plant_max_moisture_suffix: _max_soil_moisture
+  cfg_plant_min_temp_suffix: _min_temperature
+  cfg_plant_max_temp_suffix: _max_temperature
+  cfg_plant_col_1: "CENTER BED"
+  cfg_plant_col_2: "LEFT SIDE"
+  cfg_plant_col_3: "DRIVE REAR"
+  cfg_plant_col_4: "RIGHT SIDE"
+  cfg_p01_slug: milkweed_front
+  cfg_p01_sensor_slug: milkweed_front
+  ent_p01_plant: plant.milkweed_front
+  cfg_p01_name: "MILKWEED"
+  cfg_p01_latin: "Asclepias tuberosa"
+  ent_p01_battery: sensor.add_sign_flower_bed_battery
+  cfg_p02_slug: horsetail_front
+  cfg_p02_sensor_slug: horsetail_front
+  ent_p02_plant: plant.horsetail_front
+  cfg_p02_name: "HORSETAIL"
+  cfg_p02_latin: "Equisetum hyemale"
+  ent_p02_battery: sensor.add_sign_flower_bed_battery
+  cfg_p03_slug: dwarf_firebush_front
+  cfg_p03_sensor_slug: dwarf_firebush_front
+  ent_p03_plant: plant.dwarf_firebush_front
+  cfg_p03_name: "DWARF FIREBUSH"
+  cfg_p03_latin: "Hamelia patens"
+  cfg_p04_slug: dipladenia
+  cfg_p04_sensor_slug: dipladenia
+  ent_p04_plant: plant.dipladenia
+  cfg_p04_name: "DIPLADENIA"
+  cfg_p04_latin: "Mandevilla sanderi"
+  cfg_p05_slug: milkweed_side
+  cfg_p05_sensor_slug: milkweed_side
+  ent_p05_plant: plant.milkweed_side
+  cfg_p05_name: "MILKWEED"
+  cfg_p05_latin: "Asclepias tuberosa"
+  ent_p05_battery: sensor.side_drive_battery
+  cfg_p06_slug: horsetail_side
+  cfg_p06_sensor_slug: horsetail_side
+  ent_p06_plant: plant.horsetail_side
+  cfg_p06_name: "HORSETAIL"
+  cfg_p06_latin: "Equisetum hyemale"
+  cfg_p07_slug: dwarf_firebush
+  cfg_p07_sensor_slug: dwarf_firebush
+  ent_p07_plant: plant.dwarf_firebush
+  cfg_p07_name: "DWARF FIREBUSH"
+  cfg_p07_latin: "Hamelia patens"
+  cfg_p08_slug: evergreen_areca_palm
+  cfg_p08_sensor_slug: evergreen_areca_palm
+  ent_p08_plant: plant.evergreen_areca_palm
+  cfg_p08_name: "EVERGREEN ARECA PALM"
+  cfg_p08_latin: "Dypsis lutescens"
+  ent_p08_battery: sensor.side_drive_battery
+  cfg_p09_slug: radermachera
+  cfg_p09_sensor_slug: radermachera
+  ent_p09_plant: plant.radermachera
+  cfg_p09_name: "RADERMACHERA"
+  cfg_p09_latin: "Radermachera sinica"
+  cfg_p10_slug: jatropha
+  cfg_p10_sensor_slug: jatropha
+  ent_p10_plant: plant.jatropha
+  cfg_p10_name: "JATROPHA"
+  cfg_p10_latin: "Jatropha integerrima"
+  cfg_p11_slug: oleander_dwarf_pink
+  cfg_p11_sensor_slug: oleander_dwarf_pink
+  ent_p11_plant: plant.oleander_dwarf_pink
+  cfg_p11_name: "OLEANDER DWARF PINK"
+  cfg_p11_latin: "Nerium oleander"
+  cfg_p12_slug: adonidia_palm_2
+  cfg_p12_sensor_slug: adonidia_palm
+  ent_p12_plant: plant.adonidia_palm_2
+  cfg_p12_name: "ADONIDIA PALM"
+  cfg_p12_latin: "Adonidia merrillii"
+  ent_p12_battery: sensor.palm_tree_battery
+
+# Mesh Wi-Fi: the panel's 5-minute roam attempts drop the link
+wifi:
+  power_save_mode: none
+  post_connect_roaming: false

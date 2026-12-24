@@ -1,0 +1,664 @@
+# =============================================================================
+#  widgets/p4-tab-printer.yaml  -  Bambu printer status and camera
+
+# =============================================================================
+
+packages:
+  tab_button: !include
+    file: ../platform/p4-tab-button.yaml
+    vars:
+      tab: printer
+      page: pg_printer
+      label: Printer
+      icon: "\U000F042B"
+
+lvgl:
+  pages:
+    - id: pg_printer
+      bg_color: ${c_bg}
+      bg_grad_color: ${c_bg2}
+      bg_grad_dir: VER
+      scrollable: false
+      on_load:
+        - component.update: printer_cam
+      widgets:
+        - obj:
+            x: 8
+            y: 64
+            width: 636
+            height: 528
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 12
+                  y: 8
+                  text: 󰐫
+                  text_font: mdi_20
+                  text_color: ${c_dim}
+              - label:
+                  id: pr_title
+                  x: 38
+                  y: 10
+                  text: P1P
+                  text_font: f_14
+                  text_color: ${c_dim}
+                  text_letter_space: 2
+              - obj:
+                  x: 14
+                  y: 34
+                  width: 606
+                  height: 341
+                  styles: st_plain
+                  scrollable: false
+                  bg_color: '0x262626'
+                  bg_opa: COVER
+                  radius: 10
+                  widgets:
+                    - label:
+                        id: pr_ph
+                        text: 󰐫
+                        text_font: mdi_88
+                        text_color: '0x666666'
+                        align: CENTER
+                    - image:
+                        id: img_cam
+                        align: CENTER
+                        src: printer_cam
+                        hidden: true
+              - label:
+                  id: pr_job
+                  x: 16
+                  y: 388
+                  text: --
+                  text_font: f_18
+                  text_color: ${c_text}
+                  long_mode: DOT
+                  width: 500
+              - label:
+                  id: pr_pct
+                  x: -18
+                  y: 388
+                  text: ''
+                  text_font: f_18
+                  text_color: ${c_gold}
+                  align: TOP_RIGHT
+              - bar:
+                  id: pr_bar
+                  x: 16
+                  y: 424
+                  width: 602
+                  height: 14
+                  min_value: 0
+                  max_value: 100
+                  value: 0
+                  bg_color: '0x333333'
+                  bg_opa: COVER
+                  indicator:
+                    bg_color: ${c_gold}
+              - label:
+                  x: 16
+                  y: 460
+                  text: Layer
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - label:
+                  id: pr_layer
+                  x: 16
+                  y: 480
+                  text: --
+                  text_font: f_20
+                  text_color: ${c_text}
+              - label:
+                  x: 170
+                  y: 460
+                  text: Remaining
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - label:
+                  id: pr_left
+                  x: 170
+                  y: 480
+                  text: --
+                  text_font: f_20
+                  text_color: ${c_text}
+              - label:
+                  x: 324
+                  y: 460
+                  text: Done at
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - label:
+                  id: pr_end
+                  x: 324
+                  y: 480
+                  text: --
+                  text_font: f_20
+                  text_color: ${c_text}
+              - label:
+                  x: 470
+                  y: 460
+                  text: Stage
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - label:
+                  id: pr_stage
+                  x: 470
+                  y: 480
+                  text: --
+                  text_font: f_20
+                  text_color: ${c_text}
+        - obj:
+            x: 652
+            y: 64
+            width: 364
+            height: 140
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 12
+                  y: 8
+                  text: 󰔏
+                  text_font: mdi_20
+                  text_color: ${c_dim}
+              - label:
+                  x: 38
+                  y: 10
+                  text: TEMPERATURES
+                  text_font: f_14
+                  text_color: ${c_dim}
+                  text_letter_space: 2
+              - label:
+                  x: 14
+                  y: 34
+                  text: Nozzle / target
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - label:
+                  id: pr_noz
+                  x: 14
+                  y: 54
+                  text: --
+                  text_font: f_20
+                  text_color: ${c_text}
+              - label:
+                  x: 190
+                  y: 34
+                  text: Bed / target
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - label:
+                  id: pr_bed
+                  x: 190
+                  y: 54
+                  text: --
+                  text_font: f_20
+                  text_color: ${c_text}
+        - obj:
+            x: 652
+            y: 212
+            width: 364
+            height: 302
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 12
+                  y: 8
+                  text: 󰒓
+                  text_font: mdi_20
+                  text_color: ${c_dim}
+              - label:
+                  x: 38
+                  y: 10
+                  text: PRINTER
+                  text_font: f_14
+                  text_color: ${c_dim}
+                  text_letter_space: 2
+              - label:
+                  x: 14
+                  y: 40
+                  text: Filament
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - obj:
+                  x: 130
+                  y: 34
+                  width: 218
+                  height: 30
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: pr_fil
+                        text: --
+                        text_font: f_16
+                        text_color: ${c_text}
+                        align: RIGHT_MID
+                        long_mode: DOT
+              - obj:
+                  x: 12
+                  y: 68
+                  width: 338
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
+              - label:
+                  x: 14
+                  y: 82
+                  text: Nozzle
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - obj:
+                  x: 130
+                  y: 76
+                  width: 218
+                  height: 30
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: pr_nozinfo
+                        text: --
+                        text_font: f_16
+                        text_color: ${c_text}
+                        align: RIGHT_MID
+                        long_mode: DOT
+              - obj:
+                  x: 12
+                  y: 110
+                  width: 338
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
+              - label:
+                  x: 14
+                  y: 124
+                  text: Speed
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - obj:
+                  x: 130
+                  y: 118
+                  width: 218
+                  height: 30
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: pr_speed
+                        text: --
+                        text_font: f_16
+                        text_color: ${c_text}
+                        align: RIGHT_MID
+                        long_mode: DOT
+              - obj:
+                  x: 12
+                  y: 152
+                  width: 338
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
+              - label:
+                  x: 14
+                  y: 166
+                  text: Part / aux fan
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - obj:
+                  x: 130
+                  y: 160
+                  width: 218
+                  height: 30
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: pr_fans
+                        text: --
+                        text_font: f_16
+                        text_color: ${c_text}
+                        align: RIGHT_MID
+                        long_mode: DOT
+              - obj:
+                  x: 12
+                  y: 194
+                  width: 338
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
+              - label:
+                  x: 14
+                  y: 208
+                  text: Total hours
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - obj:
+                  x: 130
+                  y: 202
+                  width: 218
+                  height: 30
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: pr_hours
+                        text: --
+                        text_font: f_16
+                        text_color: ${c_text}
+                        align: RIGHT_MID
+                        long_mode: DOT
+              - obj:
+                  x: 12
+                  y: 236
+                  width: 338
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
+              - label:
+                  x: 14
+                  y: 250
+                  text: Errors
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - obj:
+                  x: 130
+                  y: 244
+                  width: 218
+                  height: 30
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: pr_err
+                        text: --
+                        text_font: f_16
+                        text_color: ${c_text}
+                        align: RIGHT_MID
+                        long_mode: DOT
+              - obj:
+                  x: 12
+                  y: 278
+                  width: 338
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
+        - button:
+            id: pr_light
+            x: 652
+            y: 522
+            width: 364
+            height: 70
+            styles: st_btn
+            scrollable: false
+            pressed:
+              bg_color: '0x4A4A4A'
+              bg_opa: COVER
+            checked:
+              bg_color: ${c_btn_top}
+              bg_grad_color: ${c_btn_bot}
+              bg_opa: COVER
+              border_color: ${c_gold}
+              border_width: 2
+              text_color: ${c_text}
+            layout:
+              type: flex
+              flex_flow: ROW
+              flex_align_main: CENTER
+              flex_align_cross: CENTER
+              flex_align_track: CENTER
+              pad_column: 8
+            on_click:
+              - homeassistant.action:
+                  action: light.toggle
+                  data:
+                    entity_id: light.${cfg_printer_prefix}_chamber_light
+            widgets:
+              - label:
+                  text: 󰌵
+                  text_font: mdi_26
+              - label:
+                  text: Chamber light
+                  text_font: f_18
+
+image:
+  - platform: online_image
+    id: printer_cam
+    url: ${cfg_ha_url}/local/zrated/p1p.jpg
+    format: JPEG
+    type: RGB565
+    resize: 606x341
+    update_interval: never
+    on_download_finished:
+      - lvgl.image.update:
+          id: img_cam
+          src: printer_cam
+      - lvgl.widget.show: img_cam
+      - lvgl.widget.hide: pr_ph
+    on_error:
+      - logger.log: Printer snapshot not available
+interval:
+  - interval: 15s
+    then:
+      - if:
+          condition:
+            and:
+              - lvgl.page.is_showing: pg_printer
+              - lambda: return id(pr_s_status).state == "running" || id(pr_s_status).state == "pause" || id(pr_s_status).state == "prepare";
+          then:
+            - component.update: printer_cam
+script:
+  - id: printer_render
+    mode: restart
+    then:
+      - delay: 200ms
+      - lambda: |2
+
+          auto pretty = [](std::string s) {
+            if (s == "unknown" || s == "unavailable" || s.empty()) return std::string("--");
+            for (auto &c : s) if (c == '_') c = ' ';
+            s[0] = toupper(s[0]);
+            return s;
+          };
+          auto n = [](float v) { return std::isnan(v) ? 0.0f : v; };
+          char b[64];
+          std::string status = id(pr_s_status).state;
+          std::string t = "P1P - ";
+          for (auto c : status) t += (char) toupper(c);
+          lv_label_set_text(id(pr_title), t.c_str());
+          std::string job = id(pr_s_task).state;
+          if (job.rfind("._", 0) == 0) job = job.substr(2);
+          size_t p = job.rfind(".gcode");
+          if (p != std::string::npos) job = job.substr(0, p);
+          lv_label_set_text(id(pr_job), pretty(job) == "--" ? "No job" : job.c_str());
+          snprintf(b, sizeof(b), "%.0f%%", n(id(pr_n_pct).state));
+          lv_label_set_text(id(pr_pct), b);
+          lv_bar_set_value(id(pr_bar), (int) n(id(pr_n_pct).state), LV_ANIM_OFF);
+          snprintf(b, sizeof(b), "%.0f / %.0f", n(id(pr_n_layer).state), n(id(pr_n_layers).state));
+          lv_label_set_text(id(pr_layer), b);
+          int mins = (int) roundf(n(id(pr_n_left).state) * 60.0f);   // sensor reports hours
+          snprintf(b, sizeof(b), "%dh %02dm", mins / 60, mins % 60);
+          lv_label_set_text(id(pr_left), b);
+          // end_time arrives as an ISO timestamp, for example 2026-12-10 12:34:00-05:00
+          std::string e = id(pr_s_end).state;
+          int hh = -1, mm = 0;
+          if (e.size() >= 16) { hh = atoi(e.substr(11, 2).c_str()); mm = atoi(e.substr(14, 2).c_str()); }
+          if (hh < 0) snprintf(b, sizeof(b), "--");
+          else snprintf(b, sizeof(b), "%d:%02d %s", hh % 12 == 0 ? 12 : hh % 12, mm, hh < 12 ? "AM" : "PM");
+          lv_label_set_text(id(pr_end), b);
+          lv_label_set_text(id(pr_stage), pretty(id(pr_s_stage).state).c_str());
+          snprintf(b, sizeof(b), "%.0f / %.0f\xC2\xB0", n(id(pr_n_noz).state), n(id(pr_n_nozt).state));
+          lv_label_set_text(id(pr_noz), b);
+          snprintf(b, sizeof(b), "%.0f / %.0f\xC2\xB0", n(id(pr_n_bed).state), n(id(pr_n_bedt).state));
+          lv_label_set_text(id(pr_bed), b);
+          lv_label_set_text(id(pr_fil), pretty(id(pr_s_fil).state).c_str());
+          snprintf(b, sizeof(b), "%.1f %s", n(id(pr_n_nsize).state), pretty(id(pr_s_ntype).state).c_str());
+          lv_label_set_text(id(pr_nozinfo), b);
+          lv_label_set_text(id(pr_speed), pretty(id(pr_s_speed).state).c_str());
+          snprintf(b, sizeof(b), "%.0f%% / %.0f%%", n(id(pr_n_part).state), n(id(pr_n_aux).state));
+          lv_label_set_text(id(pr_fans), b);
+          snprintf(b, sizeof(b), "%.0f", n(id(pr_n_hours).state));
+          lv_label_set_text(id(pr_hours), b);
+          bool bad = id(pr_s_err).state == "on" || id(pr_s_hms).state == "on";
+          lv_label_set_text(id(pr_err), bad ? "Check printer" : "None");
+          lv_obj_set_style_text_color(id(pr_err), lv_color_hex(bad ? ${c_down} : ${c_text}), 0);
+sensor:
+  - platform: homeassistant
+    id: pr_n_pct
+    entity_id: sensor.${cfg_printer_prefix}_print_progress
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_n_layer
+    entity_id: sensor.${cfg_printer_prefix}_current_layer
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_n_layers
+    entity_id: sensor.${cfg_printer_prefix}_total_layer_count
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_n_left
+    entity_id: sensor.${cfg_printer_prefix}_remaining_time
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_n_noz
+    entity_id: sensor.${cfg_printer_prefix}_nozzle_temperature
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_n_nozt
+    entity_id: sensor.${cfg_printer_prefix}_nozzle_target_temperature
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_n_bed
+    entity_id: sensor.${cfg_printer_prefix}_bed_temperature
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_n_bedt
+    entity_id: sensor.${cfg_printer_prefix}_bed_target_temperature
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_n_part
+    entity_id: sensor.${cfg_printer_prefix}_cooling_fan_speed
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_n_aux
+    entity_id: sensor.${cfg_printer_prefix}_aux_fan_speed
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_n_nsize
+    entity_id: sensor.${cfg_printer_prefix}_nozzle_size
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_n_hours
+    entity_id: sensor.${cfg_printer_prefix}_total_usage
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+text_sensor:
+  - platform: homeassistant
+    id: pr_s_status
+    entity_id: sensor.${cfg_printer_prefix}_print_status
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_s_stage
+    entity_id: sensor.${cfg_printer_prefix}_current_stage
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_s_task
+    entity_id: sensor.${cfg_printer_prefix}_task_name
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_s_end
+    entity_id: sensor.${cfg_printer_prefix}_end_time
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_s_fil
+    entity_id: sensor.${cfg_printer_prefix}_externalspool_external_spool
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_s_ntype
+    entity_id: sensor.${cfg_printer_prefix}_nozzle_type
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_s_speed
+    entity_id: sensor.${cfg_printer_prefix}_speed_profile
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_s_err
+    entity_id: binary_sensor.${cfg_printer_prefix}_print_error
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_s_hms
+    entity_id: binary_sensor.${cfg_printer_prefix}_hms_errors
+    internal: true
+    on_value:
+      then:
+        - script.execute: printer_render
+  - platform: homeassistant
+    id: pr_s_light
+    entity_id: light.${cfg_printer_prefix}_chamber_light
+    internal: true
+    on_value:
+      then:
+        - lvgl.widget.update:
+            id: pr_light
+            state:
+              checked: !lambda 'return x == "on";'

@@ -1,0 +1,81 @@
+# =============================================================================
+#  widgets/p4-card-lights-row.yaml  -  one room row of the lights card: rule + group button
+#  vars: page, row (0 = top), room (short key), name, icon (MDI glyph, mdi_22), group (light entity)
+#  Tap toggles the group, hold opens the brightness pop-up.
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend ${page}
+      widgets:
+        - obj:
+            id: !extend lights_card
+            widgets:
+              - obj:
+                  x: 8
+                  y: ${30 + row * 70}
+                  width: 348
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
+                  hidden: ${row == 0}
+              - button:
+                  id: grp_${room}
+                  x: 6
+                  y: ${34 + row * 70}
+                  width: 152
+                  height: 64
+                  styles: st_group
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_main: CENTER
+                    flex_align_cross: CENTER
+                    flex_align_track: CENTER
+                    pad_column: 8
+                  checked:
+                    bg_opa: 0%
+                    border_opa: 0%
+                  on_short_click:
+                    - homeassistant.action:
+                        action: light.toggle
+                        data:
+                          entity_id: ${group}
+                  on_long_press:
+                    - script.execute:
+                        id: open_light_popup
+                        title: ${name}
+                        entity: ${group}
+                        pct: !lambda 'return std::isnan(id(br_grp_${room}).state) ? 0 : (int) roundf(id(br_grp_${room}).state / 2.55f);'
+                  widgets:
+                    - label:
+                        id: grp_${room}_ico
+                        text: "${icon}"
+                        text_font: mdi_22
+                        text_color: ${c_dim}
+                    - label:
+                        text: ${name}
+                        text_font: f_16
+                        text_color: ${c_text}
+text_sensor:
+  - platform: homeassistant
+    id: st_grp_${room}
+    entity_id: ${group}
+    internal: true
+    on_value:
+      then:
+        - lvgl.widget.update:
+            id: grp_${room}
+            state:
+              checked: !lambda 'return x == "on";'
+        - lambda: 'lv_obj_set_style_text_color(id(grp_${room}_ico), lv_color_hex(x == "on" ? ${c_gold} : ${c_dim}), 0);'
+sensor:
+  - platform: homeassistant
+    id: br_grp_${room}
+    entity_id: ${group}
+    internal: true
+    attribute: brightness

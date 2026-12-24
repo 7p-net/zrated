@@ -1,0 +1,55 @@
+# =============================================================================
+#  platform/p4-tab-button.yaml  -  one tab in the top bar
+#  Included by every widgets/p4-tab-*.yaml. vars: tab (short name), page (page id),
+#  label, icon (MDI glyph, must be in the mdi_20 font). Adds the button to the tab
+#  strip and highlights it when its page loads.
+# =============================================================================
+
+lvgl:
+  top_layer:
+    widgets:
+      - obj:
+          id: !extend top_bar
+          widgets:
+            - obj:
+                id: !extend tab_bar
+                widgets:
+                  - button:
+                      id: tab_${tab}
+                      height: 56
+                      flex_grow: 1
+                      styles: st_tab
+                      scrollable: false
+                      layout:
+                        type: flex
+                        flex_flow: ROW
+                        flex_align_main: CENTER
+                        flex_align_cross: CENTER
+                        flex_align_track: CENTER
+                        pad_column: 8
+                      pressed:
+                        bg_opa: 10%
+                      checked:
+                        bg_opa: 0%
+                        text_color: ${c_text}
+                        border_opa: 100%
+                      on_click:
+                        - lvgl.page.show: ${page}
+                      widgets:
+                        - label:
+                            text: "${icon}"
+                            text_font: mdi_20
+                        - label:
+                            text: ${label}
+                            text_font: f_16
+  pages:
+    - id: !extend ${page}
+      on_load:
+        - lambda: |-
+            lv_obj_t *bar = id(tab_bar);
+            for (uint32_t i = 0; i < lv_obj_get_child_count(bar); i++) {
+              lv_obj_t *t = lv_obj_get_child(bar, i);
+              bool on = t == id(tab_${tab});
+              if (on) lv_obj_add_state(t, LV_STATE_CHECKED); else lv_obj_remove_state(t, LV_STATE_CHECKED);
+              lv_obj_set_style_text_color(lv_obj_get_child(t, 0), lv_color_hex(on ? ${c_gold} : 0xAAAAAA), 0);
+            }

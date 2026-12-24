@@ -1,0 +1,25 @@
+# =============================================================================
+#  devices/zrated-office-10.yaml  -  house alpha, office, CrowPanel 10.1"
+#  Tabs: Home | Sensors | Plants | HVAC | Settings.
+# =============================================================================
+
+substitutions:
+  device_name: zrated-office-10
+  friendly_name: Z-Rated Office 10
+  ent_self_media_player: media_player.z_rated_office_10_speaker
+
+packages:
+  # ---- platform and hardware
+  platform: !include ../platform/p4-core.yaml
+  hw: !include ../hw/p4-hw-crowpanel-10.yaml
+  audio: !include ../hw/p4-audio-v1.yaml
+  # ---- shared functions (common/)
+  popups: !include ../common/popups.yaml
+  alerts: !include ../common/alerts.yaml
+  speaker: !include ../common/speaker.yaml
+  screensaver: !include ../common/screensaver.yaml
+  display_power: !include ../common/display-power.yaml
+  boot: !include ../common/boot.yaml
+  # ---- this panel's screens, then the house's entity ids and theme (last: overrides defaults)
+  layout: !include ../houses/alpha/layout-p4-10.yaml
+  house: !include ../houses/alpha/house.yaml

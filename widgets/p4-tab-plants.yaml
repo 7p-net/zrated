@@ -1,0 +1,2791 @@
+# =============================================================================
+#  widgets/p4-tab-plants.yaml  -  12 plant tiles in 4 columns (Home Assistant plant integration)
+#  Per plant: moisture and temperature bars against the plant's own limits, battery
+#  and problem flags. Substitutions: cfg_plant_col_1..4 (column titles), and per plant
+#  NN = 01..12: ent_pNN_plant, cfg_pNN_name, cfg_pNN_latin, cfg_pNN_sensor_slug
+#  (prefix of its sensor.<slug>_soil_moisture ... entities), ent_pNN_battery (optional).
+# =============================================================================
+
+packages:
+  tab_button: !include
+    file: ../platform/p4-tab-button.yaml
+    vars:
+      tab: plants
+      page: pg_plants
+      label: Plants
+      icon: "\U000F0E66"
+
+lvgl:
+  pages:
+    - id: pg_plants
+      bg_color: ${c_bg}
+      bg_grad_color: ${c_bg2}
+      bg_grad_dir: VER
+      scrollable: false
+      widgets:
+        - label:
+            x: 16
+            y: 62
+            text: ${cfg_plant_col_1}
+            text_font: montserrat_12
+            text_color: ${c_dim}
+            text_letter_space: 2
+        - label:
+            x: 269
+            y: 62
+            text: ${cfg_plant_col_2}
+            text_font: montserrat_12
+            text_color: ${c_dim}
+            text_letter_space: 2
+        - label:
+            x: 522
+            y: 62
+            text: ${cfg_plant_col_3}
+            text_font: montserrat_12
+            text_color: ${c_dim}
+            text_letter_space: 2
+        - label:
+            x: 775
+            y: 62
+            text: ${cfg_plant_col_4}
+            text_font: montserrat_12
+            text_color: ${c_dim}
+            text_letter_space: 2
+        - obj:
+            x: 12
+            y: 82
+            width: 241
+            height: 113
+            styles: st_card
+            scrollable: false
+            radius: 16
+            widgets:
+            - obj:
+                x: 9
+                y: 8
+                width: 56
+                height: 56
+                styles: st_plain
+                scrollable: false
+                bg_color: 0xC2410C
+                bg_opa: 100%
+                radius: 28
+                clip_corner: true
+                border_width: 2
+                border_color: 0xFFFFFF
+                border_opa: 25%
+                widgets:
+                - label:
+                    text: "\U000F024A"
+                    text_font: pl_mdi_24
+                    align: CENTER
+                    text_color: 0xFFFFFF
+                    text_opa: 80%
+            - obj:
+                x: 74
+                y: 6
+                width: 134
+                height: 60
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: COLUMN
+                  flex_align_main: CENTER
+                  pad_row: 2
+                widgets:
+                - label:
+                    text: ${cfg_p01_name}
+                    text_font: pl_sb_13
+                    text_color: ${c_text}
+                    width: 134
+                    long_mode: WRAP
+                - label:
+                    text: ${cfg_p01_latin}
+                    text_font: montserrat_12
+                    text_color: ${c_dim}
+                    width: 134
+                    long_mode: DOT
+            - label:
+                id: p01_batt
+                x: 212
+                y: 10
+                text: "\U000F0079"
+                text_font: pl_mdi_20
+                text_color: 0x3DD68C
+                hidden: false
+            - label:
+                id: p01_prob
+                x: 212
+                y: 38
+                text: "\U000F05D6"
+                text_font: pl_mdi_20
+                text_color: 0xF28B95
+                hidden: true
+            - obj:
+                x: 9
+                y: 72
+                width: 223
+                height: 1
+                styles: st_rule
+                scrollable: false
+            - label:
+                x: 8
+                y: 82
+                text: "\U000F058C"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p01_mbar
+                x: 26
+                y: 88
+                width: 58
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p01_mval
+                x: 88
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+            - label:
+                x: 128
+                y: 82
+                text: "\U000F050F"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p01_tbar
+                x: 146
+                y: 88
+                width: 46
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p01_tval
+                x: 196
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+        - obj:
+            x: 12
+            y: 203
+            width: 241
+            height: 113
+            styles: st_card
+            scrollable: false
+            radius: 16
+            widgets:
+            - obj:
+                x: 9
+                y: 8
+                width: 56
+                height: 56
+                styles: st_plain
+                scrollable: false
+                bg_color: 0x3F6212
+                bg_opa: 100%
+                radius: 28
+                clip_corner: true
+                border_width: 2
+                border_color: 0xFFFFFF
+                border_opa: 25%
+                widgets:
+                - label:
+                    text: "\U000F1510"
+                    text_font: pl_mdi_24
+                    align: CENTER
+                    text_color: 0xFFFFFF
+                    text_opa: 80%
+            - obj:
+                x: 74
+                y: 6
+                width: 134
+                height: 60
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: COLUMN
+                  flex_align_main: CENTER
+                  pad_row: 2
+                widgets:
+                - label:
+                    text: ${cfg_p02_name}
+                    text_font: pl_sb_13
+                    text_color: ${c_text}
+                    width: 134
+                    long_mode: WRAP
+                - label:
+                    text: ${cfg_p02_latin}
+                    text_font: montserrat_12
+                    text_color: ${c_dim}
+                    width: 134
+                    long_mode: DOT
+            - label:
+                id: p02_batt
+                x: 212
+                y: 10
+                text: "\U000F0079"
+                text_font: pl_mdi_20
+                text_color: 0x3DD68C
+                hidden: false
+            - label:
+                id: p02_prob
+                x: 212
+                y: 38
+                text: "\U000F05D6"
+                text_font: pl_mdi_20
+                text_color: 0xF28B95
+                hidden: true
+            - obj:
+                x: 9
+                y: 72
+                width: 223
+                height: 1
+                styles: st_rule
+                scrollable: false
+            - label:
+                x: 8
+                y: 82
+                text: "\U000F058C"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p02_mbar
+                x: 26
+                y: 88
+                width: 58
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p02_mval
+                x: 88
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+            - label:
+                x: 128
+                y: 82
+                text: "\U000F050F"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p02_tbar
+                x: 146
+                y: 88
+                width: 46
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p02_tval
+                x: 196
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+        - obj:
+            x: 12
+            y: 324
+            width: 241
+            height: 113
+            styles: st_card
+            scrollable: false
+            radius: 16
+            widgets:
+            - obj:
+                x: 9
+                y: 8
+                width: 56
+                height: 56
+                styles: st_plain
+                scrollable: false
+                bg_color: 0x7F1D1D
+                bg_opa: 100%
+                radius: 28
+                clip_corner: true
+                border_width: 2
+                border_color: 0xFFFFFF
+                border_opa: 25%
+                widgets:
+                - label:
+                    text: "\U000F024A"
+                    text_font: pl_mdi_24
+                    align: CENTER
+                    text_color: 0xFFFFFF
+                    text_opa: 80%
+            - obj:
+                x: 74
+                y: 6
+                width: 134
+                height: 60
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: COLUMN
+                  flex_align_main: CENTER
+                  pad_row: 2
+                widgets:
+                - label:
+                    text: ${cfg_p03_name}
+                    text_font: pl_sb_13
+                    text_color: ${c_text}
+                    width: 134
+                    long_mode: WRAP
+                - label:
+                    text: ${cfg_p03_latin}
+                    text_font: montserrat_12
+                    text_color: ${c_dim}
+                    width: 134
+                    long_mode: DOT
+            - label:
+                id: p03_batt
+                x: 212
+                y: 10
+                text: "\U000F0079"
+                text_font: pl_mdi_20
+                text_color: 0x3DD68C
+                hidden: true
+            - label:
+                id: p03_prob
+                x: 212
+                y: 38
+                text: "\U000F05D6"
+                text_font: pl_mdi_20
+                text_color: 0xF28B95
+                hidden: true
+            - obj:
+                x: 9
+                y: 72
+                width: 223
+                height: 1
+                styles: st_rule
+                scrollable: false
+            - label:
+                x: 8
+                y: 82
+                text: "\U000F058C"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p03_mbar
+                x: 26
+                y: 88
+                width: 58
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p03_mval
+                x: 88
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+            - label:
+                x: 128
+                y: 82
+                text: "\U000F050F"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p03_tbar
+                x: 146
+                y: 88
+                width: 46
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p03_tval
+                x: 196
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+        - obj:
+            x: 12
+            y: 445
+            width: 241
+            height: 113
+            styles: st_card
+            scrollable: false
+            radius: 16
+            widgets:
+            - obj:
+                x: 9
+                y: 8
+                width: 56
+                height: 56
+                styles: st_plain
+                scrollable: false
+                bg_color: 0x9D174D
+                bg_opa: 100%
+                radius: 28
+                clip_corner: true
+                border_width: 2
+                border_color: 0xFFFFFF
+                border_opa: 25%
+                widgets:
+                - label:
+                    text: "\U000F024A"
+                    text_font: pl_mdi_24
+                    align: CENTER
+                    text_color: 0xFFFFFF
+                    text_opa: 80%
+            - obj:
+                x: 74
+                y: 6
+                width: 134
+                height: 60
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: COLUMN
+                  flex_align_main: CENTER
+                  pad_row: 2
+                widgets:
+                - label:
+                    text: ${cfg_p04_name}
+                    text_font: pl_sb_13
+                    text_color: ${c_text}
+                    width: 134
+                    long_mode: WRAP
+                - label:
+                    text: ${cfg_p04_latin}
+                    text_font: montserrat_12
+                    text_color: ${c_dim}
+                    width: 134
+                    long_mode: DOT
+            - label:
+                id: p04_batt
+                x: 212
+                y: 10
+                text: "\U000F0079"
+                text_font: pl_mdi_20
+                text_color: 0x3DD68C
+                hidden: true
+            - label:
+                id: p04_prob
+                x: 212
+                y: 38
+                text: "\U000F05D6"
+                text_font: pl_mdi_20
+                text_color: 0xF28B95
+                hidden: true
+            - obj:
+                x: 9
+                y: 72
+                width: 223
+                height: 1
+                styles: st_rule
+                scrollable: false
+            - label:
+                x: 8
+                y: 82
+                text: "\U000F058C"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p04_mbar
+                x: 26
+                y: 88
+                width: 58
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p04_mval
+                x: 88
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+            - label:
+                x: 128
+                y: 82
+                text: "\U000F050F"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p04_tbar
+                x: 146
+                y: 88
+                width: 46
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p04_tval
+                x: 196
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+        - obj:
+            x: 265
+            y: 82
+            width: 241
+            height: 113
+            styles: st_card
+            scrollable: false
+            radius: 16
+            widgets:
+            - obj:
+                x: 9
+                y: 8
+                width: 56
+                height: 56
+                styles: st_plain
+                scrollable: false
+                bg_color: 0xC2410C
+                bg_opa: 100%
+                radius: 28
+                clip_corner: true
+                border_width: 2
+                border_color: 0xFFFFFF
+                border_opa: 25%
+                widgets:
+                - label:
+                    text: "\U000F024A"
+                    text_font: pl_mdi_24
+                    align: CENTER
+                    text_color: 0xFFFFFF
+                    text_opa: 80%
+            - obj:
+                x: 74
+                y: 6
+                width: 134
+                height: 60
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: COLUMN
+                  flex_align_main: CENTER
+                  pad_row: 2
+                widgets:
+                - label:
+                    text: ${cfg_p05_name}
+                    text_font: pl_sb_13
+                    text_color: ${c_text}
+                    width: 134
+                    long_mode: WRAP
+                - label:
+                    text: ${cfg_p05_latin}
+                    text_font: montserrat_12
+                    text_color: ${c_dim}
+                    width: 134
+                    long_mode: DOT
+            - label:
+                id: p05_batt
+                x: 212
+                y: 10
+                text: "\U000F0079"
+                text_font: pl_mdi_20
+                text_color: 0x3DD68C
+                hidden: false
+            - label:
+                id: p05_prob
+                x: 212
+                y: 38
+                text: "\U000F05D6"
+                text_font: pl_mdi_20
+                text_color: 0xF28B95
+                hidden: true
+            - obj:
+                x: 9
+                y: 72
+                width: 223
+                height: 1
+                styles: st_rule
+                scrollable: false
+            - label:
+                x: 8
+                y: 82
+                text: "\U000F058C"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p05_mbar
+                x: 26
+                y: 88
+                width: 58
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p05_mval
+                x: 88
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+            - label:
+                x: 128
+                y: 82
+                text: "\U000F050F"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p05_tbar
+                x: 146
+                y: 88
+                width: 46
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p05_tval
+                x: 196
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+        - obj:
+            x: 265
+            y: 203
+            width: 241
+            height: 113
+            styles: st_card
+            scrollable: false
+            radius: 16
+            widgets:
+            - obj:
+                x: 9
+                y: 8
+                width: 56
+                height: 56
+                styles: st_plain
+                scrollable: false
+                bg_color: 0x3F6212
+                bg_opa: 100%
+                radius: 28
+                clip_corner: true
+                border_width: 2
+                border_color: 0xFFFFFF
+                border_opa: 25%
+                widgets:
+                - label:
+                    text: "\U000F1510"
+                    text_font: pl_mdi_24
+                    align: CENTER
+                    text_color: 0xFFFFFF
+                    text_opa: 80%
+            - obj:
+                x: 74
+                y: 6
+                width: 134
+                height: 60
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: COLUMN
+                  flex_align_main: CENTER
+                  pad_row: 2
+                widgets:
+                - label:
+                    text: ${cfg_p06_name}
+                    text_font: pl_sb_13
+                    text_color: ${c_text}
+                    width: 134
+                    long_mode: WRAP
+                - label:
+                    text: ${cfg_p06_latin}
+                    text_font: montserrat_12
+                    text_color: ${c_dim}
+                    width: 134
+                    long_mode: DOT
+            - label:
+                id: p06_batt
+                x: 212
+                y: 10
+                text: "\U000F0079"
+                text_font: pl_mdi_20
+                text_color: 0x3DD68C
+                hidden: true
+            - label:
+                id: p06_prob
+                x: 212
+                y: 38
+                text: "\U000F05D6"
+                text_font: pl_mdi_20
+                text_color: 0xF28B95
+                hidden: true
+            - obj:
+                x: 9
+                y: 72
+                width: 223
+                height: 1
+                styles: st_rule
+                scrollable: false
+            - label:
+                x: 8
+                y: 82
+                text: "\U000F058C"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p06_mbar
+                x: 26
+                y: 88
+                width: 58
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p06_mval
+                x: 88
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+            - label:
+                x: 128
+                y: 82
+                text: "\U000F050F"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p06_tbar
+                x: 146
+                y: 88
+                width: 46
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p06_tval
+                x: 196
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+        - obj:
+            x: 265
+            y: 324
+            width: 241
+            height: 113
+            styles: st_card
+            scrollable: false
+            radius: 16
+            widgets:
+            - obj:
+                x: 9
+                y: 8
+                width: 56
+                height: 56
+                styles: st_plain
+                scrollable: false
+                bg_color: 0x7F1D1D
+                bg_opa: 100%
+                radius: 28
+                clip_corner: true
+                border_width: 2
+                border_color: 0xFFFFFF
+                border_opa: 25%
+                widgets:
+                - label:
+                    text: "\U000F024A"
+                    text_font: pl_mdi_24
+                    align: CENTER
+                    text_color: 0xFFFFFF
+                    text_opa: 80%
+            - obj:
+                x: 74
+                y: 6
+                width: 134
+                height: 60
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: COLUMN
+                  flex_align_main: CENTER
+                  pad_row: 2
+                widgets:
+                - label:
+                    text: ${cfg_p07_name}
+                    text_font: pl_sb_13
+                    text_color: ${c_text}
+                    width: 134
+                    long_mode: WRAP
+                - label:
+                    text: ${cfg_p07_latin}
+                    text_font: montserrat_12
+                    text_color: ${c_dim}
+                    width: 134
+                    long_mode: DOT
+            - label:
+                id: p07_batt
+                x: 212
+                y: 10
+                text: "\U000F0079"
+                text_font: pl_mdi_20
+                text_color: 0x3DD68C
+                hidden: true
+            - label:
+                id: p07_prob
+                x: 212
+                y: 38
+                text: "\U000F05D6"
+                text_font: pl_mdi_20
+                text_color: 0xF28B95
+                hidden: true
+            - obj:
+                x: 9
+                y: 72
+                width: 223
+                height: 1
+                styles: st_rule
+                scrollable: false
+            - label:
+                x: 8
+                y: 82
+                text: "\U000F058C"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p07_mbar
+                x: 26
+                y: 88
+                width: 58
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p07_mval
+                x: 88
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+            - label:
+                x: 128
+                y: 82
+                text: "\U000F050F"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p07_tbar
+                x: 146
+                y: 88
+                width: 46
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p07_tval
+                x: 196
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+        - obj:
+            x: 265
+            y: 445
+            width: 241
+            height: 113
+            styles: st_card
+            scrollable: false
+            radius: 16
+            widgets:
+            - obj:
+                x: 9
+                y: 8
+                width: 56
+                height: 56
+                styles: st_plain
+                scrollable: false
+                bg_color: 0x365314
+                bg_opa: 100%
+                radius: 28
+                clip_corner: true
+                border_width: 2
+                border_color: 0xFFFFFF
+                border_opa: 25%
+                widgets:
+                - label:
+                    text: "\U000F1055"
+                    text_font: pl_mdi_24
+                    align: CENTER
+                    text_color: 0xFFFFFF
+                    text_opa: 80%
+            - obj:
+                x: 74
+                y: 6
+                width: 134
+                height: 60
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: COLUMN
+                  flex_align_main: CENTER
+                  pad_row: 2
+                widgets:
+                - label:
+                    text: ${cfg_p08_name}
+                    text_font: pl_sb_13
+                    text_color: ${c_text}
+                    width: 134
+                    long_mode: WRAP
+                - label:
+                    text: ${cfg_p08_latin}
+                    text_font: montserrat_12
+                    text_color: ${c_dim}
+                    width: 134
+                    long_mode: DOT
+            - label:
+                id: p08_batt
+                x: 212
+                y: 10
+                text: "\U000F0079"
+                text_font: pl_mdi_20
+                text_color: 0x3DD68C
+                hidden: false
+            - label:
+                id: p08_prob
+                x: 212
+                y: 38
+                text: "\U000F05D6"
+                text_font: pl_mdi_20
+                text_color: 0xF28B95
+                hidden: true
+            - obj:
+                x: 9
+                y: 72
+                width: 223
+                height: 1
+                styles: st_rule
+                scrollable: false
+            - label:
+                x: 8
+                y: 82
+                text: "\U000F058C"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p08_mbar
+                x: 26
+                y: 88
+                width: 58
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p08_mval
+                x: 88
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+            - label:
+                x: 128
+                y: 82
+                text: "\U000F050F"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p08_tbar
+                x: 146
+                y: 88
+                width: 46
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p08_tval
+                x: 196
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+        - obj:
+            x: 518
+            y: 82
+            width: 241
+            height: 113
+            styles: st_card
+            scrollable: false
+            radius: 16
+            widgets:
+            - obj:
+                x: 9
+                y: 8
+                width: 56
+                height: 56
+                styles: st_plain
+                scrollable: false
+                bg_color: 0x14532D
+                bg_opa: 100%
+                radius: 28
+                clip_corner: true
+                border_width: 2
+                border_color: 0xFFFFFF
+                border_opa: 25%
+                widgets:
+                - label:
+                    text: "\U000F032A"
+                    text_font: pl_mdi_24
+                    align: CENTER
+                    text_color: 0xFFFFFF
+                    text_opa: 80%
+            - obj:
+                x: 74
+                y: 6
+                width: 134
+                height: 60
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: COLUMN
+                  flex_align_main: CENTER
+                  pad_row: 2
+                widgets:
+                - label:
+                    text: ${cfg_p09_name}
+                    text_font: pl_sb_13
+                    text_color: ${c_text}
+                    width: 134
+                    long_mode: WRAP
+                - label:
+                    text: ${cfg_p09_latin}
+                    text_font: montserrat_12
+                    text_color: ${c_dim}
+                    width: 134
+                    long_mode: DOT
+            - label:
+                id: p09_batt
+                x: 212
+                y: 10
+                text: "\U000F0079"
+                text_font: pl_mdi_20
+                text_color: 0x3DD68C
+                hidden: true
+            - label:
+                id: p09_prob
+                x: 212
+                y: 38
+                text: "\U000F05D6"
+                text_font: pl_mdi_20
+                text_color: 0xF28B95
+                hidden: true
+            - obj:
+                x: 9
+                y: 72
+                width: 223
+                height: 1
+                styles: st_rule
+                scrollable: false
+            - label:
+                x: 8
+                y: 82
+                text: "\U000F058C"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p09_mbar
+                x: 26
+                y: 88
+                width: 58
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p09_mval
+                x: 88
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+            - label:
+                x: 128
+                y: 82
+                text: "\U000F050F"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p09_tbar
+                x: 146
+                y: 88
+                width: 46
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p09_tval
+                x: 196
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+        - obj:
+            x: 518
+            y: 203
+            width: 241
+            height: 113
+            styles: st_card
+            scrollable: false
+            radius: 16
+            widgets:
+            - obj:
+                x: 9
+                y: 8
+                width: 56
+                height: 56
+                styles: st_plain
+                scrollable: false
+                bg_color: 0x166534
+                bg_opa: 100%
+                radius: 28
+                clip_corner: true
+                border_width: 2
+                border_color: 0xFFFFFF
+                border_opa: 25%
+                widgets:
+                - label:
+                    text: "\U000F032A"
+                    text_font: pl_mdi_24
+                    align: CENTER
+                    text_color: 0xFFFFFF
+                    text_opa: 80%
+            - obj:
+                x: 74
+                y: 6
+                width: 134
+                height: 60
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: COLUMN
+                  flex_align_main: CENTER
+                  pad_row: 2
+                widgets:
+                - label:
+                    text: ${cfg_p10_name}
+                    text_font: pl_sb_13
+                    text_color: ${c_text}
+                    width: 134
+                    long_mode: WRAP
+                - label:
+                    text: ${cfg_p10_latin}
+                    text_font: montserrat_12
+                    text_color: ${c_dim}
+                    width: 134
+                    long_mode: DOT
+            - label:
+                id: p10_batt
+                x: 212
+                y: 10
+                text: "\U000F0079"
+                text_font: pl_mdi_20
+                text_color: 0x3DD68C
+                hidden: true
+            - label:
+                id: p10_prob
+                x: 212
+                y: 38
+                text: "\U000F05D6"
+                text_font: pl_mdi_20
+                text_color: 0xF28B95
+                hidden: true
+            - obj:
+                x: 9
+                y: 72
+                width: 223
+                height: 1
+                styles: st_rule
+                scrollable: false
+            - label:
+                x: 8
+                y: 82
+                text: "\U000F058C"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p10_mbar
+                x: 26
+                y: 88
+                width: 58
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p10_mval
+                x: 88
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+            - label:
+                x: 128
+                y: 82
+                text: "\U000F050F"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p10_tbar
+                x: 146
+                y: 88
+                width: 46
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p10_tval
+                x: 196
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+        - obj:
+            x: 518
+            y: 324
+            width: 241
+            height: 113
+            styles: st_card
+            scrollable: false
+            radius: 16
+            widgets:
+            - obj:
+                x: 9
+                y: 8
+                width: 56
+                height: 56
+                styles: st_plain
+                scrollable: false
+                bg_color: 0xBE185D
+                bg_opa: 100%
+                radius: 28
+                clip_corner: true
+                border_width: 2
+                border_color: 0xFFFFFF
+                border_opa: 25%
+                widgets:
+                - label:
+                    text: "\U000F024A"
+                    text_font: pl_mdi_24
+                    align: CENTER
+                    text_color: 0xFFFFFF
+                    text_opa: 80%
+            - obj:
+                x: 74
+                y: 6
+                width: 134
+                height: 60
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: COLUMN
+                  flex_align_main: CENTER
+                  pad_row: 2
+                widgets:
+                - label:
+                    text: ${cfg_p11_name}
+                    text_font: pl_sb_13
+                    text_color: ${c_text}
+                    width: 134
+                    long_mode: WRAP
+                - label:
+                    text: ${cfg_p11_latin}
+                    text_font: montserrat_12
+                    text_color: ${c_dim}
+                    width: 134
+                    long_mode: DOT
+            - label:
+                id: p11_batt
+                x: 212
+                y: 10
+                text: "\U000F0079"
+                text_font: pl_mdi_20
+                text_color: 0x3DD68C
+                hidden: true
+            - label:
+                id: p11_prob
+                x: 212
+                y: 38
+                text: "\U000F05D6"
+                text_font: pl_mdi_20
+                text_color: 0xF28B95
+                hidden: true
+            - obj:
+                x: 9
+                y: 72
+                width: 223
+                height: 1
+                styles: st_rule
+                scrollable: false
+            - label:
+                x: 8
+                y: 82
+                text: "\U000F058C"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p11_mbar
+                x: 26
+                y: 88
+                width: 58
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p11_mval
+                x: 88
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+            - label:
+                x: 128
+                y: 82
+                text: "\U000F050F"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p11_tbar
+                x: 146
+                y: 88
+                width: 46
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p11_tval
+                x: 196
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+        - obj:
+            x: 771
+            y: 82
+            width: 241
+            height: 113
+            styles: st_card
+            scrollable: false
+            radius: 16
+            widgets:
+            - obj:
+                x: 9
+                y: 8
+                width: 56
+                height: 56
+                styles: st_plain
+                scrollable: false
+                bg_color: 0x4D7C0F
+                bg_opa: 100%
+                radius: 28
+                clip_corner: true
+                border_width: 2
+                border_color: 0xFFFFFF
+                border_opa: 25%
+                widgets:
+                - label:
+                    text: "\U000F1055"
+                    text_font: pl_mdi_24
+                    align: CENTER
+                    text_color: 0xFFFFFF
+                    text_opa: 80%
+            - obj:
+                x: 74
+                y: 6
+                width: 134
+                height: 60
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: COLUMN
+                  flex_align_main: CENTER
+                  pad_row: 2
+                widgets:
+                - label:
+                    text: ${cfg_p12_name}
+                    text_font: pl_sb_13
+                    text_color: ${c_text}
+                    width: 134
+                    long_mode: WRAP
+                - label:
+                    text: ${cfg_p12_latin}
+                    text_font: montserrat_12
+                    text_color: ${c_dim}
+                    width: 134
+                    long_mode: DOT
+            - label:
+                id: p12_batt
+                x: 212
+                y: 10
+                text: "\U000F0079"
+                text_font: pl_mdi_20
+                text_color: 0x3DD68C
+                hidden: false
+            - label:
+                id: p12_prob
+                x: 212
+                y: 38
+                text: "\U000F05D6"
+                text_font: pl_mdi_20
+                text_color: 0xF28B95
+                hidden: true
+            - obj:
+                x: 9
+                y: 72
+                width: 223
+                height: 1
+                styles: st_rule
+                scrollable: false
+            - label:
+                x: 8
+                y: 82
+                text: "\U000F058C"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p12_mbar
+                x: 26
+                y: 88
+                width: 58
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p12_mval
+                x: 88
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+            - label:
+                x: 128
+                y: 82
+                text: "\U000F050F"
+                text_font: pl_mdi_16
+                text_color: 0xD5E0EA
+            - bar:
+                id: p12_tbar
+                x: 146
+                y: 88
+                width: 46
+                height: 6
+                min_value: 0
+                max_value: 100
+                value: 0
+                bg_color: 0x000000
+                bg_opa: 45%
+                radius: 3
+                border_width: 2
+                border_side:
+                - LEFT
+                - RIGHT
+                border_color: 0x3DD68C
+                border_opa: 100%
+                indicator:
+                  bg_color: 0x3DD68C
+                  radius: 2
+            - label:
+                id: p12_tval
+                x: 196
+                y: 82
+                text: --
+                text_font: montserrat_12
+                text_color: 0xE6EEF5
+
+font:
+  - file: https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-SemiBold.ttf
+    id: pl_sb_13
+    size: 13
+    bpp: 4
+
+  # ----------------------------------------------------------------------------
+  # UI
+  # ----------------------------------------------------------------------------
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: pl_mdi_16
+    size: 16
+    bpp: 4
+    glyphs:
+    - "\U000F050F"
+    - "\U000F058C"
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: pl_mdi_20
+    size: 20
+    bpp: 4
+    glyphs:
+    - "\U000F0079"
+    - "\U000F0083"
+    - "\U000F05D6"
+    - "\U000F12A1"
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: pl_mdi_24
+    size: 24
+    bpp: 4
+    glyphs:
+    - "\U000F12D3"
+    - "\U000F0045"
+    - "\U000F005D"
+    - "\U000F0142"
+    - "\U000F0210"
+    - "\U000F024A"
+    - "\U000F028F"
+    - "\U000F02DC"
+    - "\U000F02E3"
+    - "\U000F032A"
+    - "\U000F033E"
+    - "\U000F0393"
+    - "\U000F0493"
+    - "\U000F04B9"
+    - "\U000F050F"
+    - "\U000F0590"
+    - "\U000F0591"
+    - "\U000F0592"
+    - "\U000F0593"
+    - "\U000F0594"
+    - "\U000F0595"
+    - "\U000F0596"
+    - "\U000F0597"
+    - "\U000F0598"
+    - "\U000F0599"
+    - "\U000F059D"
+    - "\U000F059E"
+    - "\U000F05D6"
+    - "\U000F067E"
+    - "\U000F067F"
+    - "\U000F06B5"
+    - "\U000F06D9"
+    - "\U000F0769"
+    - "\U000F0C99"
+    - "\U000F0E66"
+    - "\U000F0F48"
+    - "\U000F1054"
+    - "\U000F1055"
+    - "\U000F112B"
+    - "\U000F11E1"
+    - "\U000F12BA"
+    - "\U000F1352"
+    - "\U000F1510"
+    - "\U000F179B"
+    - "\U000F1818"
+    - "\U000F0156"
+    - "\U000F00DF"
+    - "\U000F0F54"
+    - "\U000F1239"
+    - "\U000F09A0"
+    - "\U000F05A8"
+    - "\U000F001B"
+script:
+  - id: p01_refresh
+    mode: restart
+    then:
+    - delay: 200ms
+    - lambda: |-
+        auto one = [](float v, float lo, float hi, lv_obj_t *bar, lv_obj_t *lbl, const char *fmt) {
+          char b[16];
+          if (std::isnan(v)) { lv_label_set_text(lbl, "--"); lv_bar_set_value(bar, 0, LV_ANIM_OFF); return; }
+          snprintf(b, sizeof(b), fmt, v);
+          lv_label_set_text(lbl, b);
+          int pct = 50;
+          bool ok = true;
+          if (!std::isnan(lo) && !std::isnan(hi) && hi > lo) {
+            pct = (int) roundf((v - lo) / (hi - lo) * 100.0f);
+            ok = (v >= lo && v <= hi);
+            if (pct < 3) pct = 3;
+            if (pct > 100) pct = 100;
+          }
+          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          lv_bar_set_value(bar, pct, LV_ANIM_OFF);
+          lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
+          lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
+        };
+        one(id(ha_p01_m).state, id(ha_p01_mmin).state, id(ha_p01_mmax).state, id(p01_mbar), id(p01_mval), "%.1f%%");
+        one(id(ha_p01_t).state, id(ha_p01_tmin).state, id(ha_p01_tmax).state, id(p01_tbar), id(p01_tval), "%.1f\xC2\xB0");
+  - id: p02_refresh
+    mode: restart
+    then:
+    - delay: 200ms
+    - lambda: |-
+        auto one = [](float v, float lo, float hi, lv_obj_t *bar, lv_obj_t *lbl, const char *fmt) {
+          char b[16];
+          if (std::isnan(v)) { lv_label_set_text(lbl, "--"); lv_bar_set_value(bar, 0, LV_ANIM_OFF); return; }
+          snprintf(b, sizeof(b), fmt, v);
+          lv_label_set_text(lbl, b);
+          int pct = 50;
+          bool ok = true;
+          if (!std::isnan(lo) && !std::isnan(hi) && hi > lo) {
+            pct = (int) roundf((v - lo) / (hi - lo) * 100.0f);
+            ok = (v >= lo && v <= hi);
+            if (pct < 3) pct = 3;
+            if (pct > 100) pct = 100;
+          }
+          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          lv_bar_set_value(bar, pct, LV_ANIM_OFF);
+          lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
+          lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
+        };
+        one(id(ha_p02_m).state, id(ha_p02_mmin).state, id(ha_p02_mmax).state, id(p02_mbar), id(p02_mval), "%.1f%%");
+        one(id(ha_p02_t).state, id(ha_p02_tmin).state, id(ha_p02_tmax).state, id(p02_tbar), id(p02_tval), "%.1f\xC2\xB0");
+  - id: p03_refresh
+    mode: restart
+    then:
+    - delay: 200ms
+    - lambda: |-
+        auto one = [](float v, float lo, float hi, lv_obj_t *bar, lv_obj_t *lbl, const char *fmt) {
+          char b[16];
+          if (std::isnan(v)) { lv_label_set_text(lbl, "--"); lv_bar_set_value(bar, 0, LV_ANIM_OFF); return; }
+          snprintf(b, sizeof(b), fmt, v);
+          lv_label_set_text(lbl, b);
+          int pct = 50;
+          bool ok = true;
+          if (!std::isnan(lo) && !std::isnan(hi) && hi > lo) {
+            pct = (int) roundf((v - lo) / (hi - lo) * 100.0f);
+            ok = (v >= lo && v <= hi);
+            if (pct < 3) pct = 3;
+            if (pct > 100) pct = 100;
+          }
+          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          lv_bar_set_value(bar, pct, LV_ANIM_OFF);
+          lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
+          lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
+        };
+        one(id(ha_p03_m).state, id(ha_p03_mmin).state, id(ha_p03_mmax).state, id(p03_mbar), id(p03_mval), "%.1f%%");
+        one(id(ha_p03_t).state, id(ha_p03_tmin).state, id(ha_p03_tmax).state, id(p03_tbar), id(p03_tval), "%.1f\xC2\xB0");
+  - id: p04_refresh
+    mode: restart
+    then:
+    - delay: 200ms
+    - lambda: |-
+        auto one = [](float v, float lo, float hi, lv_obj_t *bar, lv_obj_t *lbl, const char *fmt) {
+          char b[16];
+          if (std::isnan(v)) { lv_label_set_text(lbl, "--"); lv_bar_set_value(bar, 0, LV_ANIM_OFF); return; }
+          snprintf(b, sizeof(b), fmt, v);
+          lv_label_set_text(lbl, b);
+          int pct = 50;
+          bool ok = true;
+          if (!std::isnan(lo) && !std::isnan(hi) && hi > lo) {
+            pct = (int) roundf((v - lo) / (hi - lo) * 100.0f);
+            ok = (v >= lo && v <= hi);
+            if (pct < 3) pct = 3;
+            if (pct > 100) pct = 100;
+          }
+          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          lv_bar_set_value(bar, pct, LV_ANIM_OFF);
+          lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
+          lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
+        };
+        one(id(ha_p04_m).state, id(ha_p04_mmin).state, id(ha_p04_mmax).state, id(p04_mbar), id(p04_mval), "%.1f%%");
+        one(id(ha_p04_t).state, id(ha_p04_tmin).state, id(ha_p04_tmax).state, id(p04_tbar), id(p04_tval), "%.1f\xC2\xB0");
+  - id: p05_refresh
+    mode: restart
+    then:
+    - delay: 200ms
+    - lambda: |-
+        auto one = [](float v, float lo, float hi, lv_obj_t *bar, lv_obj_t *lbl, const char *fmt) {
+          char b[16];
+          if (std::isnan(v)) { lv_label_set_text(lbl, "--"); lv_bar_set_value(bar, 0, LV_ANIM_OFF); return; }
+          snprintf(b, sizeof(b), fmt, v);
+          lv_label_set_text(lbl, b);
+          int pct = 50;
+          bool ok = true;
+          if (!std::isnan(lo) && !std::isnan(hi) && hi > lo) {
+            pct = (int) roundf((v - lo) / (hi - lo) * 100.0f);
+            ok = (v >= lo && v <= hi);
+            if (pct < 3) pct = 3;
+            if (pct > 100) pct = 100;
+          }
+          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          lv_bar_set_value(bar, pct, LV_ANIM_OFF);
+          lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
+          lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
+        };
+        one(id(ha_p05_m).state, id(ha_p05_mmin).state, id(ha_p05_mmax).state, id(p05_mbar), id(p05_mval), "%.1f%%");
+        one(id(ha_p05_t).state, id(ha_p05_tmin).state, id(ha_p05_tmax).state, id(p05_tbar), id(p05_tval), "%.1f\xC2\xB0");
+  - id: p06_refresh
+    mode: restart
+    then:
+    - delay: 200ms
+    - lambda: |-
+        auto one = [](float v, float lo, float hi, lv_obj_t *bar, lv_obj_t *lbl, const char *fmt) {
+          char b[16];
+          if (std::isnan(v)) { lv_label_set_text(lbl, "--"); lv_bar_set_value(bar, 0, LV_ANIM_OFF); return; }
+          snprintf(b, sizeof(b), fmt, v);
+          lv_label_set_text(lbl, b);
+          int pct = 50;
+          bool ok = true;
+          if (!std::isnan(lo) && !std::isnan(hi) && hi > lo) {
+            pct = (int) roundf((v - lo) / (hi - lo) * 100.0f);
+            ok = (v >= lo && v <= hi);
+            if (pct < 3) pct = 3;
+            if (pct > 100) pct = 100;
+          }
+          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          lv_bar_set_value(bar, pct, LV_ANIM_OFF);
+          lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
+          lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
+        };
+        one(id(ha_p06_m).state, id(ha_p06_mmin).state, id(ha_p06_mmax).state, id(p06_mbar), id(p06_mval), "%.1f%%");
+        one(id(ha_p06_t).state, id(ha_p06_tmin).state, id(ha_p06_tmax).state, id(p06_tbar), id(p06_tval), "%.1f\xC2\xB0");
+  - id: p07_refresh
+    mode: restart
+    then:
+    - delay: 200ms
+    - lambda: |-
+        auto one = [](float v, float lo, float hi, lv_obj_t *bar, lv_obj_t *lbl, const char *fmt) {
+          char b[16];
+          if (std::isnan(v)) { lv_label_set_text(lbl, "--"); lv_bar_set_value(bar, 0, LV_ANIM_OFF); return; }
+          snprintf(b, sizeof(b), fmt, v);
+          lv_label_set_text(lbl, b);
+          int pct = 50;
+          bool ok = true;
+          if (!std::isnan(lo) && !std::isnan(hi) && hi > lo) {
+            pct = (int) roundf((v - lo) / (hi - lo) * 100.0f);
+            ok = (v >= lo && v <= hi);
+            if (pct < 3) pct = 3;
+            if (pct > 100) pct = 100;
+          }
+          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          lv_bar_set_value(bar, pct, LV_ANIM_OFF);
+          lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
+          lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
+        };
+        one(id(ha_p07_m).state, id(ha_p07_mmin).state, id(ha_p07_mmax).state, id(p07_mbar), id(p07_mval), "%.1f%%");
+        one(id(ha_p07_t).state, id(ha_p07_tmin).state, id(ha_p07_tmax).state, id(p07_tbar), id(p07_tval), "%.1f\xC2\xB0");
+  - id: p08_refresh
+    mode: restart
+    then:
+    - delay: 200ms
+    - lambda: |-
+        auto one = [](float v, float lo, float hi, lv_obj_t *bar, lv_obj_t *lbl, const char *fmt) {
+          char b[16];
+          if (std::isnan(v)) { lv_label_set_text(lbl, "--"); lv_bar_set_value(bar, 0, LV_ANIM_OFF); return; }
+          snprintf(b, sizeof(b), fmt, v);
+          lv_label_set_text(lbl, b);
+          int pct = 50;
+          bool ok = true;
+          if (!std::isnan(lo) && !std::isnan(hi) && hi > lo) {
+            pct = (int) roundf((v - lo) / (hi - lo) * 100.0f);
+            ok = (v >= lo && v <= hi);
+            if (pct < 3) pct = 3;
+            if (pct > 100) pct = 100;
+          }
+          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          lv_bar_set_value(bar, pct, LV_ANIM_OFF);
+          lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
+          lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
+        };
+        one(id(ha_p08_m).state, id(ha_p08_mmin).state, id(ha_p08_mmax).state, id(p08_mbar), id(p08_mval), "%.1f%%");
+        one(id(ha_p08_t).state, id(ha_p08_tmin).state, id(ha_p08_tmax).state, id(p08_tbar), id(p08_tval), "%.1f\xC2\xB0");
+  - id: p09_refresh
+    mode: restart
+    then:
+    - delay: 200ms
+    - lambda: |-
+        auto one = [](float v, float lo, float hi, lv_obj_t *bar, lv_obj_t *lbl, const char *fmt) {
+          char b[16];
+          if (std::isnan(v)) { lv_label_set_text(lbl, "--"); lv_bar_set_value(bar, 0, LV_ANIM_OFF); return; }
+          snprintf(b, sizeof(b), fmt, v);
+          lv_label_set_text(lbl, b);
+          int pct = 50;
+          bool ok = true;
+          if (!std::isnan(lo) && !std::isnan(hi) && hi > lo) {
+            pct = (int) roundf((v - lo) / (hi - lo) * 100.0f);
+            ok = (v >= lo && v <= hi);
+            if (pct < 3) pct = 3;
+            if (pct > 100) pct = 100;
+          }
+          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          lv_bar_set_value(bar, pct, LV_ANIM_OFF);
+          lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
+          lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
+        };
+        one(id(ha_p09_m).state, id(ha_p09_mmin).state, id(ha_p09_mmax).state, id(p09_mbar), id(p09_mval), "%.1f%%");
+        one(id(ha_p09_t).state, id(ha_p09_tmin).state, id(ha_p09_tmax).state, id(p09_tbar), id(p09_tval), "%.1f\xC2\xB0");
+  - id: p10_refresh
+    mode: restart
+    then:
+    - delay: 200ms
+    - lambda: |-
+        auto one = [](float v, float lo, float hi, lv_obj_t *bar, lv_obj_t *lbl, const char *fmt) {
+          char b[16];
+          if (std::isnan(v)) { lv_label_set_text(lbl, "--"); lv_bar_set_value(bar, 0, LV_ANIM_OFF); return; }
+          snprintf(b, sizeof(b), fmt, v);
+          lv_label_set_text(lbl, b);
+          int pct = 50;
+          bool ok = true;
+          if (!std::isnan(lo) && !std::isnan(hi) && hi > lo) {
+            pct = (int) roundf((v - lo) / (hi - lo) * 100.0f);
+            ok = (v >= lo && v <= hi);
+            if (pct < 3) pct = 3;
+            if (pct > 100) pct = 100;
+          }
+          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          lv_bar_set_value(bar, pct, LV_ANIM_OFF);
+          lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
+          lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
+        };
+        one(id(ha_p10_m).state, id(ha_p10_mmin).state, id(ha_p10_mmax).state, id(p10_mbar), id(p10_mval), "%.1f%%");
+        one(id(ha_p10_t).state, id(ha_p10_tmin).state, id(ha_p10_tmax).state, id(p10_tbar), id(p10_tval), "%.1f\xC2\xB0");
+  - id: p11_refresh
+    mode: restart
+    then:
+    - delay: 200ms
+    - lambda: |-
+        auto one = [](float v, float lo, float hi, lv_obj_t *bar, lv_obj_t *lbl, const char *fmt) {
+          char b[16];
+          if (std::isnan(v)) { lv_label_set_text(lbl, "--"); lv_bar_set_value(bar, 0, LV_ANIM_OFF); return; }
+          snprintf(b, sizeof(b), fmt, v);
+          lv_label_set_text(lbl, b);
+          int pct = 50;
+          bool ok = true;
+          if (!std::isnan(lo) && !std::isnan(hi) && hi > lo) {
+            pct = (int) roundf((v - lo) / (hi - lo) * 100.0f);
+            ok = (v >= lo && v <= hi);
+            if (pct < 3) pct = 3;
+            if (pct > 100) pct = 100;
+          }
+          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          lv_bar_set_value(bar, pct, LV_ANIM_OFF);
+          lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
+          lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
+        };
+        one(id(ha_p11_m).state, id(ha_p11_mmin).state, id(ha_p11_mmax).state, id(p11_mbar), id(p11_mval), "%.1f%%");
+        one(id(ha_p11_t).state, id(ha_p11_tmin).state, id(ha_p11_tmax).state, id(p11_tbar), id(p11_tval), "%.1f\xC2\xB0");
+  - id: p12_refresh
+    mode: restart
+    then:
+    - delay: 200ms
+    - lambda: |-
+        auto one = [](float v, float lo, float hi, lv_obj_t *bar, lv_obj_t *lbl, const char *fmt) {
+          char b[16];
+          if (std::isnan(v)) { lv_label_set_text(lbl, "--"); lv_bar_set_value(bar, 0, LV_ANIM_OFF); return; }
+          snprintf(b, sizeof(b), fmt, v);
+          lv_label_set_text(lbl, b);
+          int pct = 50;
+          bool ok = true;
+          if (!std::isnan(lo) && !std::isnan(hi) && hi > lo) {
+            pct = (int) roundf((v - lo) / (hi - lo) * 100.0f);
+            ok = (v >= lo && v <= hi);
+            if (pct < 3) pct = 3;
+            if (pct > 100) pct = 100;
+          }
+          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          lv_bar_set_value(bar, pct, LV_ANIM_OFF);
+          lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
+          lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
+        };
+        one(id(ha_p12_m).state, id(ha_p12_mmin).state, id(ha_p12_mmax).state, id(p12_mbar), id(p12_mval), "%.1f%%");
+        one(id(ha_p12_t).state, id(ha_p12_tmin).state, id(ha_p12_tmax).state, id(p12_tbar), id(p12_tval), "%.1f\xC2\xB0");
+sensor:
+  - platform: homeassistant
+    id: ha_p01_m
+    entity_id: sensor.${cfg_p01_sensor_slug}${cfg_plant_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p01_refresh
+  - platform: homeassistant
+    id: ha_p01_t
+    entity_id: sensor.${cfg_p01_sensor_slug}${cfg_plant_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p01_refresh
+  - platform: homeassistant
+    id: ha_p01_mmin
+    entity_id: number.${cfg_p01_sensor_slug}${cfg_plant_min_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p01_refresh
+  - platform: homeassistant
+    id: ha_p01_mmax
+    entity_id: number.${cfg_p01_sensor_slug}${cfg_plant_max_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p01_refresh
+  - platform: homeassistant
+    id: ha_p01_tmin
+    entity_id: number.${cfg_p01_sensor_slug}${cfg_plant_min_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p01_refresh
+  - platform: homeassistant
+    id: ha_p01_tmax
+    entity_id: number.${cfg_p01_sensor_slug}${cfg_plant_max_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p01_refresh
+  - platform: homeassistant
+    id: ha_p01_bat
+    entity_id: ${ent_p01_battery}
+    internal: true
+    on_value:
+    - lambda: |-
+        const char *gl = "\xF3\xB0\x81\xB9";
+        uint32_t c = 0x3DD68C;
+        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = 0xFF7A7A; }
+        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = 0xFFB547; }
+        lv_label_set_text(id(p01_batt), gl);
+        lv_obj_set_style_text_color(id(p01_batt), lv_color_hex(c), 0);
+  - platform: homeassistant
+    id: ha_p02_m
+    entity_id: sensor.${cfg_p02_sensor_slug}${cfg_plant_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p02_refresh
+  - platform: homeassistant
+    id: ha_p02_t
+    entity_id: sensor.${cfg_p02_sensor_slug}${cfg_plant_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p02_refresh
+  - platform: homeassistant
+    id: ha_p02_mmin
+    entity_id: number.${cfg_p02_sensor_slug}${cfg_plant_min_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p02_refresh
+  - platform: homeassistant
+    id: ha_p02_mmax
+    entity_id: number.${cfg_p02_sensor_slug}${cfg_plant_max_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p02_refresh
+  - platform: homeassistant
+    id: ha_p02_tmin
+    entity_id: number.${cfg_p02_sensor_slug}${cfg_plant_min_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p02_refresh
+  - platform: homeassistant
+    id: ha_p02_tmax
+    entity_id: number.${cfg_p02_sensor_slug}${cfg_plant_max_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p02_refresh
+  - platform: homeassistant
+    id: ha_p02_bat
+    entity_id: ${ent_p02_battery}
+    internal: true
+    on_value:
+    - lambda: |-
+        const char *gl = "\xF3\xB0\x81\xB9";
+        uint32_t c = 0x3DD68C;
+        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = 0xFF7A7A; }
+        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = 0xFFB547; }
+        lv_label_set_text(id(p02_batt), gl);
+        lv_obj_set_style_text_color(id(p02_batt), lv_color_hex(c), 0);
+  - platform: homeassistant
+    id: ha_p03_m
+    entity_id: sensor.${cfg_p03_sensor_slug}${cfg_plant_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p03_refresh
+  - platform: homeassistant
+    id: ha_p03_t
+    entity_id: sensor.${cfg_p03_sensor_slug}${cfg_plant_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p03_refresh
+  - platform: homeassistant
+    id: ha_p03_mmin
+    entity_id: number.${cfg_p03_sensor_slug}${cfg_plant_min_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p03_refresh
+  - platform: homeassistant
+    id: ha_p03_mmax
+    entity_id: number.${cfg_p03_sensor_slug}${cfg_plant_max_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p03_refresh
+  - platform: homeassistant
+    id: ha_p03_tmin
+    entity_id: number.${cfg_p03_sensor_slug}${cfg_plant_min_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p03_refresh
+  - platform: homeassistant
+    id: ha_p03_tmax
+    entity_id: number.${cfg_p03_sensor_slug}${cfg_plant_max_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p03_refresh
+  - platform: homeassistant
+    id: ha_p04_m
+    entity_id: sensor.${cfg_p04_sensor_slug}${cfg_plant_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p04_refresh
+  - platform: homeassistant
+    id: ha_p04_t
+    entity_id: sensor.${cfg_p04_sensor_slug}${cfg_plant_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p04_refresh
+  - platform: homeassistant
+    id: ha_p04_mmin
+    entity_id: number.${cfg_p04_sensor_slug}${cfg_plant_min_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p04_refresh
+  - platform: homeassistant
+    id: ha_p04_mmax
+    entity_id: number.${cfg_p04_sensor_slug}${cfg_plant_max_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p04_refresh
+  - platform: homeassistant
+    id: ha_p04_tmin
+    entity_id: number.${cfg_p04_sensor_slug}${cfg_plant_min_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p04_refresh
+  - platform: homeassistant
+    id: ha_p04_tmax
+    entity_id: number.${cfg_p04_sensor_slug}${cfg_plant_max_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p04_refresh
+  - platform: homeassistant
+    id: ha_p05_m
+    entity_id: sensor.${cfg_p05_sensor_slug}${cfg_plant_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p05_refresh
+  - platform: homeassistant
+    id: ha_p05_t
+    entity_id: sensor.${cfg_p05_sensor_slug}${cfg_plant_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p05_refresh
+  - platform: homeassistant
+    id: ha_p05_mmin
+    entity_id: number.${cfg_p05_sensor_slug}${cfg_plant_min_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p05_refresh
+  - platform: homeassistant
+    id: ha_p05_mmax
+    entity_id: number.${cfg_p05_sensor_slug}${cfg_plant_max_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p05_refresh
+  - platform: homeassistant
+    id: ha_p05_tmin
+    entity_id: number.${cfg_p05_sensor_slug}${cfg_plant_min_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p05_refresh
+  - platform: homeassistant
+    id: ha_p05_tmax
+    entity_id: number.${cfg_p05_sensor_slug}${cfg_plant_max_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p05_refresh
+  - platform: homeassistant
+    id: ha_p05_bat
+    entity_id: ${ent_p05_battery}
+    internal: true
+    on_value:
+    - lambda: |-
+        const char *gl = "\xF3\xB0\x81\xB9";
+        uint32_t c = 0x3DD68C;
+        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = 0xFF7A7A; }
+        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = 0xFFB547; }
+        lv_label_set_text(id(p05_batt), gl);
+        lv_obj_set_style_text_color(id(p05_batt), lv_color_hex(c), 0);
+  - platform: homeassistant
+    id: ha_p06_m
+    entity_id: sensor.${cfg_p06_sensor_slug}${cfg_plant_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p06_refresh
+  - platform: homeassistant
+    id: ha_p06_t
+    entity_id: sensor.${cfg_p06_sensor_slug}${cfg_plant_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p06_refresh
+  - platform: homeassistant
+    id: ha_p06_mmin
+    entity_id: number.${cfg_p06_sensor_slug}${cfg_plant_min_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p06_refresh
+  - platform: homeassistant
+    id: ha_p06_mmax
+    entity_id: number.${cfg_p06_sensor_slug}${cfg_plant_max_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p06_refresh
+  - platform: homeassistant
+    id: ha_p06_tmin
+    entity_id: number.${cfg_p06_sensor_slug}${cfg_plant_min_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p06_refresh
+  - platform: homeassistant
+    id: ha_p06_tmax
+    entity_id: number.${cfg_p06_sensor_slug}${cfg_plant_max_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p06_refresh
+  - platform: homeassistant
+    id: ha_p07_m
+    entity_id: sensor.${cfg_p07_sensor_slug}${cfg_plant_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p07_refresh
+  - platform: homeassistant
+    id: ha_p07_t
+    entity_id: sensor.${cfg_p07_sensor_slug}${cfg_plant_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p07_refresh
+  - platform: homeassistant
+    id: ha_p07_mmin
+    entity_id: number.${cfg_p07_sensor_slug}${cfg_plant_min_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p07_refresh
+  - platform: homeassistant
+    id: ha_p07_mmax
+    entity_id: number.${cfg_p07_sensor_slug}${cfg_plant_max_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p07_refresh
+  - platform: homeassistant
+    id: ha_p07_tmin
+    entity_id: number.${cfg_p07_sensor_slug}${cfg_plant_min_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p07_refresh
+  - platform: homeassistant
+    id: ha_p07_tmax
+    entity_id: number.${cfg_p07_sensor_slug}${cfg_plant_max_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p07_refresh
+  - platform: homeassistant
+    id: ha_p08_m
+    entity_id: sensor.${cfg_p08_sensor_slug}${cfg_plant_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p08_refresh
+  - platform: homeassistant
+    id: ha_p08_t
+    entity_id: sensor.${cfg_p08_sensor_slug}${cfg_plant_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p08_refresh
+  - platform: homeassistant
+    id: ha_p08_mmin
+    entity_id: number.${cfg_p08_sensor_slug}${cfg_plant_min_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p08_refresh
+  - platform: homeassistant
+    id: ha_p08_mmax
+    entity_id: number.${cfg_p08_sensor_slug}${cfg_plant_max_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p08_refresh
+  - platform: homeassistant
+    id: ha_p08_tmin
+    entity_id: number.${cfg_p08_sensor_slug}${cfg_plant_min_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p08_refresh
+  - platform: homeassistant
+    id: ha_p08_tmax
+    entity_id: number.${cfg_p08_sensor_slug}${cfg_plant_max_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p08_refresh
+  - platform: homeassistant
+    id: ha_p08_bat
+    entity_id: ${ent_p08_battery}
+    internal: true
+    on_value:
+    - lambda: |-
+        const char *gl = "\xF3\xB0\x81\xB9";
+        uint32_t c = 0x3DD68C;
+        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = 0xFF7A7A; }
+        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = 0xFFB547; }
+        lv_label_set_text(id(p08_batt), gl);
+        lv_obj_set_style_text_color(id(p08_batt), lv_color_hex(c), 0);
+  - platform: homeassistant
+    id: ha_p09_m
+    entity_id: sensor.${cfg_p09_sensor_slug}${cfg_plant_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p09_refresh
+  - platform: homeassistant
+    id: ha_p09_t
+    entity_id: sensor.${cfg_p09_sensor_slug}${cfg_plant_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p09_refresh
+  - platform: homeassistant
+    id: ha_p09_mmin
+    entity_id: number.${cfg_p09_sensor_slug}${cfg_plant_min_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p09_refresh
+  - platform: homeassistant
+    id: ha_p09_mmax
+    entity_id: number.${cfg_p09_sensor_slug}${cfg_plant_max_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p09_refresh
+  - platform: homeassistant
+    id: ha_p09_tmin
+    entity_id: number.${cfg_p09_sensor_slug}${cfg_plant_min_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p09_refresh
+  - platform: homeassistant
+    id: ha_p09_tmax
+    entity_id: number.${cfg_p09_sensor_slug}${cfg_plant_max_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p09_refresh
+  - platform: homeassistant
+    id: ha_p10_m
+    entity_id: sensor.${cfg_p10_sensor_slug}${cfg_plant_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p10_refresh
+  - platform: homeassistant
+    id: ha_p10_t
+    entity_id: sensor.${cfg_p10_sensor_slug}${cfg_plant_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p10_refresh
+  - platform: homeassistant
+    id: ha_p10_mmin
+    entity_id: number.${cfg_p10_sensor_slug}${cfg_plant_min_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p10_refresh
+  - platform: homeassistant
+    id: ha_p10_mmax
+    entity_id: number.${cfg_p10_sensor_slug}${cfg_plant_max_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p10_refresh
+  - platform: homeassistant
+    id: ha_p10_tmin
+    entity_id: number.${cfg_p10_sensor_slug}${cfg_plant_min_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p10_refresh
+  - platform: homeassistant
+    id: ha_p10_tmax
+    entity_id: number.${cfg_p10_sensor_slug}${cfg_plant_max_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p10_refresh
+  - platform: homeassistant
+    id: ha_p11_m
+    entity_id: sensor.${cfg_p11_sensor_slug}${cfg_plant_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p11_refresh
+  - platform: homeassistant
+    id: ha_p11_t
+    entity_id: sensor.${cfg_p11_sensor_slug}${cfg_plant_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p11_refresh
+  - platform: homeassistant
+    id: ha_p11_mmin
+    entity_id: number.${cfg_p11_sensor_slug}${cfg_plant_min_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p11_refresh
+  - platform: homeassistant
+    id: ha_p11_mmax
+    entity_id: number.${cfg_p11_sensor_slug}${cfg_plant_max_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p11_refresh
+  - platform: homeassistant
+    id: ha_p11_tmin
+    entity_id: number.${cfg_p11_sensor_slug}${cfg_plant_min_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p11_refresh
+  - platform: homeassistant
+    id: ha_p11_tmax
+    entity_id: number.${cfg_p11_sensor_slug}${cfg_plant_max_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p11_refresh
+  - platform: homeassistant
+    id: ha_p12_m
+    entity_id: sensor.${cfg_p12_sensor_slug}${cfg_plant_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p12_refresh
+  - platform: homeassistant
+    id: ha_p12_t
+    entity_id: sensor.${cfg_p12_sensor_slug}${cfg_plant_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p12_refresh
+  - platform: homeassistant
+    id: ha_p12_mmin
+    entity_id: number.${cfg_p12_sensor_slug}${cfg_plant_min_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p12_refresh
+  - platform: homeassistant
+    id: ha_p12_mmax
+    entity_id: number.${cfg_p12_sensor_slug}${cfg_plant_max_moisture_suffix}
+    internal: true
+    on_value:
+    - script.execute: p12_refresh
+  - platform: homeassistant
+    id: ha_p12_tmin
+    entity_id: number.${cfg_p12_sensor_slug}${cfg_plant_min_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p12_refresh
+  - platform: homeassistant
+    id: ha_p12_tmax
+    entity_id: number.${cfg_p12_sensor_slug}${cfg_plant_max_temp_suffix}
+    internal: true
+    on_value:
+    - script.execute: p12_refresh
+  - platform: homeassistant
+    id: ha_p12_bat
+    entity_id: ${ent_p12_battery}
+    internal: true
+    on_value:
+    - lambda: |-
+        const char *gl = "\xF3\xB0\x81\xB9";
+        uint32_t c = 0x3DD68C;
+        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = 0xFF7A7A; }
+        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = 0xFFB547; }
+        lv_label_set_text(id(p12_batt), gl);
+        lv_obj_set_style_text_color(id(p12_batt), lv_color_hex(c), 0);
+text_sensor:
+  - platform: homeassistant
+    id: ha_p01_state
+    entity_id: ${ent_p01_plant}
+    internal: true
+    on_value:
+    - lvgl.widget.update:
+        id: p01_prob
+        hidden: !lambda |-
+          return x != "problem";
+  - platform: homeassistant
+    id: ha_p02_state
+    entity_id: ${ent_p02_plant}
+    internal: true
+    on_value:
+    - lvgl.widget.update:
+        id: p02_prob
+        hidden: !lambda |-
+          return x != "problem";
+  - platform: homeassistant
+    id: ha_p03_state
+    entity_id: ${ent_p03_plant}
+    internal: true
+    on_value:
+    - lvgl.widget.update:
+        id: p03_prob
+        hidden: !lambda |-
+          return x != "problem";
+  - platform: homeassistant
+    id: ha_p04_state
+    entity_id: ${ent_p04_plant}
+    internal: true
+    on_value:
+    - lvgl.widget.update:
+        id: p04_prob
+        hidden: !lambda |-
+          return x != "problem";
+  - platform: homeassistant
+    id: ha_p05_state
+    entity_id: ${ent_p05_plant}
+    internal: true
+    on_value:
+    - lvgl.widget.update:
+        id: p05_prob
+        hidden: !lambda |-
+          return x != "problem";
+  - platform: homeassistant
+    id: ha_p06_state
+    entity_id: ${ent_p06_plant}
+    internal: true
+    on_value:
+    - lvgl.widget.update:
+        id: p06_prob
+        hidden: !lambda |-
+          return x != "problem";
+  - platform: homeassistant
+    id: ha_p07_state
+    entity_id: ${ent_p07_plant}
+    internal: true
+    on_value:
+    - lvgl.widget.update:
+        id: p07_prob
+        hidden: !lambda |-
+          return x != "problem";
+  - platform: homeassistant
+    id: ha_p08_state
+    entity_id: ${ent_p08_plant}
+    internal: true
+    on_value:
+    - lvgl.widget.update:
+        id: p08_prob
+        hidden: !lambda |-
+          return x != "problem";
+  - platform: homeassistant
+    id: ha_p09_state
+    entity_id: ${ent_p09_plant}
+    internal: true
+    on_value:
+    - lvgl.widget.update:
+        id: p09_prob
+        hidden: !lambda |-
+          return x != "problem";
+  - platform: homeassistant
+    id: ha_p10_state
+    entity_id: ${ent_p10_plant}
+    internal: true
+    on_value:
+    - lvgl.widget.update:
+        id: p10_prob
+        hidden: !lambda |-
+          return x != "problem";
+  - platform: homeassistant
+    id: ha_p11_state
+    entity_id: ${ent_p11_plant}
+    internal: true
+    on_value:
+    - lvgl.widget.update:
+        id: p11_prob
+        hidden: !lambda |-
+          return x != "problem";
+  - platform: homeassistant
+    id: ha_p12_state
+    entity_id: ${ent_p12_plant}
+    internal: true
+    on_value:
+    - lvgl.widget.update:
+        id: p12_prob
+        hidden: !lambda |-
+          return x != "problem";

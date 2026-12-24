@@ -1,0 +1,166 @@
+# =============================================================================
+#  common/display-power.yaml  -  brightness, dimming, screen off, wake
+#  Idle steps: dim after Timeout Dimming, screen off after Timeout Screen Off.
+#  The sleep step between them comes from common/screensaver.yaml.
+#  Any touch while lit restores full brightness (touch_activity, called by the hw file).
+#  Event: script on_wake runs when the screen wakes; others add to it with !extend.
+#  Needs from the hw file: light display_backlight.
+# =============================================================================
+
+esphome:
+  on_boot:
+    - priority: -100
+      then:
+        - script.execute:
+            id: set_backlight
+            level: !lambda 'return id(n_bright).state;'
+
+globals:
+  - id: screen_off
+    type: bool
+    initial_value: 'false'
+  - id: blanked                 # backlight off after Timeout Screen Off
+    type: bool
+    initial_value: 'false'
+
+number:
+  - platform: template
+    id: n_bright
+    name: Display Brightness
+    optimistic: true
+    restore_value: true
+    min_value: 5
+    max_value: 100
+    step: 5
+    initial_value: 80
+    unit_of_measurement: '%'
+    on_value:
+      then:
+        - script.execute:
+            id: set_backlight
+            level: !lambda 'return x;'
+        - script.execute: settings_changed
+  - platform: template
+    id: n_dimlvl
+    name: Display Dimming
+    optimistic: true
+    restore_value: true
+    min_value: 1
+    max_value: 100
+    step: 5
+    initial_value: 15
+    unit_of_measurement: '%'
+    on_value:
+      then:
+        - script.execute: settings_changed
+  - platform: template
+    id: n_dim_to
+    name: Timeout Dimming
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 60
+    step: 1
+    initial_value: 2
+    unit_of_measurement: min
+    on_value:
+      then:
+        - script.execute: settings_changed
+  - platform: template
+    id: n_blank_to
+    name: Timeout Screen Off
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 240
+    step: 5
+    initial_value: 0
+    unit_of_measurement: min
+
+button:
+  - platform: template
+    name: Wake Display
+    on_press:
+      - script.execute: wake
+
+script:
+  # ---- event: other files add actions with  - id: !extend on_wake ----
+  - id: on_wake
+    then:
+      - logger.log:
+          format: Screen awake
+          level: DEBUG
+  - id: set_backlight
+    mode: restart
+    parameters:
+      level: float
+    then:
+      - light.turn_on:
+          id: display_backlight
+          brightness: !lambda 'return level / 100.0f;'
+          transition_length: 200ms
+  - id: dim_screen
+    mode: single
+    then:
+      - script.execute:
+          id: set_backlight
+          level: !lambda 'return std::min(id(n_dimlvl).state, id(n_bright).state);'
+  - id: blank_screen
+    mode: single
+    then:
+      - globals.set:
+          id: screen_off
+          value: 'true'
+      - globals.set:
+          id: blanked
+          value: 'true'
+      - lvgl.widget.show: ov_shield
+      - light.turn_off:
+          id: display_backlight
+  - id: wake
+    mode: restart
+    then:
+      - globals.set:
+          id: screen_off
+          value: 'false'
+      - globals.set:
+          id: blanked
+          value: 'false'
+      - lvgl.widget.hide: ov_shield
+      - script.execute: on_wake
+      - lambda: lv_display_trigger_activity(nullptr);
+      - script.execute:
+          id: set_backlight
+          level: !lambda 'return id(n_bright).state;'
+  - id: touch_activity
+    mode: restart
+    then:
+      - if:
+          condition:
+            lambda: return !id(screen_off);
+          then:
+            - script.execute:
+                id: set_backlight
+                level: !lambda 'return id(n_bright).state;'
+
+lvgl:
+  on_idle:
+    - timeout: !lambda 'return id(n_dim_to).state > 0 ? (uint32_t) (id(n_dim_to).state * 60000) : 0xFFFFFFF0;'
+      then:
+        - script.execute: dim_screen
+    - timeout: !lambda 'return id(n_blank_to).state > 0 ? (uint32_t) (id(n_blank_to).state * 60000) : 0xFFFFFFF0;'
+      then:
+        - script.execute: blank_screen
+  top_layer:
+    widgets:
+      - obj:
+          id: ov_shield
+          x: 0
+          y: 0
+          width: ${cfg_screen_w}
+          height: ${cfg_screen_h}
+          styles: st_plain
+          bg_opa: 0%
+          hidden: true
+          on_release:
+            - script.execute: wake

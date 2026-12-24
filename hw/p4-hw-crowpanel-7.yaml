@@ -1,0 +1,110 @@
+# =============================================================================
+#  hw/p4-hw-crowpanel-7.yaml  -  Elecrow CrowPanel Advanced 7" ESP32-P4 (DHE04107D)
+#  1024x600 EK79007 MIPI-DSI, GT911 touch, ESP32-C6 Wi-Fi over SDIO, PWM backlight.
+#  Pins checked against Elecrow schematics rev 1.0 - 2.0. Defaults suit V1.1 / V1.2.
+#  Pair with hw/p4-audio-v1.yaml (V1.x) or hw/p4-audio-v2.yaml (V2.0).
+# =============================================================================
+substitutions:
+  p4_engineering_sample: "true"   # "true" = V1.x boards, "false" = V2.0 (P4 rev 3.x)
+  bl_pwm_frequency: "1000Hz"
+  bl_power_inverted: "false"
+  # ESP32-C6 SDIO data lines (V1.1 and later)
+  sdio_d0: GPIO17
+  sdio_d1: GPIO16
+  sdio_d2: GPIO15
+  sdio_d3: GPIO14
+
+esphome:
+  on_boot:
+    - priority: 800          # PWM first, then the backlight rail
+      then:
+        - output.turn_on: bl_pwm
+        - delay: 200ms
+        - output.turn_on: bl_power
+
+esp32:
+  variant: esp32p4
+  engineering_sample: ${p4_engineering_sample}
+  cpu_frequency: 360MHz
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+    advanced:
+      execute_from_psram: true
+
+psram:
+  speed: 200MHz
+
+esp_ldo:                     # feeds the MIPI-DSI PHY
+  - channel: 3
+    voltage: 2.5V
+  - channel: 4
+    voltage: 2.5V
+
+logger:
+  level: INFO
+  hardware_uart: UART0
+
+# The P4 has no radio. Wi-Fi runs through the on-board ESP32-C6.
+esp32_hosted:
+  variant: esp32c6
+  active_high: true          # required from ESPHome 2026.10
+  reset_pin: GPIO32
+  cmd_pin: GPIO19
+  clk_pin: GPIO18
+  d0_pin: ${sdio_d0}
+  d1_pin: ${sdio_d1}
+  d2_pin: ${sdio_d2}
+  d3_pin: ${sdio_d3}
+  use_psram: true            # without this a large UI can crash at boot
+  # V1.0 boards are 1-bit SDIO: remove the d0..d3 lines and use
+  #   bus_width: 1
+  #   d0_pin: GPIO14
+
+i2c:
+  - id: bus_a
+    sda: GPIO45
+    scl: GPIO46
+    frequency: 400kHz
+
+touchscreen:
+  - platform: gt911
+    id: my_touchscreen
+    i2c_id: bus_a
+    reset_pin: GPIO40
+    interrupt_pin: GPIO42
+    update_interval: 50ms
+    on_touch:
+      - script.execute: touch_activity
+
+display:
+  - platform: mipi_dsi
+    id: my_display
+    model: WAVESHARE-ESP32-P4-WIFI6-TOUCH-LCD-7B   # same EK79007 1024x600 timing
+    reset_pin: 41
+    update_interval: never
+    auto_clear_enabled: false
+    dimensions:
+      width: 1024
+      height: 600
+    color_order: RGB
+    color_depth: 16
+
+output:
+  - platform: ledc
+    id: bl_pwm
+    pin: GPIO31
+    frequency: ${bl_pwm_frequency}
+  - platform: gpio
+    id: bl_power
+    pin:
+      number: GPIO29
+      inverted: ${bl_power_inverted}
+
+light:
+  - platform: monochromatic
+    id: display_backlight
+    name: "Display Backlight"
+    output: bl_pwm
+    gamma_correct: 1.0
+    restore_mode: ALWAYS_ON

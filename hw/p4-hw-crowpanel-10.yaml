@@ -1,0 +1,117 @@
+# =============================================================================
+#  hw/p4-hw-crowpanel-10.yaml  -  Elecrow CrowPanel Advanced 10.1" ESP32-P4 (DHE04310D)
+#  1024x600 MIPI-DSI, GT911 touch, ESP32-C6 Wi-Fi over SDIO, PWM backlight.
+#  Values proven on zrated-office-10 (chip rev v1.3, board V1.x).
+#  Pair with hw/p4-audio-v1.yaml.
+# =============================================================================
+substitutions:
+  p4_engineering_sample: "true"   # "true" = rev < 3.0 silicon (v1.3), "false" = rev 3.x
+  bl_pwm_frequency: "1000Hz"
+  bl_power_inverted: "false"      # backlight power-enable (GPIO29)
+  # ESP32-C6 SDIO data lines (board V1.1 / V1.2). V1.0 is 1-bit: see esp32_hosted.
+  sdio_d0: GPIO17
+  sdio_d1: GPIO16
+  sdio_d2: GPIO15
+  sdio_d3: GPIO14
+
+esphome:
+  on_boot:
+    - priority: 800            # panel power-up: PWM first, then the enable rail
+      then:
+        - output.turn_on: bl_pwm
+        - delay: 200ms
+        - output.turn_on: bl_power
+
+esp32:
+  variant: esp32p4
+  engineering_sample: ${p4_engineering_sample}
+  cpu_frequency: 360MHz
+  flash_size: 16MB
+  framework:
+    type: esp-idf
+    log_level: INFO
+    advanced:
+      execute_from_psram: true
+      enable_idf_experimental_features: true
+
+psram:
+  speed: 200MHz
+
+# Internal LDOs feeding the MIPI-DSI PHY (values from Elecrow's own example).
+esp_ldo:
+  - channel: 3
+    voltage: 2.5V
+  - channel: 4
+    voltage: 2.5V
+
+logger:
+  level: INFO
+  hardware_uart: UART0
+
+# ---- Wi-Fi: the P4 has no radio, the ESP32-C6 is its Wi-Fi 6 (2.4 GHz) NIC ---
+esp32_hosted:
+  variant: esp32c6
+  active_high: true
+  reset_pin: GPIO32
+  cmd_pin: GPIO19
+  clk_pin: GPIO18
+  d0_pin: ${sdio_d0}
+  d1_pin: ${sdio_d1}
+  d2_pin: ${sdio_d2}
+  d3_pin: ${sdio_d3}
+  # Wi-Fi transport buffers in PSRAM. Without this the large UI leaves too little
+  # internal RAM and boot dies with: assert failed: sdio_mempool_create
+  use_psram: true
+  # V1.0 boards (1-bit SDIO) replace the d0..d3 lines above with:
+  #   bus_width: 1
+  #   d0_pin: GPIO14
+
+# ---- Buses, touch, display ---------------------------------------------------
+i2c:
+  - id: bus_a
+    sda: GPIO45
+    scl: GPIO46
+    frequency: 400kHz
+
+touchscreen:
+  - platform: gt911
+    id: my_touchscreen
+    i2c_id: bus_a
+    reset_pin: GPIO40
+    interrupt_pin: GPIO42
+    update_interval: 50ms
+    on_touch:
+      - script.execute: touch_activity
+
+display:
+  - platform: mipi_dsi
+    id: my_display
+    model: WAVESHARE-ESP32-P4-WIFI6-TOUCH-LCD-7B   # same EK79007 1024x600 timing
+    reset_pin: 41
+    update_interval: never
+    auto_clear_enabled: false
+    dimensions:
+      width: 1024
+      height: 600
+    color_order: RGB
+    color_depth: 16
+
+# ---- Backlight: PWM on GPIO31, power-enable on GPIO29 -------------------------
+output:
+  - platform: ledc
+    id: bl_pwm
+    pin: GPIO31
+    frequency: ${bl_pwm_frequency}
+  - platform: gpio
+    id: bl_power
+    pin:
+      number: GPIO29
+      inverted: ${bl_power_inverted}
+
+light:
+  - platform: monochromatic
+    id: display_backlight
+    name: "Display Backlight"
+    output: bl_pwm
+    gamma_correct: 1.0
+    restore_mode: ALWAYS_ON

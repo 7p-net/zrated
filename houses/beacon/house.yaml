@@ -1,0 +1,80 @@
+# =============================================================================
+#  houses/beacon/house.yaml  -  house beacon
+#  Every Home Assistant entity id and house setting used by house beacon's panels.
+#  Keys: ent_* = entity ids, cfg_* = settings, c_* = theme colours (see README).
+#  Included LAST in each device file so these values override the core defaults.
+# =============================================================================
+
+substitutions:
+  # ---- connection and region
+  cfg_ha_url: http://ha.7p.net
+  cfg_tz: America/New_York
+  # ---- weather and climate (widgets/p4-card-weather, p4-card-thermostat)
+  ent_weather: weather.beacon
+  cfg_forecast_refresh: 30min
+  ent_climate: climate.thermostat
+  cfg_climate_min: '65'
+  cfg_climate_max: '80'
+  cfg_climate_step: '0.5'
+  ent_hvac_fan_switch: switch.thermostat_fan_speed
+  ent_outdoor_temp: sensor.climate_outdoor_temperature
+  ent_supply_temp: sensor.hvac_supply_water_temperature
+  # ---- media (widgets/p4-card-media, widgets/p4-tab-media)
+  ent_media_player: media_player.kitchen
+  ent_media_volume: media_player.kitchen
+  ent_media_art_url: sensor.album_art_for_media_player_kitchen_esphome_image_url
+  cfg_media_art_file: media_album.bmp
+  cfg_blank_art_file: custom/blank_album.bmp
+  ent_script_volume_up: script.sonos_volume_up
+  ent_script_volume_down: script.sonos_volume_down
+  cfg_source_1_label: BPM
+  cfg_source_1_name: SiriusXM BPM
+  cfg_source_2_label: Diplo
+  cfg_source_2_name: CH 53 - Diplo's Revolution
+  cfg_source_3_label: Chill
+  cfg_source_3_name: SiriusXM Chill
+  cfg_source_4_label: EDM Hits
+  cfg_source_4_name: EDM Hits
+  cfg_source_5_label: Aoki
+  cfg_source_5_name: "CH 735 - Steve Aoki's Remix Radio"
+  cfg_source_6_label: Elevations
+  cfg_source_6_name: Elevations
+  # ---- announcements (widgets/p4-tab-settings)
+  ent_tts: tts.piper
+  cfg_tts_test_message: This is a test announcement.
+  # ---- top bar (widgets/p4-bar-amps)
+  ent_amps: sensor.current_amps_2
+  # ---- printer (widgets/p4-tab-printer)
+  cfg_printer_prefix: p1p_01s00d483100013
+  # ---- lights (widgets/p4-card-lights-*): ent_<room>_group, ent_<room>_<n>, ent_<room>_fan
+  ent_kitchen_group: light.kitchen_lights
+  ent_kitchen_1: light.kitchen_ceiling
+  ent_kitchen_2: light.kitchen_pendant
+  ent_kitchen_3: light.kitchen_counter
+  ent_living_group: light.living_lights
+  ent_living_1: light.living_ceiling
+  ent_living_2: light.living_pendant
+  ent_living_3: light.living_lamp
+  ent_dining_group: light.dining_lights
+  ent_dining_1: light.dining_ceiling
+  ent_dining_2: light.fan_dining
+  ent_dining_fan: fan.fan_dining
+  ent_dining_3: cover.somfy_dining
+  ent_office_group: light.office_lights
+  ent_office_1: light.office_lamp
+  ent_office_2: light.fan_office
+  ent_office_fan: fan.fan_office
+  ent_office_3: cover.somfy_office
+  ent_bedroom_group: light.bedroom_lights
+  ent_bedroom_1: light.bedroom_lamp
+  ent_bedroom_2: light.fan_bedroom
+  ent_bedroom_fan: fan.fan_bedroom
+  ent_bedroom_3: cover.somfy_bedroom
+  ent_bathroom_group: light.bathroom_lights
+  ent_bathroom_1: light.bathroom_vanity
+  ent_bathroom_2: light.bathroom_lamp
+  ent_bathroom_3: light.bathroom_fan
+  ent_other_group: light.other_lights
+  ent_other_1: light.hallway
+  ent_other_2: light.bedroom_closet
+  ent_other_3: light.patio

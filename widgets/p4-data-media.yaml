@@ -1,0 +1,89 @@
+# =============================================================================
+#  widgets/p4-data-media.yaml  -  media player state shared by the media card and tab
+#  Owns the Home Assistant sensors. Views add their drawing with !extend:
+#    script media_changed       title / artist / album / state / source changed
+#    script media_art_changed   new album art URL in global mp_art_url
+# =============================================================================
+
+globals:
+  - id: mp_art_url
+    type: std::string
+image:
+  - platform: file
+    id: art_blank
+    file: ${cfg_blank_art_file}
+    type: RGB565
+    resize: 250x250
+  - platform: file
+    id: art_blank_big
+    file: ${cfg_blank_art_file}
+    type: RGB565
+    resize: 256x256
+script:
+  - id: media_changed
+    mode: restart
+    then:
+      - delay: 100ms
+  - id: media_art_changed
+    mode: restart
+    then:
+      - logger.log:
+          format: Album art changed
+          level: DEBUG
+text_sensor:
+  - platform: homeassistant
+    id: mp_title
+    entity_id: ${ent_media_player}
+    internal: true
+    attribute: media_title
+    on_value:
+      then:
+        - script.execute: media_changed
+  - platform: homeassistant
+    id: mp_album
+    entity_id: ${ent_media_player}
+    internal: true
+    attribute: media_album_name
+    on_value:
+      then:
+        - script.execute: media_changed
+  - platform: homeassistant
+    id: mp_artist
+    entity_id: ${ent_media_player}
+    internal: true
+    attribute: media_artist
+    on_value:
+      then:
+        - script.execute: media_changed
+  - platform: homeassistant
+    id: mp_state
+    entity_id: ${ent_media_player}
+    internal: true
+    on_value:
+      then:
+        - script.execute: media_changed
+  - platform: homeassistant
+    id: mp_source
+    entity_id: ${ent_media_player}
+    internal: true
+    attribute: source
+    on_value:
+      then:
+        - script.execute: media_changed
+  - platform: homeassistant
+    id: mp_picture
+    entity_id: ${ent_media_player}
+    internal: true
+    attribute: entity_picture
+    on_value:
+      then:
+        - delay: 2s
+        - script.execute: media_art_changed
+  - platform: homeassistant
+    id: art_url
+    entity_id: ${ent_media_art_url}
+    internal: true
+    on_value:
+      then:
+        - lambda: 'id(mp_art_url) = x;'
+        - script.execute: media_art_changed

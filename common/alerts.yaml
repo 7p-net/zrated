@@ -1,0 +1,143 @@
+# =============================================================================
+#  common/alerts.yaml  -  notification pop-up
+#  Home Assistant action esphome.<device>_notification_show(title, message), or the
+#  Notification Label / Message texts and the Show Notification button.
+#  Shows the pop-up, wakes the screen, then runs play_chime, which the
+#  panel's sound file fills in (common/speaker.yaml or common/piezo.yaml).
+# =============================================================================
+
+api:
+  actions:
+    - action: notification_show
+      variables:
+        title: string
+        message: string
+      then:
+        - script.execute:
+            id: show_alert
+            title: !lambda 'return title;'
+            message: !lambda 'return message;'
+
+text:
+  - platform: template
+    id: notif_label
+    name: Notification Label
+    optimistic: true
+    mode: text
+    initial_value: Notice
+    restore_value: false
+  - platform: template
+    id: notif_message
+    name: Notification Message
+    optimistic: true
+    mode: text
+    initial_value: ''
+    restore_value: false
+
+button:
+  - platform: template
+    name: Show Notification
+    on_press:
+      - script.execute:
+          id: show_alert
+          title: !lambda 'return id(notif_label).state;'
+          message: !lambda 'return id(notif_message).state;'
+  - platform: template
+    name: Test Notification Chime
+    on_press:
+      - script.execute: play_chime
+
+script:
+  # filled in by the panel's sound file (common/speaker.yaml, common/piezo.yaml)
+  - id: play_chime
+    mode: restart
+    then:
+      - logger.log: Notification chime
+  - id: show_alert
+    mode: restart
+    parameters:
+      title: string
+      message: string
+    then:
+      - lambda: lv_label_set_text(id(al_title), title.c_str()); lv_label_set_text(id(al_msg), message.c_str()); lv_obj_set_flag(id(ov_alert), LV_OBJ_FLAG_HIDDEN, false);
+      - script.execute: wake
+      - script.execute: play_chime
+
+lvgl:
+  top_layer:
+    widgets:
+      - obj:
+          id: ov_alert
+          x: 0
+          y: 0
+          width: ${cfg_screen_w}
+          height: ${cfg_screen_h}
+          styles: st_plain
+          bg_color: '0x000000'
+          bg_opa: 75%
+          scrollable: false
+          hidden: true
+          on_click:
+            - lvgl.widget.hide: ov_alert
+          widgets:
+            - obj:
+                x: 212
+                y: 150
+                width: 600
+                height: 300
+                styles: st_card
+                scrollable: false
+                border_color: ${c_gold}
+                border_width: 2
+                clickable: true
+                widgets:
+                  - label:
+                      y: 20
+                      text: 󰂞
+                      text_font: mdi_52
+                      text_color: ${c_gold}
+                      align: TOP_MID
+                  - label:
+                      id: al_title
+                      y: 90
+                      text: ''
+                      text_font: f_26
+                      text_color: ${c_text}
+                      align: TOP_MID
+                      long_mode: DOT
+                      width: 560
+                      text_align: CENTER
+                  - label:
+                      id: al_msg
+                      y: 134
+                      text: ''
+                      text_font: f_20
+                      text_color: ${c_soft}
+                      align: TOP_MID
+                      long_mode: WRAP
+                      width: 550
+                      text_align: CENTER
+                  - button:
+                      x: 200
+                      y: 228
+                      width: 200
+                      height: 56
+                      styles: st_btn
+                      scrollable: false
+                      pressed:
+                        bg_color: '0x4A4A4A'
+                        bg_opa: COVER
+                      checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
+                        border_color: ${c_gold}
+                        border_width: 2
+                        text_color: ${c_text}
+                      on_click:
+                        - lvgl.widget.hide: ov_alert
+                      widgets:
+                        - label:
+                            align: CENTER
+                            text: Dismiss
+                            text_font: f_18

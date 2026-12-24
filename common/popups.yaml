@@ -1,0 +1,552 @@
+# =============================================================================
+#  common/popups.yaml  -  light, fan and shade pop-ups
+#  The pop-ups a light, fan or shade widget opens on long press. Call:
+#    open_light_popup(title, entity, pct)   open_fan_popup(title, entity, fan_pct)
+#    open_shade_popup(title, entity)        fan_popup_update(fan, pct)
+#  Needs from the platform file: fonts, styles st_*, colours c_*.
+# =============================================================================
+
+globals:
+  - id: pop_light
+    type: std::string
+  - id: pop_fan
+    type: std::string
+  - id: pop_cover
+    type: std::string
+  - id: pop_fan_pct
+    type: int
+    initial_value: '0'
+
+script:
+  - id: open_light_popup
+    mode: single
+    parameters:
+      title: string
+      entity: string
+      pct: int
+    then:
+      - lambda: |-
+          id(pop_light) = entity;
+          lv_label_set_text(id(lp_title), title.c_str());
+          lv_slider_set_value(id(lp_slider), pct, LV_ANIM_OFF);
+          char b[16];
+          snprintf(b, sizeof(b), "%d%%", pct);
+          lv_label_set_text(id(lp_pct), b);
+          lv_obj_set_flag(id(ov_light), LV_OBJ_FLAG_HIDDEN, false);
+  - id: open_fan_popup
+    mode: single
+    parameters:
+      title: string
+      light: string
+      fan: string
+      pct: int
+      fan_pct: float
+    then:
+      - lambda: |-
+          id(pop_light) = light;
+          id(pop_fan) = fan;
+          id(pop_fan_pct) = std::isnan(fan_pct) ? 0 : (int) fan_pct;
+          lv_label_set_text(id(fp_title), title.c_str());
+          lv_slider_set_value(id(fp_slider), pct, LV_ANIM_OFF);
+          lv_obj_set_flag(id(ov_fan), LV_OBJ_FLAG_HIDDEN, false);
+      - script.execute: fan_popup_paint
+  - id: fan_popup_paint
+    mode: restart
+    then:
+      - lambda: |-
+          lv_obj_t *s[] = {id(fp_s0), id(fp_s1), id(fp_s2), id(fp_s3)};
+          int p = id(pop_fan_pct);
+          int sel = p == 0 ? 0 : (p <= 40 ? 1 : (p <= 70 ? 2 : 3));
+          for (int i = 0; i < 4; i++) {
+            if (i == sel) lv_obj_add_state(s[i], LV_STATE_CHECKED); else lv_obj_remove_state(s[i], LV_STATE_CHECKED);
+          }
+  - id: open_shade_popup
+    mode: single
+    parameters:
+      title: string
+      entity: string
+    then:
+      - lambda: |-
+          id(pop_cover) = entity;
+          lv_label_set_text(id(sp_title), title.c_str());
+          lv_obj_set_flag(id(ov_shade), LV_OBJ_FLAG_HIDDEN, false);
+  - id: fan_popup_update
+    mode: queued
+    parameters:
+      fan: string
+      pct: float
+    then:
+      - lambda: |-
+          if (fan != id(pop_fan)) return;
+          id(pop_fan_pct) = std::isnan(pct) ? 0 : (int) pct;
+          id(fan_popup_paint).execute();
+
+lvgl:
+  top_layer:
+    widgets:
+      - obj:
+          id: ov_light
+          x: 0
+          y: 0
+          width: ${cfg_screen_w}
+          height: ${cfg_screen_h}
+          styles: st_plain
+          bg_color: '0x000000'
+          bg_opa: 75%
+          scrollable: false
+          hidden: true
+          on_click:
+            - lvgl.widget.hide: ov_light
+          widgets:
+            - obj:
+                x: 262
+                y: 216
+                width: 500
+                height: 168
+                styles: st_card
+                scrollable: false
+                clickable: true
+                widgets:
+                  - label:
+                      id: lp_title
+                      x: 20
+                      y: 16
+                      text: ''
+                      text_font: f_20
+                      text_color: ${c_text}
+                  - button:
+                      x: 434
+                      y: 8
+                      width: 54
+                      height: 48
+                      styles: st_btn
+                      scrollable: false
+                      pressed:
+                        bg_color: '0x4A4A4A'
+                        bg_opa: COVER
+                      checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
+                        border_color: ${c_gold}
+                        border_width: 2
+                        text_color: ${c_text}
+                      on_click:
+                        - lvgl.widget.hide: ov_light
+                      widgets:
+                        - label:
+                            align: CENTER
+                            text: 󰅖
+                            text_font: mdi_26
+                  - label:
+                      id: lp_pct
+                      x: 20
+                      y: 62
+                      text: ''
+                      text_font: f_16
+                      text_color: ${c_soft}
+                  - slider:
+                      id: lp_slider
+                      x: 34
+                      y: 108
+                      width: 430
+                      height: 28
+                      min_value: 1
+                      max_value: 100
+                      value: 0
+                      bg_color: '0x333333'
+                      bg_opa: COVER
+                      indicator:
+                        bg_color: ${c_gold}
+                      knob:
+                        bg_color: '0xDDDDDD'
+                        pad_all: 8
+                      ext_click_area: 14
+                      on_release:
+                        - homeassistant.action:
+                            action: light.turn_on
+                            data:
+                              entity_id: !lambda 'return id(pop_light);'
+                              brightness_pct: !lambda 'return (int) x;'
+                      on_value:
+                        - lvgl.label.update:
+                            id: lp_pct
+                            text: !lambda 'char b[16]; snprintf(b, sizeof(b), "%d%%", (int) x); return std::string(b);'
+      - obj:
+          id: ov_fan
+          x: 0
+          y: 0
+          width: ${cfg_screen_w}
+          height: ${cfg_screen_h}
+          styles: st_plain
+          bg_color: '0x000000'
+          bg_opa: 75%
+          scrollable: false
+          hidden: true
+          on_click:
+            - lvgl.widget.hide: ov_fan
+          widgets:
+            - obj:
+                x: 262
+                y: 140
+                width: 500
+                height: 320
+                styles: st_card
+                scrollable: false
+                clickable: true
+                widgets:
+                  - label:
+                      id: fp_title
+                      x: 20
+                      y: 16
+                      text: ''
+                      text_font: f_20
+                      text_color: ${c_text}
+                  - button:
+                      x: 434
+                      y: 8
+                      width: 54
+                      height: 48
+                      styles: st_btn
+                      scrollable: false
+                      pressed:
+                        bg_color: '0x4A4A4A'
+                        bg_opa: COVER
+                      checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
+                        border_color: ${c_gold}
+                        border_width: 2
+                        text_color: ${c_text}
+                      on_click:
+                        - lvgl.widget.hide: ov_fan
+                      widgets:
+                        - label:
+                            align: CENTER
+                            text: 󰅖
+                            text_font: mdi_26
+                  - label:
+                      x: 20
+                      y: 62
+                      text: Light
+                      text_font: f_16
+                      text_color: ${c_soft}
+                  - slider:
+                      id: fp_slider
+                      x: 34
+                      y: 104
+                      width: 430
+                      height: 28
+                      min_value: 1
+                      max_value: 100
+                      value: 0
+                      bg_color: '0x333333'
+                      bg_opa: COVER
+                      indicator:
+                        bg_color: ${c_gold}
+                      knob:
+                        bg_color: '0xDDDDDD'
+                        pad_all: 8
+                      ext_click_area: 14
+                      on_release:
+                        - homeassistant.action:
+                            action: light.turn_on
+                            data:
+                              entity_id: !lambda 'return id(pop_light);'
+                              brightness_pct: !lambda 'return (int) x;'
+                  - label:
+                      x: 20
+                      y: 176
+                      text: Fan speed
+                      text_font: f_16
+                      text_color: ${c_soft}
+                  - button:
+                      id: fp_s0
+                      x: 20
+                      y: 208
+                      width: 110
+                      height: 90
+                      styles: st_btn
+                      scrollable: false
+                      pressed:
+                        bg_color: '0x4A4A4A'
+                        bg_opa: COVER
+                      checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
+                        border_color: ${c_gold}
+                        border_width: 2
+                        text_color: ${c_text}
+                      on_click:
+                        - homeassistant.action:
+                            action: fan.set_percentage
+                            data:
+                              entity_id: !lambda 'return id(pop_fan);'
+                              percentage: '0'
+                        - lambda: id(pop_fan_pct) = 0;
+                        - script.execute: fan_popup_paint
+                      widgets:
+                        - label:
+                            align: CENTER
+                            text: 󰐥
+                            text_font: mdi_52
+                  - button:
+                      id: fp_s1
+                      x: 137
+                      y: 208
+                      width: 110
+                      height: 90
+                      styles: st_btn
+                      scrollable: false
+                      pressed:
+                        bg_color: '0x4A4A4A'
+                        bg_opa: COVER
+                      checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
+                        border_color: ${c_gold}
+                        border_width: 2
+                        text_color: ${c_text}
+                      on_click:
+                        - homeassistant.action:
+                            action: fan.set_percentage
+                            data:
+                              entity_id: !lambda 'return id(pop_fan);'
+                              percentage: '33'
+                        - lambda: id(pop_fan_pct) = 33;
+                        - script.execute: fan_popup_paint
+                      widgets:
+                        - label:
+                            align: CENTER
+                            text: 󱑲
+                            text_font: mdi_52
+                  - button:
+                      id: fp_s2
+                      x: 254
+                      y: 208
+                      width: 110
+                      height: 90
+                      styles: st_btn
+                      scrollable: false
+                      pressed:
+                        bg_color: '0x4A4A4A'
+                        bg_opa: COVER
+                      checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
+                        border_color: ${c_gold}
+                        border_width: 2
+                        text_color: ${c_text}
+                      on_click:
+                        - homeassistant.action:
+                            action: fan.set_percentage
+                            data:
+                              entity_id: !lambda 'return id(pop_fan);'
+                              percentage: '66'
+                        - lambda: id(pop_fan_pct) = 66;
+                        - script.execute: fan_popup_paint
+                      widgets:
+                        - label:
+                            align: CENTER
+                            text: 󱑳
+                            text_font: mdi_52
+                  - button:
+                      id: fp_s3
+                      x: 371
+                      y: 208
+                      width: 110
+                      height: 90
+                      styles: st_btn
+                      scrollable: false
+                      pressed:
+                        bg_color: '0x4A4A4A'
+                        bg_opa: COVER
+                      checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
+                        border_color: ${c_gold}
+                        border_width: 2
+                        text_color: ${c_text}
+                      on_click:
+                        - homeassistant.action:
+                            action: fan.set_percentage
+                            data:
+                              entity_id: !lambda 'return id(pop_fan);'
+                              percentage: '100'
+                        - lambda: id(pop_fan_pct) = 100;
+                        - script.execute: fan_popup_paint
+                      widgets:
+                        - label:
+                            align: CENTER
+                            text: 󱑴
+                            text_font: mdi_52
+      - obj:
+          id: ov_shade
+          x: 0
+          y: 0
+          width: ${cfg_screen_w}
+          height: ${cfg_screen_h}
+          styles: st_plain
+          bg_color: '0x000000'
+          bg_opa: 75%
+          scrollable: false
+          hidden: true
+          on_click:
+            - lvgl.widget.hide: ov_shade
+          widgets:
+            - obj:
+                x: 262
+                y: 200
+                width: 500
+                height: 200
+                styles: st_card
+                scrollable: false
+                clickable: true
+                widgets:
+                  - label:
+                      id: sp_title
+                      x: 20
+                      y: 16
+                      text: ''
+                      text_font: f_20
+                      text_color: ${c_text}
+                  - button:
+                      x: 434
+                      y: 8
+                      width: 54
+                      height: 48
+                      styles: st_btn
+                      scrollable: false
+                      pressed:
+                        bg_color: '0x4A4A4A'
+                        bg_opa: COVER
+                      checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
+                        border_color: ${c_gold}
+                        border_width: 2
+                        text_color: ${c_text}
+                      on_click:
+                        - lvgl.widget.hide: ov_shade
+                      widgets:
+                        - label:
+                            align: CENTER
+                            text: 󰅖
+                            text_font: mdi_26
+                  - button:
+                      x: 20
+                      y: 70
+                      width: 148
+                      height: 110
+                      styles: st_btn
+                      scrollable: false
+                      pressed:
+                        bg_color: '0x4A4A4A'
+                        bg_opa: COVER
+                      checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
+                        border_color: ${c_gold}
+                        border_width: 2
+                        text_color: ${c_text}
+                      layout:
+                        type: flex
+                        flex_flow: COLUMN
+                        flex_align_main: CENTER
+                        flex_align_cross: CENTER
+                        flex_align_track: CENTER
+                        pad_row: 4
+                      on_click:
+                        - homeassistant.action:
+                            action: cover.open_cover
+                            data:
+                              entity_id: !lambda 'return id(pop_cover);'
+                        - lvgl.widget.hide: ov_shade
+                      widgets:
+                        - label:
+                            text: 󰁝
+                            text_font: mdi_52
+                        - label:
+                            text: Open
+                            text_font: f_16
+                  - button:
+                      x: 176
+                      y: 70
+                      width: 148
+                      height: 110
+                      styles: st_btn
+                      scrollable: false
+                      pressed:
+                        bg_color: '0x4A4A4A'
+                        bg_opa: COVER
+                      checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
+                        border_color: ${c_gold}
+                        border_width: 2
+                        text_color: ${c_text}
+                      layout:
+                        type: flex
+                        flex_flow: COLUMN
+                        flex_align_main: CENTER
+                        flex_align_cross: CENTER
+                        flex_align_track: CENTER
+                        pad_row: 4
+                      on_click:
+                        - homeassistant.action:
+                            action: cover.stop_cover
+                            data:
+                              entity_id: !lambda 'return id(pop_cover);'
+                        - lvgl.widget.hide: ov_shade
+                      widgets:
+                        - label:
+                            text: 󰓛
+                            text_font: mdi_52
+                        - label:
+                            text: Stop
+                            text_font: f_16
+                  - button:
+                      x: 332
+                      y: 70
+                      width: 148
+                      height: 110
+                      styles: st_btn
+                      scrollable: false
+                      pressed:
+                        bg_color: '0x4A4A4A'
+                        bg_opa: COVER
+                      checked:
+                        bg_color: ${c_btn_top}
+                        bg_grad_color: ${c_btn_bot}
+                        bg_opa: COVER
+                        border_color: ${c_gold}
+                        border_width: 2
+                        text_color: ${c_text}
+                      layout:
+                        type: flex
+                        flex_flow: COLUMN
+                        flex_align_main: CENTER
+                        flex_align_cross: CENTER
+                        flex_align_track: CENTER
+                        pad_row: 4
+                      on_click:
+                        - homeassistant.action:
+                            action: cover.close_cover
+                            data:
+                              entity_id: !lambda 'return id(pop_cover);'
+                        - lvgl.widget.hide: ov_shade
+                      widgets:
+                        - label:
+                            text: 󰁅
+                            text_font: mdi_52
+                        - label:
+                            text: Close
+                            text_font: f_16

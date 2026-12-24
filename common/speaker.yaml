@@ -1,0 +1,56 @@
+# =============================================================================
+#  common/speaker.yaml  -  chime and volumes for panels with a speaker
+#  Plays the ship preamble before a notification and sets the Alert and
+#  Announcement volumes. Needs from the audio file: media_player panel_player
+#  with media file chime_sound (hw/p4-audio-v1.yaml, hw/p4-audio-v2.yaml).
+# =============================================================================
+
+substitutions:
+  cfg_chime_file: https://raw.githubusercontent.com/zembrzycki/zrated/main/sounds/ship-preamble.mp3
+
+esphome:
+  on_boot:
+    - priority: -100
+      then:
+        - media_player.volume_set:
+            id: panel_player
+            volume: !lambda 'return id(n_announce).state / 100.0f;'
+
+number:
+  - platform: template
+    id: n_alert
+    name: Alert Volume
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 100
+    step: 10
+    initial_value: 60
+    unit_of_measurement: '%'
+    on_value:
+      then:
+        - script.execute: settings_changed
+  - platform: template
+    id: n_announce
+    name: Announcement Volume
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 100
+    step: 5
+    initial_value: 50
+    unit_of_measurement: '%'
+    on_value:
+      then:
+        - media_player.volume_set:
+            id: panel_player
+            volume: !lambda 'return x / 100.0f;'
+        - script.execute: settings_changed
+
+script:
+  - id: !extend play_chime
+    then:
+      - media_player.speaker.play_on_device_media_file:
+          id: panel_player
+          media_file: chime_sound
+          announcement: true

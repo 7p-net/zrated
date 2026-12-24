@@ -1,0 +1,72 @@
+# =============================================================================
+#  widgets/p4-card-list-row-lock.yaml  -  lock: tap locks / unlocks, icon lights when unlocked
+#  vars also: entity
+#  vars: page, card, w (card width), row, key (unique), name, icon (MDI, mdi_22)
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend ${page}
+      widgets:
+        - obj:
+            id: !extend ${card}
+            widgets:
+              - obj:
+                  x: 12
+                  y: ${31 + row * 60}
+                  width: ${w - 24}
+                  height: 1
+                  styles: st_rule
+                  scrollable: false
+                  hidden: ${row == 0}
+              - button:
+                  id: lr_${key}
+                  x: 6
+                  y: ${34 + row * 60}
+                  width: ${w - 12}
+                  height: 56
+                  styles: st_flat
+                  scrollable: false
+                  pressed:
+                    bg_color: '0x4A4A4A'
+                    bg_opa: COVER
+                  on_click:
+                    - homeassistant.action:
+                        action: !lambda 'return id(lr_${key}_st).state == "locked" ? std::string("lock.unlock") : std::string("lock.lock");'
+                        data:
+                          entity_id: ${entity}
+                  widgets:
+                    - label:
+                        id: lr_${key}_ico
+                        x: 8
+                        y: 16
+                        text: "${icon}"
+                        text_font: mdi_22
+                        text_color: ${c_dim}
+                    - label:
+                        x: 46
+                        y: 8
+                        text: ${name}
+                        text_font: f_16
+                        text_color: ${c_text}
+                    - label:
+                        id: lr_${key}_sub
+                        x: 46
+                        y: 32
+                        text: '--'
+                        text_font: f_14
+                        text_color: ${c_dim}
+text_sensor:
+  - platform: homeassistant
+    id: lr_${key}_st
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - lambda: |-
+            std::string s = x;
+            bool on = s != "locked";
+            std::string sub = s;
+            if (!sub.empty() && sub[0] >= 'a' && sub[0] <= 'z') sub[0] -= 32;
+            lv_label_set_text(id(lr_${key}_sub), sub.c_str());
+            lv_obj_set_style_text_color(id(lr_${key}_ico), lv_color_hex(on ? ${c_gold} : ${c_dim}), 0);

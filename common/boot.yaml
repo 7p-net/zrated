@@ -1,0 +1,38 @@
+# =============================================================================
+#  common/boot.yaml  -  boot logo
+#  Shows custom/logo.bmp (next to the panel's ESPHome file) for 3 s at start-up.
+# =============================================================================
+
+substitutions:
+  cfg_logo_file: custom/logo.bmp
+
+esphome:
+  on_boot:
+    - priority: -100
+      then:
+        - delay: 3s
+        - lvgl.widget.hide: ov_boot
+
+image:
+  - platform: file
+    id: boot_logo
+    file: ${cfg_logo_file}
+    type: RGB565
+
+lvgl:
+  top_layer:
+    widgets:
+      - obj:
+          id: ov_boot
+          x: 0
+          y: 0
+          width: ${cfg_screen_w}
+          height: ${cfg_screen_h}
+          styles: st_plain
+          bg_color: '0x000000'
+          bg_opa: COVER
+          scrollable: false
+          widgets:
+            - image:
+                src: boot_logo
+                align: CENTER
