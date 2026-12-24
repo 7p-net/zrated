@@ -72,7 +72,7 @@ lvgl:
         # ---- transport: previous / play-pause / next, one group
         - obj:
             x: 324
-            y: 236
+            y: 318
             width: 218
             height: 64
             styles: st_plain
@@ -154,7 +154,7 @@ lvgl:
         # ---- volume: - level +, same size as transport, a gap to its left
         - obj:
             x: 558
-            y: 236
+            y: 318
             width: 218
             height: 64
             styles: st_plain
