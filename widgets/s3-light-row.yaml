@@ -1,6 +1,6 @@
 # =============================================================================
 #  widgets/s3-light-row.yaml  -  one room row of the Lights card
-#  The room button (shows how many of its lights are on, tap toggles the room
+#  The room button (lit when any of its lights is on, tap toggles the room
 #  group) then up to three lights from s3-light-cell.yaml.
 #  vars: room (id-safe), name, icon (mdi_26), group (light group entity),
 #        col (0 left, 1 right), row (0..3)
@@ -48,40 +48,32 @@ lvgl:
                           - label:
                               id: lg_${room}_ico
                               x: 12
-                              y: 10
+                              y: 12
                               text: "${icon}"
-                              text_font: mdi_26
+                              text_font: mdi_36
                               text_color: ${c_soft}
                           - label:
+                              id: lg_${room}_nm
                               x: 12
-                              y: 44
+                              y: 56
+                              width: 88
+                              long_mode: DOT
                               text: ${name}
-                              text_font: f_16
+                              text_font: f_20
                               text_color: ${c_text}
-                          - label:
-                              id: lg_${room}_n
-                              x: 12
-                              y: 66
-                              text: ''
-                              text_font: f_12
-                              text_color: ${c_dim}
 
 script:
-  # count the room's lit cells (children 1.. of the row) and paint the room button
+  # light the room button when any of its cells (children 1.. of the row) is on
   - id: lg_${room}_count
     mode: restart
     then:
       - lambda: |-
           lv_obj_t *row = id(lr_${room});
-          int n = (int) lv_obj_get_child_count(row) - 1, on = 0;
-          for (int i = 1; i <= n; i++)
-            if (lv_obj_has_state(lv_obj_get_child(row, i), LV_STATE_CHECKED)) on++;
-          char b[32];
-          if (on == 0) snprintf(b, sizeof(b), "All off");
-          else if (on == n) snprintf(b, sizeof(b), "All on");
-          else snprintf(b, sizeof(b), "%d of %d on", on, n);
-          lv_label_set_text(id(lg_${room}_n), b);
+          int n = (int) lv_obj_get_child_count(row) - 1;
+          bool on = false;
+          for (int i = 1; i <= n && !on; i++)
+            on = lv_obj_has_state(lv_obj_get_child(row, i), LV_STATE_CHECKED);
           lv_obj_t *g = id(lg_${room});
           if (on) lv_obj_add_state(g, LV_STATE_CHECKED); else lv_obj_remove_state(g, LV_STATE_CHECKED);
           lv_obj_set_style_text_color(id(lg_${room}_ico), lv_color_hex(on ? ${c_gold} : ${c_soft}), 0);
-          lv_obj_set_style_text_color(id(lg_${room}_n), lv_color_hex(on ? ${c_gold_sub} : ${c_dim}), 0);
+          lv_obj_set_style_text_color(id(lg_${room}_nm), lv_color_hex(on ? ${c_gold_hi} : ${c_text}), 0);
