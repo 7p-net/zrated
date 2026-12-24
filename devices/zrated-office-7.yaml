@@ -7,7 +7,8 @@
 
 substitutions:
   device_name: zrated-office-7
-  friendly_name: Z-Rated Office 7
+  friendly_name: zrated-office-7
+  # HA builds this from the friendly name; confirm it after the first connect
   ent_self_media_player: media_player.z_rated_office_7_speaker
 
 packages:

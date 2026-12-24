@@ -175,8 +175,3 @@ substitutions:
   cfg_p12_name: "ADONIDIA PALM"
   cfg_p12_latin: "Adonidia merrillii"
   ent_p12_battery: sensor.palm_tree_battery
-
-# Mesh Wi-Fi: the panel's 5-minute roam attempts drop the link
-wifi:
-  power_save_mode: none
-  post_connect_roaming: false

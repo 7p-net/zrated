@@ -115,8 +115,8 @@ Home Assistant address is kept out of this repo on purpose.
    Home Assistant then finds it as a new device. Add it with the API key,
    delete the old offline device, and update anything that
    pointed at the old names:
-   - the panel's own entities, now `*.z_rated_office_10_*`
-     (e.g. `media_player.z_rated_office_10_speaker`)
+   - the panel's own entities, now `*.zrated_office_10_*`
+     (e.g. `media_player.zrated_office_10_speaker`)
    - the notification action, now `esphome.zrated_office_10_notification_show`
 4. After a push to this repo, ESPHome can take up to 5 minutes (`refresh`)
    to see it. To pick it up at once, set `refresh: 0s` for one build.
