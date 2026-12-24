@@ -31,7 +31,7 @@ lvgl:
                         align: LEFT_MID
                         text: "${icon}"
                         text_font: mdi_36
-                        text_color: ${c_gold}
+                        text_color: ${c_soft}
                     - label:
                         x: 62
                         align: LEFT_MID

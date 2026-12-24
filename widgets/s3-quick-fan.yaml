@@ -2,6 +2,7 @@
 #  widgets/s3-quick-fan.yaml  -  Home quick button: the room's ceiling fan
 #  Tap toggles; the state shows the speed.
 #  vars: slot (0..3), entity (fan), name, icon
+#  Hold opens the Shades tab.
 # =============================================================================
 
 packages:
@@ -13,7 +14,9 @@ lvgl:
       widgets:
         - button:
             id: !extend qk_${slot}
-            on_click:
+            on_long_press:
+              - lvgl.page.show: pg_shades
+            on_short_click:
               - homeassistant.action:
                   action: fan.toggle
                   data:

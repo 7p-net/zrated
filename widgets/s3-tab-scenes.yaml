@@ -1,7 +1,7 @@
 # =============================================================================
-#  widgets/s3-tab-scenes.yaml  -  Scenes: one-tap actions, centred in a card
-#  Buttons (s3-scene-button.yaml) are the size of the Home quick buttons and
-#  wrap four to a row, so the card takes as many as the house needs.
+#  widgets/s3-tab-scenes.yaml  -  Scenes: one-tap actions, centred
+#  No card. Buttons (s3-scene-button.yaml) are the size of the Home quick
+#  buttons and wrap four to a row, so the card takes as many as the house needs.
 #  vars: idx (tab position)
 # =============================================================================
 
@@ -18,7 +18,7 @@ lvgl:
             y: 60
             width: 784
             height: 412
-            styles: st_card
+            styles: st_plain
             pad_all: 16
             layout:
               type: flex

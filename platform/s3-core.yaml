@@ -1,6 +1,6 @@
 # =============================================================================
 #  platform/s3-core.yaml  -  base for the 800x480 ESP32-S3 Waveshare 4.3" panels
-#  The top tab bar (time, tabs, climate chip, settings gear), fonts, styles,
+#  The top tab bar (tabs sharing the width, settings gear), fonts, styles,
 #  default colours, Home Assistant connection state. Screens come from
 #  widgets/s3-*.yaml, placed by houses/<house>/layout-s3-4.yaml.
 #
@@ -114,18 +114,6 @@ globals:
     type: bool
     initial_value: 'false'
 
-interval:
-  - interval: 1s
-    then:
-      - lambda: |-
-          auto t = id(ha_time).now();
-          if (!t.is_valid()) return;
-          char b[24];
-          int h = t.hour % 12;
-          if (h == 0) h = 12;
-          snprintf(b, sizeof(b), "%d:%02d %s", h, t.minute, t.hour < 12 ? "AM" : "PM");
-          if (strcmp(lv_label_get_text(id(lbl_time)), b) != 0) lv_label_set_text(id(lbl_time), b);
-
 button:
   - platform: restart
     id: btn_restart
@@ -204,11 +192,6 @@ font:
   # icons. An icon a house or device file uses must be in the list of the size
   # it is drawn at, or it shows blank.
   - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
-    id: mdi_16                      # chip in the tab bar: cool, heat, off
-    size: 16
-    bpp: 4
-    glyphs: ["\U000F0717", "\U000F0238", "\U000F0425"]
-  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
     id: mdi_20                      # tabs, gear, small buttons
     size: 20
     bpp: 4
@@ -218,7 +201,8 @@ font:
     id: mdi_26                      # buttons, rooms, lights, weather, transport
     size: 26
     bpp: 4
-    glyphs: ["\U000F06B5", "\U000F0335", "\U000F1A6C", "\U000F1A6B", "\U000F040A", "\U000F03E4", "\U000F1797", "\U000F0210",
+    glyphs: ["\U000F02DC", "\U000F0336", "\U000F050F", "\U000F075A", "\U000F0E0C", "\U000F0493",
+             "\U000F06B5", "\U000F0335", "\U000F1A6C", "\U000F1A6B", "\U000F040A", "\U000F03E4", "\U000F1797", "\U000F0210",
              "\U000F0374", "\U000F0415", "\U000F04AE", "\U000F04AD", "\U000F0143", "\U000F0140", "\U000F0590", "\U000F0591",
              "\U000F0592", "\U000F0593", "\U000F0594", "\U000F0595", "\U000F0596", "\U000F0597", "\U000F0598", "\U000F0599",
              "\U000F059D", "\U000F067E", "\U000F0290", "\U000F04B9", "\U000F0A70", "\U000F0F48", "\U000F02E3", "\U000F1819",
@@ -228,7 +212,8 @@ font:
     id: mdi_36                      # quick and scene buttons (same list as mdi_26)
     size: 36
     bpp: 4
-    glyphs: ["\U000F06B5", "\U000F0335", "\U000F1A6C", "\U000F1A6B", "\U000F040A", "\U000F03E4", "\U000F1797", "\U000F0210",
+    glyphs: ["\U000F02DC", "\U000F0336", "\U000F050F", "\U000F075A", "\U000F0E0C", "\U000F0493",
+             "\U000F06B5", "\U000F0335", "\U000F1A6C", "\U000F1A6B", "\U000F040A", "\U000F03E4", "\U000F1797", "\U000F0210",
              "\U000F0374", "\U000F0415", "\U000F04AE", "\U000F04AD", "\U000F0143", "\U000F0140", "\U000F0590", "\U000F0591",
              "\U000F0592", "\U000F0593", "\U000F0594", "\U000F0595", "\U000F0596", "\U000F0597", "\U000F0598", "\U000F0599",
              "\U000F059D", "\U000F067E", "\U000F0290", "\U000F04B9", "\U000F0A70", "\U000F0F48", "\U000F02E3", "\U000F1819",
@@ -259,7 +244,7 @@ script:
           bool ok = id(ha_up) && wifi::global_wifi_component->is_connected();
           lv_obj_set_style_text_color(lv_obj_get_child(id(btn_gear), 0),
               lv_color_hex(ok ? (lv_obj_has_state(id(btn_gear), LV_STATE_CHECKED) ? ${c_gold} : ${c_tab_off}) : ${c_alert}), 0);
-  # highlight the tab of the page now showing; the time is hidden on Home
+  # highlight the tab of the page now showing (-1: Settings, the gear)
   - id: tab_highlight
     parameters:
       tab: int
@@ -274,7 +259,6 @@ script:
             lv_obj_set_style_text_color(lv_obj_get_child(t, 1), lv_color_hex(on ? ${c_gold} : ${c_tab_off}), 0);
           }
           if (tab < 0) lv_obj_add_state(id(btn_gear), LV_STATE_CHECKED); else lv_obj_remove_state(id(btn_gear), LV_STATE_CHECKED);
-          lv_obj_set_hidden(id(lbl_time), tab == 0);
       - script.execute: conn_changed
 
 lvgl:
@@ -292,9 +276,9 @@ lvgl:
       pad_all: 0
       shadow_width: 0
       outline_width: 0
-    - id: st_card
+    - id: st_card                 # outline only: pages stay black
       bg_color: ${c_card}
-      bg_opa: COVER
+      bg_opa: 0%
       border_color: ${c_line}
       border_width: 1
       radius: 14
@@ -358,18 +342,12 @@ lvgl:
             flex_align_cross: CENTER
             flex_align_track: CENTER
             pad_column: 0
-          pad_left: 12
+          pad_left: 4
           pad_right: 4
           widgets:
-            - label:
-                id: lbl_time
-                width: 76
-                text: '--:--'
-                text_font: f_16
-                text_color: ${c_text}
             - obj:
                 id: tab_bar             # tab buttons are added by widgets/s3-tab-*.yaml, left to right
-                width: SIZE_CONTENT
+                flex_grow: 1
                 height: ${cfg_bar_h}
                 styles: st_plain
                 scrollable: false
@@ -379,42 +357,9 @@ lvgl:
                   flex_align_cross: CENTER
                   flex_align_track: CENTER
                 widgets: []
-            - obj:
-                flex_grow: 1
-                width: 1
-                height: 10
-                styles: st_plain
-            - obj:
-                id: chip_climate
-                width: SIZE_CONTENT
-                height: 30
-                styles: st_plain
-                bg_color: ${c_key}
-                bg_opa: COVER
-                radius: 15
-                pad_left: 10
-                pad_right: 10
-                scrollable: false
-                layout:
-                  type: flex
-                  flex_flow: ROW
-                  flex_align_cross: CENTER
-                  flex_align_track: CENTER
-                  pad_column: 6
-                widgets:
-                  - label:
-                      id: chip_climate_icon
-                      text: "\U000F0717"
-                      text_font: mdi_16
-                      text_color: ${c_cool}
-                  - label:
-                      id: chip_climate_txt
-                      text: '--°'
-                      text_font: f_14
-                      text_color: ${c_cool}
             - button:
                 id: btn_gear
-                width: 52
+                width: 60
                 height: ${cfg_bar_h}
                 styles: st_tab
                 checked:
@@ -427,5 +372,5 @@ lvgl:
                   - label:
                       align: CENTER
                       text: "\U000F0493"
-                      text_font: mdi_20
+                      text_font: mdi_26
                       text_color: ${c_tab_off}

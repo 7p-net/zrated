@@ -15,8 +15,8 @@ lvgl:
             widgets:
               - obj:
                   id: lr_${room}
-                  x: ${10 + col * 412}
-                  y: ${8 + row * 100}
+                  x: ${25 + col * 396}
+                  y: ${16 + row * 100}
                   width: 354
                   height: 92
                   styles: st_plain
@@ -59,7 +59,7 @@ lvgl:
                               width: 88
                               long_mode: DOT
                               text: ${name}
-                              text_font: f_20
+                              text_font: f_18
                               text_color: ${c_text}
 
 script:

@@ -1,6 +1,6 @@
 # =============================================================================
 #  widgets/s3-quick-light.yaml  -  Home quick button: the room's primary light
-#  Tap toggles; the state shows the brightness.
+#  Tap toggles, hold opens the brightness panel; the state shows the level.
 #  vars: slot (0..3), entity, name, icon
 # =============================================================================
 
@@ -13,7 +13,16 @@ lvgl:
       widgets:
         - button:
             id: !extend qk_${slot}
-            on_click:
+            on_long_press:
+              - script.execute:
+                  id: open_dim
+                  entity: ${entity}
+                  title: ${name}
+                  pct: !lambda |-
+                    if (id(qk_${slot}_s).state != "on") return 0;
+                    float b = id(qk_${slot}_b).state;
+                    return std::isnan(b) ? 100 : (int) roundf(b / 2.55f);
+            on_short_click:
               - homeassistant.action:
                   action: light.toggle
                   data:
