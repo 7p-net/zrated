@@ -1,0 +1,174 @@
+# =============================================================================
+#  widgets/s3-tab-home.yaml  -  Home: big clock, date, today's weather
+#  The four quick buttons beside the clock come from widgets/s3-quick-*.yaml
+#  (the only room-specific part of a panel). The time is hidden in the tab bar
+#  while Home shows (platform/s3-core.yaml, tab_highlight).
+#  Uses: ent_weather, cfg_forecast_refresh
+# =============================================================================
+
+packages:
+  tab: !include {file: s3-tab-page.yaml, vars: {tab: home, idx: 0, page: pg_home, label: Home, icon: "\U000F02DC"}}
+
+lvgl:
+  pages:
+    - id: !extend pg_home
+      widgets:
+        - label:
+            id: hm_clock
+            x: 36
+            y: 140
+            text: '--:--'
+            text_font: f_home_clock
+            text_color: ${c_text}
+        - label:
+            id: hm_date
+            x: 42
+            y: 272
+            text: ''
+            text_font: f_24
+            text_color: ${c_soft}
+        - obj:
+            x: 42
+            y: 320
+            width: 360
+            height: 40
+            styles: st_plain
+            scrollable: false
+            layout:
+              type: flex
+              flex_flow: ROW
+              flex_align_cross: CENTER
+              pad_column: 10
+            widgets:
+              - label:
+                  id: hm_wx_icon
+                  text: "\U000F0590"
+                  text_font: mdi_26
+                  text_color: ${c_gold}
+              - label:
+                  id: hm_wx_temp
+                  text: '--°'
+                  text_font: f_24
+                  text_color: ${c_text}
+              - label:
+                  id: hm_wx_cond
+                  text: ''
+                  text_font: f_18
+                  text_color: ${c_soft}
+        - label:
+            id: hm_wx_hilo
+            x: 42
+            y: 366
+            text: ''
+            text_font: f_16
+            text_color: ${c_dim}
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          auto t = id(ha_time).now();
+          if (!t.is_valid()) return;
+          char b[40];
+          int h = t.hour % 12;
+          if (h == 0) h = 12;
+          snprintf(b, sizeof(b), "%d:%02d", h, t.minute);
+          if (strcmp(lv_label_get_text(id(hm_clock)), b) != 0) {
+            lv_label_set_text(id(hm_clock), b);
+            static const char *dn[] = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+            static const char *mn[] = {"January", "February", "March", "April", "May", "June", "July",
+                                       "August", "September", "October", "November", "December"};
+            snprintf(b, sizeof(b), "%s, %s %d", dn[(t.day_of_week + 6) % 7], mn[t.month - 1], t.day_of_month);
+            lv_label_set_text(id(hm_date), b);
+          }
+  - interval: ${cfg_forecast_refresh}
+    then:
+      - script.execute: hm_fetch_forecast
+
+script:
+  - id: !extend on_ha_connected
+    then:
+      - script.execute: hm_fetch_forecast
+  - id: hm_weather_render
+    mode: restart
+    then:
+      - lambda: |-
+          std::string c = id(hm_wx_state).state;
+          const char *g = "\U000F0590";
+          if (c == "sunny") g = "\U000F0599";
+          else if (c == "clear-night") g = "\U000F0594";
+          else if (c == "partlycloudy") g = "\U000F0595";
+          else if (c == "rainy") g = "\U000F0597";
+          else if (c == "pouring") g = "\U000F0596";
+          else if (c == "lightning") g = "\U000F0593";
+          else if (c == "lightning-rainy") g = "\U000F067E";
+          else if (c == "fog") g = "\U000F0591";
+          else if (c == "snowy" || c == "snowy-rainy") g = "\U000F0598";
+          else if (c == "windy" || c == "windy-variant") g = "\U000F059D";
+          else if (c == "hail") g = "\U000F0592";
+          lv_label_set_text(id(hm_wx_icon), g);
+          std::string n = c;
+          if (n == "partlycloudy") n = "partly cloudy";
+          else if (n == "clear-night") n = "clear";
+          else if (n == "lightning-rainy") n = "thunderstorms";
+          else if (n == "snowy-rainy") n = "sleet";
+          else if (n == "windy-variant") n = "windy";
+          if (n == "unknown" || n == "unavailable") n = "";
+          if (!n.empty()) n[0] = toupper(n[0]);
+          lv_label_set_text(id(hm_wx_cond), n.c_str());
+          char b[16];
+          float t = id(hm_wx_t).state;
+          if (std::isnan(t)) snprintf(b, sizeof(b), "--\xC2\xB0"); else snprintf(b, sizeof(b), "%.0f\xC2\xB0", t);
+          lv_label_set_text(id(hm_wx_temp), b);
+  - id: hm_fetch_forecast
+    mode: single
+    then:
+      - if:
+          condition:
+            api.connected: null
+          then:
+            - homeassistant.action:
+                action: weather.get_forecasts
+                data:
+                  entity_id: ${ent_weather}
+                  type: daily
+                capture_response: true
+                on_success:
+                  - lambda: |-
+                      JsonObjectConst root = response["response"].is<JsonObjectConst>() ? response["response"].as<JsonObjectConst>() : response;
+                      JsonArrayConst days = root["${ent_weather}"]["forecast"];
+                      for (JsonObjectConst d : days) {
+                        float h = d["temperature"] | NAN;
+                        float l = d["templow"] | NAN;
+                        char b[40];
+                        if (std::isnan(h)) b[0] = 0;
+                        else if (std::isnan(l)) snprintf(b, sizeof(b), "High %.0f\xC2\xB0", h);
+                        else snprintf(b, sizeof(b), "High %.0f\xC2\xB0  \xC2\xB7  Low %.0f\xC2\xB0", h, l);
+                        lv_label_set_text(id(hm_wx_hilo), b);
+                        break;
+                      }
+                on_error:
+                  - logger.log:
+                      level: WARN
+                      format: 'Forecast failed: %s'
+                      args:
+                        - error.c_str()
+
+text_sensor:
+  - platform: homeassistant
+    id: hm_wx_state
+    entity_id: ${ent_weather}
+    internal: true
+    on_value:
+      then:
+        - script.execute: hm_weather_render
+
+sensor:
+  - platform: homeassistant
+    id: hm_wx_t
+    entity_id: ${ent_weather}
+    attribute: temperature
+    internal: true
+    on_value:
+      then:
+        - script.execute: hm_weather_render

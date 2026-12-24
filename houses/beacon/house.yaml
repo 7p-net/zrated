@@ -77,3 +77,10 @@ substitutions:
   ent_other_1: light.hallway
   ent_other_2: light.bedroom_closet
   ent_other_3: light.patio
+  # ---- 4.3" panels (widgets/s3-*)
+  ent_lights_all: light.kitchen_lights, light.living_lights, light.dining_lights, light.office_lights, light.bedroom_lights, light.bathroom_lights, light.other_lights
+  ent_covers_all: cover.somfy_bedroom, cover.somfy_office, cover.somfy_dining
+  ent_fans_all: fan.fan_bedroom, fan.fan_office, fan.fan_dining
+  ent_hvac_current: sensor.ac_current
+  ent_dehumidifier: humidifier.dehumidifier
+  ent_presence: device_tracker.ble_iphone17_bermuda_tracker

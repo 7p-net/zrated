@@ -1,0 +1,406 @@
+# =============================================================================
+#  platform/s3-core.yaml  -  base for the 800x480 ESP32-S3 Waveshare 4.3" panels
+#  The top tab bar (time, tabs, climate chip, settings gear), fonts, styles,
+#  default colours, Home Assistant connection state. Screens come from
+#  widgets/s3-*.yaml, placed by houses/<house>/layout-s3-4.yaml.
+#
+#  Fonts, styles and colours defined here are the names common/ and widgets/
+#  rely on (same names as platform/p4-core.yaml).
+#
+#  Events other files hook into with !extend (see README):
+#    script on_ha_connected    5 s after Home Assistant connects
+#    script settings_changed   a display setting changed
+#    script conn_changed       Wi-Fi or Home Assistant link went up or down
+#  Needs ESPHome 2026.11 or newer.
+# =============================================================================
+
+substitutions:
+  device_name: zrated-panel
+  friendly_name: zrated-panel
+  cfg_location: Room                  # shown in Settings > Device
+  cfg_ha_url: http://homeassistant.local
+  cfg_tz: America/New_York
+  cfg_font_url: https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Regular.ttf
+  cfg_clock_font_url: https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Light.ttf
+  cfg_screen_w: '800'
+  cfg_screen_h: '480'
+  cfg_bar_h: '52'
+  # ---- theme (house files override any of these)
+  c_bg: '0x0E0F11'
+  c_bg2: '0x0E0F11'
+  c_bar: '0x0E0F11'
+  c_card: '0x16181B'
+  c_line: '0x24272B'
+  c_key: '0x1C1F22'              # button face
+  c_key_line: '0x2A2D31'         # button border
+  c_text: '0xECEDEE'
+  c_soft: '0xB5B9BE'
+  c_dim: '0x8B9096'
+  c_gold: '0xF0B43C'             # accent: active tab, lit icon, primary button
+  c_gold_hi: '0xF3DDA8'          # text on a lit button
+  c_gold_sub: '0xD9B66A'         # state text on a lit button
+  c_lit: '0x2A2314'              # face of a lit button
+  c_lit_line: '0x5A4518'         # border of a lit button
+  c_cool: '0x6CB8FF'
+  c_heat: '0xFF9F5A'
+  c_ok: '0x4CC38A'
+  c_alert: '0xFF6B6B'            # settings gear when a link is down
+  c_press: '0x2A2E33'
+  c_track: '0x22252A'
+  c_knob: '0xECEDEE'
+  c_tab_off: '0x8B9096'
+  # names common/ uses for its buttons
+  c_btn_top: '0x1C1F22'
+  c_btn_bot: '0x1C1F22'
+  c_btn_border: '0x2A2D31'
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+  min_version: 2026.11.0
+  on_boot:
+    - priority: -100
+      then:
+        - lvgl.page.show: pg_home
+        - script.execute:
+            id: tab_highlight
+            tab: 0
+
+api:
+  on_client_connected:
+    - if:
+        condition:
+          lambda: return client_info.find("Home Assistant ") == 0;
+        then:
+          - globals.set:
+              id: ha_up
+              value: 'true'
+          - script.execute: conn_changed
+          - delay: 5s
+          - script.execute: on_ha_connected
+  on_client_disconnected:
+    - if:
+        condition:
+          lambda: return client_info.find("Home Assistant ") == 0;
+        then:
+          - globals.set:
+              id: ha_up
+              value: 'false'
+          - script.execute: conn_changed
+
+wifi:
+  on_connect:
+    - script.execute: conn_changed
+  on_disconnect:
+    - script.execute: conn_changed
+
+time:
+  - platform: homeassistant
+    id: ha_time
+    timezone: ${cfg_tz}
+
+http_request:
+  timeout: 5s
+  verify_ssl: false
+
+globals:
+  - id: ha_up
+    type: bool
+    initial_value: 'false'
+
+interval:
+  - interval: 1s
+    then:
+      - lambda: |-
+          auto t = id(ha_time).now();
+          if (!t.is_valid()) return;
+          char b[24];
+          int h = t.hour % 12;
+          if (h == 0) h = 12;
+          snprintf(b, sizeof(b), "%d:%02d %s", h, t.minute, t.hour < 12 ? "AM" : "PM");
+          if (strcmp(lv_label_get_text(id(lbl_time)), b) != 0) lv_label_set_text(id(lbl_time), b);
+
+button:
+  - platform: restart
+    id: btn_restart
+    name: Restart
+
+font:
+  - file: ${cfg_clock_font_url}
+    id: f_clock
+    size: 150
+    bpp: 4
+    glyphs: '0123456789:'
+  - file: ${cfg_clock_font_url}
+    id: f_home_clock
+    size: 112
+    bpp: 4
+    glyphs: '0123456789:'
+  - file: ${cfg_clock_font_url}
+    id: f_64
+    size: 64
+    bpp: 4
+    glyphs: '0123456789°.-'
+  - file: ${cfg_font_url}
+    id: f_12
+    size: 12
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_14
+    size: 14
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_16
+    size: 16
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_18
+    size: 18
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_20
+    size: 20
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_24
+    size: 24
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_26
+    size: 26
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_28
+    size: 28
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
+  - file: ${cfg_font_url}
+    id: f_36
+    size: 36
+    bpp: 4
+    glyphsets: [GF_Latin_Kernel]
+    ignore_missing_glyphs: true
+  # icons. An icon a house or device file uses must be in the list of the size
+  # it is drawn at, or it shows blank.
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_16                      # chip in the tab bar: cool, heat, off
+    size: 16
+    bpp: 4
+    glyphs: ["\U000F0717", "\U000F0238", "\U000F0425"]
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_20                      # tabs, gear, small buttons
+    size: 20
+    bpp: 4
+    glyphs: ["\U000F02DC", "\U000F0336", "\U000F1A6C", "\U000F050F", "\U000F075A", "\U000F0E0C", "\U000F0493", "\U000F0156",
+             "\U000F04DB", "\U000F0425", "\U000F0709"]
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_26                      # buttons, rooms, lights, weather, transport
+    size: 26
+    bpp: 4
+    glyphs: ["\U000F06B5", "\U000F0335", "\U000F1A6C", "\U000F1A6B", "\U000F040A", "\U000F03E4", "\U000F1797", "\U000F0210",
+             "\U000F0374", "\U000F0415", "\U000F04AE", "\U000F04AD", "\U000F0143", "\U000F0140", "\U000F0590", "\U000F0591",
+             "\U000F0592", "\U000F0593", "\U000F0594", "\U000F0595", "\U000F0596", "\U000F0597", "\U000F0598", "\U000F0599",
+             "\U000F059D", "\U000F067E", "\U000F0290", "\U000F04B9", "\U000F0A70", "\U000F0F48", "\U000F02E3", "\U000F1819",
+             "\U000F0B8D", "\U000F179B", "\U000F0769", "\U000F181C", "\U000F08DD", "\U000F1798", "\U000F109E", "\U000F02C8",
+             "\U000F1817", "\U000F1056", "\U000F0D38", "\U000F070D", "\U000F06A5"]
+  - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
+    id: mdi_52                      # alert bell (common/alerts.yaml)
+    size: 52
+    bpp: 4
+    glyphs: ["\U000F009E"]
+
+script:
+  # ---- events: other files add actions with  - id: !extend <name> ----
+  - id: on_ha_connected
+    then:
+      - logger.log:
+          format: Home Assistant connected
+          level: DEBUG
+  - id: settings_changed
+    then:
+      - logger.log:
+          format: Settings changed
+          level: VERY_VERBOSE
+  - id: conn_changed
+    mode: restart
+    then:
+      - lambda: |-
+          bool ok = id(ha_up) && wifi::global_wifi_component->is_connected();
+          lv_obj_set_style_text_color(lv_obj_get_child(id(btn_gear), 0),
+              lv_color_hex(ok ? (lv_obj_has_state(id(btn_gear), LV_STATE_CHECKED) ? ${c_gold} : ${c_tab_off}) : ${c_alert}), 0);
+  # highlight the tab of the page now showing; the time is hidden on Home
+  - id: tab_highlight
+    parameters:
+      tab: int
+    then:
+      - lambda: |-
+          lv_obj_t *bar = id(tab_bar);
+          for (uint32_t i = 0; i < lv_obj_get_child_count(bar); i++) {
+            lv_obj_t *t = lv_obj_get_child(bar, i);
+            bool on = (int) i == tab;
+            if (on) lv_obj_add_state(t, LV_STATE_CHECKED); else lv_obj_remove_state(t, LV_STATE_CHECKED);
+            lv_obj_set_style_text_color(lv_obj_get_child(t, 0), lv_color_hex(on ? ${c_gold} : ${c_tab_off}), 0);
+            lv_obj_set_style_text_color(lv_obj_get_child(t, 1), lv_color_hex(on ? ${c_gold} : ${c_tab_off}), 0);
+          }
+          if (tab < 0) lv_obj_add_state(id(btn_gear), LV_STATE_CHECKED); else lv_obj_remove_state(id(btn_gear), LV_STATE_CHECKED);
+          if (tab == 0) lv_obj_add_flag(id(lbl_time), LV_OBJ_FLAG_HIDDEN); else lv_obj_remove_flag(id(lbl_time), LV_OBJ_FLAG_HIDDEN);
+      - script.execute: conn_changed
+
+lvgl:
+  buffer_size: 12%
+  color_depth: 16
+  log_level: WARN
+  text_font: f_16
+  text_color: ${c_soft}
+  bg_color: ${c_bg}
+  style_definitions:
+    - id: st_plain
+      bg_opa: 0%
+      border_width: 0
+      radius: 0
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+    - id: st_card
+      bg_color: ${c_card}
+      bg_opa: COVER
+      border_color: ${c_line}
+      border_width: 1
+      radius: 14
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+    - id: st_btn                  # plain button (common/ pop-ups use this name)
+      bg_color: ${c_key}
+      bg_opa: COVER
+      border_color: ${c_key_line}
+      border_width: 1
+      radius: 10
+      text_color: ${c_text}
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+    - id: st_key                  # a toggle: grey when off, amber when on (CHECKED)
+      bg_color: ${c_key}
+      bg_opa: COVER
+      border_color: ${c_key_line}
+      border_width: 1
+      radius: 12
+      text_color: ${c_soft}
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+    - id: st_tab
+      bg_opa: 0%
+      border_width: 0
+      border_side: BOTTOM
+      border_color: ${c_gold}
+      radius: 0
+      pad_all: 0
+      shadow_width: 0
+      outline_width: 0
+      text_color: ${c_tab_off}
+    - id: st_rule
+      bg_color: ${c_line}
+      bg_opa: COVER
+      border_width: 0
+      radius: 0
+  pages: []
+  top_layer:
+    widgets:
+      - obj:
+          id: top_bar
+          x: 0
+          y: 0
+          width: ${cfg_screen_w}
+          height: ${cfg_bar_h}
+          styles: st_plain
+          bg_color: ${c_bar}
+          bg_opa: COVER
+          border_side: BOTTOM
+          border_width: 1
+          border_color: ${c_line}
+          scrollable: false
+          layout:
+            type: flex
+            flex_flow: ROW
+            flex_align_cross: CENTER
+            pad_column: 0
+          pad_left: 12
+          pad_right: 4
+          widgets:
+            - label:
+                id: lbl_time
+                width: 76
+                text: '--:--'
+                text_font: f_16
+                text_color: ${c_text}
+            - obj:
+                id: tab_bar             # tab buttons are added by widgets/s3-tab-*.yaml, left to right
+                height: ${cfg_bar_h}
+                styles: st_plain
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: ROW
+                  flex_align_cross: CENTER
+                widgets: []
+            - obj:
+                flex_grow: 1
+                width: 1
+                height: 10
+                styles: st_plain
+            - obj:
+                id: chip_climate
+                height: 30
+                styles: st_plain
+                bg_color: ${c_key}
+                bg_opa: COVER
+                radius: 15
+                pad_left: 10
+                pad_right: 10
+                scrollable: false
+                layout:
+                  type: flex
+                  flex_flow: ROW
+                  flex_align_cross: CENTER
+                  pad_column: 6
+                widgets:
+                  - label:
+                      id: chip_climate_icon
+                      text: "\U000F0717"
+                      text_font: mdi_16
+                      text_color: ${c_cool}
+                  - label:
+                      id: chip_climate_txt
+                      text: '--°'
+                      text_font: f_14
+                      text_color: ${c_cool}
+            - button:
+                id: btn_gear
+                width: 52
+                height: ${cfg_bar_h}
+                styles: st_tab
+                on_click:
+                  - lvgl.page.show: pg_settings
+                widgets:
+                  - label:
+                      align: CENTER
+                      text: "\U000F0493"
+                      text_font: mdi_20
+                      text_color: ${c_tab_off}

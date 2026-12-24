@@ -1,0 +1,54 @@
+# =============================================================================
+#  widgets/s3-quick-light.yaml  -  Home quick button: the room's primary light
+#  Tap toggles; the state shows the brightness.
+#  vars: slot (0..3), entity, name, icon
+# =============================================================================
+
+packages:
+  face: !include {file: s3-quick.yaml, vars: {slot: '${slot}', name: '${name}', icon: "${icon}"}}
+
+lvgl:
+  pages:
+    - id: !extend pg_home
+      widgets:
+        - button:
+            id: !extend qk_${slot}
+            on_click:
+              - homeassistant.action:
+                  action: light.toggle
+                  data:
+                    entity_id: ${entity}
+
+script:
+  - id: qk_${slot}_update
+    mode: restart
+    then:
+      - script.execute:
+          id: qk_${slot}_paint
+          lit: !lambda 'return id(qk_${slot}_s).state == "on";'
+          txt: !lambda |-
+            if (id(qk_${slot}_s).state != "on") return std::string("Off");
+            float b = id(qk_${slot}_b).state;
+            if (std::isnan(b)) return std::string("On");
+            char t[16];
+            snprintf(t, sizeof(t), "On \xC2\xB7 %d%%", (int) roundf(b / 2.55f));
+            return std::string(t);
+
+text_sensor:
+  - platform: homeassistant
+    id: qk_${slot}_s
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - script.execute: qk_${slot}_update
+
+sensor:
+  - platform: homeassistant
+    id: qk_${slot}_b
+    entity_id: ${entity}
+    attribute: brightness
+    internal: true
+    on_value:
+      then:
+        - script.execute: qk_${slot}_update

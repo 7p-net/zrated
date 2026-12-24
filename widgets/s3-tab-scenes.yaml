@@ -1,0 +1,31 @@
+# =============================================================================
+#  widgets/s3-tab-scenes.yaml  -  Scenes: one-tap actions, centred in a card
+#  Buttons (s3-scene-button.yaml) are the size of the Home quick buttons and
+#  wrap four to a row, so the card takes as many as the house needs.
+#  vars: idx (tab position)
+# =============================================================================
+
+packages:
+  tab: !include {file: s3-tab-page.yaml, vars: {tab: scenes, idx: '${idx}', page: pg_scenes, label: Scenes, icon: "\U000F0E0C"}}
+
+lvgl:
+  pages:
+    - id: !extend pg_scenes
+      widgets:
+        - obj:
+            id: scenes_card
+            x: 8
+            y: 60
+            width: 784
+            height: 412
+            styles: st_card
+            pad_all: 16
+            layout:
+              type: flex
+              flex_flow: ROW_WRAP
+              flex_align_main: CENTER
+              flex_align_cross: CENTER
+              flex_align_track: CENTER
+              pad_row: 12
+              pad_column: 12
+            widgets: []

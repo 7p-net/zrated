@@ -1,0 +1,101 @@
+# =============================================================================
+#  widgets/s3-tab-shades.yaml  -  Shades & fans: two cards side by side
+#  Rows come from s3-shade-row.yaml and s3-fan-row.yaml.
+#  vars: idx (tab position)
+#  Uses: ent_covers_all, ent_fans_all
+# =============================================================================
+
+packages:
+  tab: !include {file: s3-tab-page.yaml, vars: {tab: shades, idx: '${idx}', page: pg_shades, label: Shades, icon: "\U000F1A6C"}}
+
+lvgl:
+  pages:
+    - id: !extend pg_shades
+      widgets:
+        - obj:
+            id: shades_card
+            x: 8
+            y: 60
+            width: 388
+            height: 412
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 18
+                  y: 14
+                  text: SHADES
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - button:
+                  x: 16
+                  y: 344
+                  width: 172
+                  height: 52
+                  styles: st_btn
+                  pressed:
+                    bg_color: ${c_press}
+                  on_click:
+                    - homeassistant.action:
+                        action: cover.open_cover
+                        data:
+                          entity_id: ${ent_covers_all}
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: Open all
+                        text_font: f_16
+                        text_color: ${c_text}
+              - button:
+                  x: 198
+                  y: 344
+                  width: 172
+                  height: 52
+                  styles: st_btn
+                  pressed:
+                    bg_color: ${c_press}
+                  on_click:
+                    - homeassistant.action:
+                        action: cover.close_cover
+                        data:
+                          entity_id: ${ent_covers_all}
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: Close all
+                        text_font: f_16
+                        text_color: ${c_text}
+        - obj:
+            id: fans_card
+            x: 404
+            y: 60
+            width: 388
+            height: 412
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 18
+                  y: 14
+                  text: CEILING FANS
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - button:
+                  x: 16
+                  y: 344
+                  width: 354
+                  height: 52
+                  styles: st_btn
+                  pressed:
+                    bg_color: ${c_press}
+                  on_click:
+                    - homeassistant.action:
+                        action: fan.turn_off
+                        data:
+                          entity_id: ${ent_fans_all}
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: All fans off
+                        text_font: f_16
+                        text_color: ${c_text}

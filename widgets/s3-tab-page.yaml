@@ -1,0 +1,50 @@
+# =============================================================================
+#  widgets/s3-tab-page.yaml  -  one tab: its button in the top bar and its page
+#  vars: tab (short name), idx (position in the tab bar, 0 = Home), page (id),
+#  label, icon (MDI glyph in the mdi_20 font). Include in tab order, left to right.
+#  Settings is not a tab: it opens from the gear (widgets/s3-tab-settings.yaml).
+# =============================================================================
+
+lvgl:
+  top_layer:
+    widgets:
+      - obj:
+          id: !extend top_bar
+          widgets:
+            - obj:
+                id: !extend tab_bar
+                widgets:
+                  - button:
+                      id: tab_${tab}
+                      height: ${cfg_bar_h}
+                      styles: st_tab
+                      pad_left: 9
+                      pad_right: 9
+                      layout:
+                        type: flex
+                        flex_flow: ROW
+                        flex_align_main: CENTER
+                        flex_align_cross: CENTER
+                        pad_column: 6
+                      checked:
+                        border_width: 2
+                      on_click:
+                        - lvgl.page.show: ${page}
+                      widgets:
+                        - label:
+                            text: "${icon}"
+                            text_font: mdi_20
+                        - label:
+                            text: ${label}
+                            text_font: f_14
+  pages:
+    - id: ${page}
+      bg_color: ${c_bg}
+      bg_grad_color: ${c_bg2}
+      bg_grad_dir: VER
+      scrollable: false
+      on_load:
+        - script.execute:
+            id: tab_highlight
+            tab: ${idx}
+      widgets: []

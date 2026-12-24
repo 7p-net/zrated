@@ -1,0 +1,35 @@
+# =============================================================================
+#  devices/zrated-beacon-office-w4.yaml  -  house beacon, office, Waveshare 4.3"
+#  No speaker on the 4.3" panels: no alerts sound, no announcements.
+# =============================================================================
+
+substitutions:
+  device_name: zrated-beacon-office-w4
+  friendly_name: zrated-beacon-office-w4
+  cfg_location: Office
+  # ---- Home quick buttons (the only room-specific part)
+  qk_light: light.office_lamp
+  qk_light_name: Lamp
+  qk_light_icon: "\U000F06B5"
+  qk_cover: cover.somfy_office
+  qk_cover_name: Shade
+  qk_fan: fan.fan_office
+  qk_fan_name: Fan
+  # ---- screensaver sized for 800x480
+  cfg_sleep_clock_x: '-170'
+  cfg_gear_canvas: '240'
+  cfg_gear_clock_clear: '420'
+  cfg_gear_module_min: '11'
+  cfg_gear_module_max: '15'
+
+packages:
+  # ---- platform and hardware
+  platform: !include ../platform/s3-core.yaml
+  hw: !include ../hw/s3-hw-waveshare-4-3b.yaml
+  # ---- shared functions (common/)
+  screensaver: !include ../common/screensaver.yaml
+  display_power: !include ../common/display-power.yaml
+  boot: !include ../common/boot.yaml
+  # ---- this panel's screens, then the house's entity ids and theme (last: overrides defaults)
+  layout: !include ../houses/beacon/layout-s3-4.yaml
+  house: !include ../houses/beacon/house.yaml

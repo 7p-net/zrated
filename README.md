@@ -7,7 +7,7 @@ One repository for every Z-Rated wall panel in every house. Anything that does s
 | Folder | Holds | Rule |
 |---|---|---|
 | `common/` | Behaviour shared by every panel, on any board: `screensaver`, `display-power` (brightness, dimming, screen off, wake), `alerts` (notification pop-up), `popups` (light, fan, shade), `speaker` (chime and volumes), `boot` (logo) | written once; no house values, no board details |
-| `platform/` | One base per chip family: `p4-core` (1024x600 CrowPanels), later `s3-core` (800x480 Waveshare). Top bar or header, fonts, styles, default colours, page plumbing | provides the font, style and colour names `common/` and `widgets/` use |
+| `platform/` | One base per chip family: `p4-core` (1024x600 CrowPanels), `s3-core` (800x480 Waveshare, tabs across the top, Settings behind the gear). Top bar or header, fonts, styles, default colours, page plumbing | provides the font, style and colour names `common/` and `widgets/` use |
 | `hw/` | One board each: display, touch, backlight, Wi-Fi chip, audio | hardware only |
 | `widgets/` | Reusable screen pieces with their own logic: cards (weather, thermostat, lights rows and cells, list rows, HVAC), whole tabs (Media, Printer, Markets, Plants, Settings), shared data files (`*-data-*`) | placed by `vars:` (page, x, y ...), never by editing the file |
 | `houses/<house>/` | `house.yaml`: every entity id, address, time zone, theme colour. `layout-<platform>-<size>.yaml`: which tabs a panel shows and where each widget sits | placement and names only, no lambdas or scripts |
@@ -23,12 +23,12 @@ A house never copies a widget to change it. If a house needs something a widget 
 
 **Files.** Lowercase, hyphens only.
 
-**Panels** are `zrated-<room>-<size>` (`zrated-office-7`, `zrated-office-10`, `zrated-bedroom` for the 4.3").
+**Panels** are `zrated-<house>-<room>-<type>`, type `w4` (Waveshare 4.3"), `c7` / `c10` (CrowPanel 7" / 10"): `zrated-beacon-office-w4`. The two CrowPanels still carry their older names (`zrated-office-7`, `zrated-office-10`) until they are renamed.
 
 - `common/<function>.yaml`: no platform prefix, works on every board
 - `platform/`, `hw/`, `widgets/`: `<platform>-<kind>-<name>.yaml`
   - platform: `p4` (CrowPanel 7" and 10", 1024x600) or `s3` (Waveshare 4.3", 800x480)
-  - kind: `core`, `hw`, `audio`, `tab`, `card`, `data`, `bar`
+  - kind: `core`, `hw`, `audio`, `tab`, `card`, `data`, `bar`; on `s3` also `quick` (Home quick button), `light`, `shade`, `fan`, `scene`, `setting` (rows and buttons that add themselves to a tab)
   - sub-parts add a level: `p4-card-lights-row.yaml`, `p4-card-lights-cell-fan.yaml`
 - `houses/<house>/house.yaml` and `houses/<house>/layout-<platform>-<size>.yaml` (`layout-p4-7`, `layout-p4-10`, `layout-s3-4`). Only files under `houses/` may name a house.
 - `devices/<device_name>.yaml`: the file name equals the panel's ESPHome `device_name`.
@@ -56,7 +56,7 @@ The ESPHome file on the device is only the hook to this repo plus secrets (see "
 4. `layout`: the house's layout file for this panel, which includes the tabs left to right (settings last) and places every widget: `!include {file: ../../widgets/p4-card-weather.yaml, vars: {page: pg_home, x: 8, y: 64}}`
 5. `house` last, so its values override the defaults
 
-A panel without a speaker leaves out `common/speaker.yaml` (the 4.3" panels will use a piezo version).
+A panel without a speaker leaves out `common/speaker.yaml`. The 4.3" panels have no audio at all, and leave out `popups` and `alerts` too (their lights tab has its own brightness panel).
 
 ## How the pieces connect
 
@@ -68,7 +68,8 @@ A panel without a speaker leaves out `common/speaker.yaml` (the 4.3" panels will
   - `media_changed`, `media_art_changed` (`widgets/p4-data-media`): now playing changed
 - **Idle steps** are each owned by their function file through `lvgl: on_idle:` (lists from several files are joined): dim and screen off in `display-power`, sleep in `screensaver`.
 - **Widgets add themselves to a page** with `id: !extend <page>`, and to a container with `id: !extend <id>` (lights rows and cells into `lights_card`, list rows into their list card).
-- **Tabs add their own button** to the top bar through `platform/p4-tab-button.yaml`.
+- **Tabs add their own button** to the top bar through `platform/p4-tab-button.yaml` (`widgets/s3-tab-page.yaml` on the 4.3").
+- **4.3" Home quick buttons** are the only room-specific part of a 4.3" panel: the device file sets `qk_light`, `qk_cover`, `qk_fan` (and their names); the fourth is play / pause.
 - **Positions** come from `vars:` and simple arithmetic in substitutions, for example `y: ${34 + row * 70}`.
 - **Data files** (`*-data-*`) are included once per panel, from the layout, never from inside a widget.
 - **Screen size** comes from `cfg_screen_w` / `cfg_screen_h`, set by the platform file, so full-screen overlays in `common/` fit any panel.
@@ -76,7 +77,9 @@ A panel without a speaker leaves out `common/speaker.yaml` (the 4.3" panels will
 ## Rules that keep it working
 
 - New MDI icons must be added to the glyph list of the matching `mdi_*` font in the platform file, or they draw blank.
-- Panels need ESPHome 2026.11 or newer. Keep lambdas LVGL 9.5-safe: Use `lv_obj_set_flag(obj, LV_OBJ_FLAG_HIDDEN, v)`, not `lv_obj_set_hidden`.
+- Panels need ESPHome 2026.11 or newer. In lambdas show and hide with `lv_obj_add_flag` / `lv_obj_remove_flag(obj, LV_OBJ_FLAG_HIDDEN)`.
+- Lambdas reach a `buttonmatrix` through `id(x)->obj`; other widgets are `lv_obj_t *` directly.
+- Never name a script parameter `on`, `off`, `yes` or `no`: YAML reads them as true/false.
 - No `!secret` anywhere in this repo: ESPHome cannot read secrets inside remote packages.
 - Test a change on one panel before others pull `main`.
 
@@ -87,6 +90,7 @@ A panel without a speaker leaves out `common/speaker.yaml` (the 4.3" panels will
 | `zrated-office-7` | beacon | CrowPanel 7", audio V1 | builds from this repo |
 | `zrated-office-10` | alpha | CrowPanel 10", audio V1 | builds from this repo (not yet flashed) |
 | `zrated-bedroom` (alpha) | alpha | Waveshare 4.3" | planned (S3 core) |
+| `zrated-beacon-office-w4` | beacon | Waveshare 4.3B | first test (was `zrated-office`) |
 | `zrated-bedroom` (beacon) | beacon | Waveshare 4.3B | planned (S3 core) |
 
 Until a panel shows "builds from this repo", it keeps using its old repository

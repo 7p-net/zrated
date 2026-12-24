@@ -1,0 +1,36 @@
+# =============================================================================
+#  widgets/s3-quick-media.yaml  -  Home quick button: music play / pause
+#  vars: slot (0..3), entity (media player), name
+# =============================================================================
+
+packages:
+  face: !include {file: s3-quick.yaml, vars: {slot: '${slot}', name: '${name}', icon: "\U000F040A"}}
+
+lvgl:
+  pages:
+    - id: !extend pg_home
+      widgets:
+        - button:
+            id: !extend qk_${slot}
+            on_click:
+              - homeassistant.action:
+                  action: media_player.media_play_pause
+                  data:
+                    entity_id: ${entity}
+
+text_sensor:
+  - platform: homeassistant
+    id: qk_${slot}_s
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - lambda: 'lv_label_set_text(id(qk_${slot}_ico), x == "playing" ? "\U000F03E4" : "\U000F040A");'
+        - script.execute:
+            id: qk_${slot}_paint
+            lit: !lambda 'return x == "playing";'
+            txt: !lambda |-
+              if (x == "playing") return std::string("Playing");
+              if (x == "paused") return std::string("Paused");
+              if (x == "unavailable" || x == "unknown" || x.empty()) return std::string("--");
+              return std::string("Stopped");

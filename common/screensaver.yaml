@@ -13,6 +13,7 @@ substitutions:
   cfg_gear_speed_min: '0.05'        # rotation speed range, radians/second
   cfg_gear_speed_max: '0.10'
   cfg_gear_tick: 250ms              # how often the gears step
+  cfg_sleep_clock_x: '-212'         # clock centre, px from screen centre
 
 globals:
   - id: g_ax
@@ -168,19 +169,19 @@ script:
         // largest module whose bigger gear still fits the canvas
         float m_fit = (C - 4.0f) / (1.025f * (nA / 2.0f + 0.6f));
         if (m > m_fit) m = m_fit;
-        float ax = 780, ay = 200, bx = 780, by = 420, th = TAU / 4, rA = 0, rB = 0;
+        float ax = ${cfg_screen_w} - 244, ay = 200, bx = ${cfg_screen_w} - 244, by = ${cfg_screen_h} - 180, th = TAU / 4, rA = 0, rB = 0;
         bool ok = false;
         for (int i = 0; i < 400 && !ok; i++) {
           if (i > 0 && i % 100 == 0) m *= 0.92f;
           rA = m * nA / 2.0f; rB = m * nB / 2.0f;
           float tA = (rA + 0.6f * m) * 1.025f + 2.0f, tB = (rB + 0.6f * m) * 1.025f + 2.0f;
-          float x = rnd(640, 900), y = rnd(130, 470), t = rnd(0, TAU);
+          float x = rnd(${cfg_gear_clock_clear} + 80, ${cfg_screen_w} - 124), y = rnd(130, ${cfg_screen_h} - 130), t = rnd(0, TAU);
           float x2 = x + (rA + rB) * cosf(t), y2 = y + (rA + rB) * sinf(t);
           ok = (x - tA >= ${cfg_gear_clock_clear}) && (x2 - tB >= ${cfg_gear_clock_clear}) &&
-               x + tA <= 1060 && x2 + tB <= 1060 && y2 >= -40 && y2 <= 640;
+               x + tA <= ${cfg_screen_w} + 36 && x2 + tB <= ${cfg_screen_w} + 36 && y2 >= -40 && y2 <= ${cfg_screen_h} + 40;
           if (ok) { ax = x; ay = y; bx = x2; by = y2; th = t; }
         }
-        if (!ok) { rA = m * nA / 2.0f; rB = m * nB / 2.0f; ax = 780; ay = 200; th = TAU / 4; bx = ax; by = ay + rA + rB; }
+        if (!ok) { rA = m * nA / 2.0f; rB = m * nB / 2.0f; ax = ${cfg_screen_w} - 244; ay = 200; th = TAU / 4; bx = ax; by = ay + rA + rB; }
         const float stepA = TAU / nA, stepB = TAU / nB;
         float phA = rnd(0, TAU);
         float fA = fmodf(fmodf(th - phA, stepA) + stepA, stepA) / stepA;
@@ -266,7 +267,7 @@ lvgl:
             - label:
                 id: lbl_sleep_time
                 align: CENTER
-                x: -212
+                x: ${cfg_sleep_clock_x}
                 y: -24
                 text: '--:--'
                 text_font: f_clock
@@ -274,7 +275,7 @@ lvgl:
             - label:
                 id: lbl_sleep_date
                 align: CENTER
-                x: -212
+                x: ${cfg_sleep_clock_x}
                 y: 84
                 text: ''
                 text_font: f_28

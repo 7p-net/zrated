@@ -1,0 +1,42 @@
+# =============================================================================
+#  widgets/s3-scene-button.yaml  -  one button on the Scenes tab (160x82)
+#  vars: n (unique number), action (HA action, e.g. scene.turn_on,
+#        script.turn_on, switch.toggle), entity, name, icon (mdi_26)
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend pg_scenes
+      widgets:
+        - obj:
+            id: !extend scenes_card
+            widgets:
+              - button:
+                  id: sc_${n}
+                  width: 160
+                  height: 82
+                  styles: st_key
+                  scrollable: false
+                  pressed:
+                    bg_color: ${c_lit}
+                    border_color: ${c_lit_line}
+                  on_click:
+                    - homeassistant.action:
+                        action: ${action}
+                        data:
+                          entity_id: ${entity}
+                  widgets:
+                    - label:
+                        x: 14
+                        align: LEFT_MID
+                        text: "${icon}"
+                        text_font: mdi_26
+                        text_color: ${c_gold}
+                    - label:
+                        x: 52
+                        align: LEFT_MID
+                        width: 100
+                        long_mode: WRAP
+                        text: ${name}
+                        text_font: f_16
+                        text_color: ${c_text}

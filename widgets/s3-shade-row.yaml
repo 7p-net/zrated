@@ -1,0 +1,135 @@
+# =============================================================================
+#  widgets/s3-shade-row.yaml  -  one shade in the Shades card
+#  Name and state on the left, up / stop / down on the right.
+#  vars: n (0..3, row), entity (cover), name
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend pg_shades
+      widgets:
+        - obj:
+            id: !extend shades_card
+            widgets:
+              - label:
+                  x: 18
+                  y: ${50 + n * 96}
+                  text: ${name}
+                  text_font: f_18
+                  text_color: ${c_text}
+              - label:
+                  id: sh_${n}_st
+                  x: 18
+                  y: ${76 + n * 96}
+                  text: '--'
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - obj:
+                  x: 170
+                  y: ${44 + n * 96}
+                  width: 200
+                  height: 60
+                  styles: st_plain
+                  bg_color: ${c_key}
+                  bg_opa: COVER
+                  border_color: ${c_key_line}
+                  border_width: 1
+                  radius: 12
+                  scrollable: false
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_cross: CENTER
+                    pad_column: 0
+                  widgets:
+                    - button:
+                        width: 66
+                        height: 58
+                        styles: st_plain
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        on_click:
+                          - homeassistant.action:
+                              action: cover.open_cover
+                              data:
+                                entity_id: ${entity}
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F0143"
+                              text_font: mdi_26
+                              text_color: ${c_text}
+                    - button:
+                        width: 66
+                        height: 58
+                        styles: st_plain
+                        border_side: [LEFT, RIGHT]
+                        border_width: 1
+                        border_color: ${c_key_line}
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        on_click:
+                          - homeassistant.action:
+                              action: cover.stop_cover
+                              data:
+                                entity_id: ${entity}
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F04DB"
+                              text_font: mdi_20
+                              text_color: ${c_soft}
+                    - button:
+                        width: 66
+                        height: 58
+                        styles: st_plain
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        on_click:
+                          - homeassistant.action:
+                              action: cover.close_cover
+                              data:
+                                entity_id: ${entity}
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F0140"
+                              text_font: mdi_26
+                              text_color: ${c_text}
+
+script:
+  - id: sh_${n}_update
+    mode: restart
+    then:
+      - lambda: |-
+          std::string s = id(sh_${n}_s).state;
+          float p = id(sh_${n}_p).state;
+          char b[24];
+          if (s.empty() || s == "unknown" || s == "unavailable") snprintf(b, sizeof(b), "--");
+          else if (s == "open" && !std::isnan(p) && p > 0 && p < 100) snprintf(b, sizeof(b), "Open \xC2\xB7 %d%%", (int) p);
+          else { s[0] = toupper(s[0]); snprintf(b, sizeof(b), "%s", s.c_str()); }
+          lv_label_set_text(id(sh_${n}_st), b);
+          bool lit = s == "open" || s == "opening" || s == "closing";
+          lv_obj_set_style_text_color(id(sh_${n}_st), lv_color_hex(lit ? ${c_gold_sub} : ${c_dim}), 0);
+
+text_sensor:
+  - platform: homeassistant
+    id: sh_${n}_s
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - script.execute: sh_${n}_update
+
+sensor:
+  - platform: homeassistant
+    id: sh_${n}_p
+    entity_id: ${entity}
+    attribute: current_position
+    internal: true
+    on_value:
+      then:
+        - script.execute: sh_${n}_update

@@ -1,0 +1,301 @@
+# =============================================================================
+#  widgets/s3-tab-settings.yaml  -  Settings (opened from the gear, not a tab)
+#  Display card: timers and brightness with -/+ (rows from s3-setting-row.yaml).
+#  Device card: location, name, Wi-Fi, IP, Home Assistant, presence,
+#  firmware, uptime; Restart.
+#  Uses: cfg_location, ent_presence (Bermuda BLE tracker, attribute area)
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: pg_settings
+      bg_color: ${c_bg}
+      bg_grad_color: ${c_bg2}
+      bg_grad_dir: VER
+      scrollable: false
+      on_load:
+        - script.execute:
+            id: tab_highlight
+            tab: -1
+        - script.execute: settings_refresh
+      widgets:
+        - obj:
+            id: set_display_card
+            x: 8
+            y: 60
+            width: 388
+            height: 412
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 18
+                  y: 14
+                  text: DISPLAY
+                  text_font: f_14
+                  text_color: ${c_dim}
+        - obj:
+            x: 404
+            y: 60
+            width: 388
+            height: 412
+            styles: st_card
+            scrollable: false
+            widgets:
+              - label:
+                  x: 18
+                  y: 14
+                  text: DEVICE
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - label:
+                  x: 18
+                  y: 50
+                  text: Location
+                  text_font: f_16
+                  text_color: ${c_dim}
+              - label:
+                  x: 18
+                  y: 84
+                  text: Name
+                  text_font: f_16
+                  text_color: ${c_dim}
+              - label:
+                  x: 18
+                  y: 118
+                  text: Wi-Fi
+                  text_font: f_16
+                  text_color: ${c_dim}
+              - label:
+                  x: 18
+                  y: 152
+                  text: IP address
+                  text_font: f_16
+                  text_color: ${c_dim}
+              - label:
+                  x: 18
+                  y: 186
+                  text: Home Assistant
+                  text_font: f_16
+                  text_color: ${c_dim}
+              - label:
+                  x: 18
+                  y: 220
+                  text: Presence
+                  text_font: f_16
+                  text_color: ${c_dim}
+              - label:
+                  x: 18
+                  y: 254
+                  text: Firmware
+                  text_font: f_16
+                  text_color: ${c_dim}
+              - label:
+                  x: 18
+                  y: 288
+                  text: Uptime
+                  text_font: f_16
+                  text_color: ${c_dim}
+              # values, right-aligned; Wi-Fi and Home Assistant get a status dot
+              - label:
+                  x: 150
+                  y: 50
+                  width: 220
+                  text_align: RIGHT
+                  long_mode: DOT
+                  text: ${cfg_location}
+                  text_font: f_16
+                  text_color: ${c_text}
+              - label:
+                  x: 150
+                  y: 84
+                  width: 220
+                  text_align: RIGHT
+                  long_mode: DOT
+                  text: ${device_name}
+                  text_font: f_16
+                  text_color: ${c_text}
+              - obj:
+                  x: 150
+                  y: 116
+                  width: 220
+                  height: 24
+                  styles: st_plain
+                  scrollable: false
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_main: END
+                    flex_align_cross: CENTER
+                    pad_column: 8
+                  widgets:
+                    - obj:
+                        id: set_wifi_dot
+                        width: 10
+                        height: 10
+                        styles: st_plain
+                        radius: 5
+                        bg_color: ${c_dim}
+                        bg_opa: COVER
+                    - label:
+                        id: set_wifi
+                        text: '--'
+                        text_font: f_16
+                        text_color: ${c_text}
+              - label:
+                  id: set_ip
+                  x: 150
+                  y: 152
+                  width: 220
+                  text_align: RIGHT
+                  long_mode: DOT
+                  text: '--'
+                  text_font: f_16
+                  text_color: ${c_text}
+              - obj:
+                  x: 150
+                  y: 184
+                  width: 220
+                  height: 24
+                  styles: st_plain
+                  scrollable: false
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_main: END
+                    flex_align_cross: CENTER
+                    pad_column: 8
+                  widgets:
+                    - obj:
+                        id: set_ha_dot
+                        width: 10
+                        height: 10
+                        styles: st_plain
+                        radius: 5
+                        bg_color: ${c_alert}
+                        bg_opa: COVER
+                    - label:
+                        id: set_ha
+                        text: Disconnected
+                        text_font: f_16
+                        text_color: ${c_text}
+              - label:
+                  id: set_presence
+                  x: 150
+                  y: 220
+                  width: 220
+                  text_align: RIGHT
+                  long_mode: DOT
+                  text: '--'
+                  text_font: f_16
+                  text_color: ${c_text}
+              - label:
+                  id: set_fw
+                  x: 150
+                  y: 254
+                  width: 220
+                  text_align: RIGHT
+                  long_mode: DOT
+                  text: ESPHome
+                  text_font: f_16
+                  text_color: ${c_text}
+              - label:
+                  id: set_up
+                  x: 150
+                  y: 288
+                  width: 220
+                  text_align: RIGHT
+                  long_mode: DOT
+                  text: '--'
+                  text_font: f_16
+                  text_color: ${c_text}
+              - button:
+                  x: 16
+                  y: 344
+                  width: 354
+                  height: 52
+                  styles: st_btn
+                  pressed:
+                    bg_color: ${c_press}
+                  on_click:
+                    - button.press: btn_restart
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_main: CENTER
+                    flex_align_cross: CENTER
+                    pad_column: 8
+                  widgets:
+                    - label:
+                        text: "\U000F0709"
+                        text_font: mdi_20
+                        text_color: ${c_soft}
+                    - label:
+                        text: Restart
+                        text_font: f_16
+                        text_color: ${c_text}
+
+script:
+  - id: settings_refresh
+    then:
+      - lambda: |-
+          lv_label_set_text(id(set_fw), "ESPHome " ESPHOME_VERSION);
+  - id: !extend settings_changed
+    then:
+      - script.execute: settings_refresh
+  - id: !extend conn_changed
+    then:
+      - lambda: |-
+          bool ha = id(ha_up);
+          lv_obj_set_style_bg_color(id(set_ha_dot), lv_color_hex(ha ? ${c_ok} : ${c_alert}), 0);
+          lv_label_set_text(id(set_ha), ha ? "Connected" : "Disconnected");
+          if (!wifi::global_wifi_component->is_connected()) {
+            lv_obj_set_style_bg_color(id(set_wifi_dot), lv_color_hex(${c_alert}), 0);
+            lv_label_set_text(id(set_wifi), "Disconnected");
+          }
+
+sensor:
+  - platform: wifi_signal
+    id: set_rssi
+    name: WiFi Signal
+    update_interval: 30s
+    on_value:
+      then:
+        - lambda: |-
+            char b[16];
+            snprintf(b, sizeof(b), "%d dBm", (int) x);
+            lv_label_set_text(id(set_wifi), b);
+            uint32_t c = x > -67 ? ${c_ok} : x > -75 ? ${c_gold} : ${c_alert};
+            lv_obj_set_style_bg_color(id(set_wifi_dot), lv_color_hex(c), 0);
+  - platform: uptime
+    id: set_uptime
+    name: Uptime
+    update_interval: 60s
+    on_value:
+      then:
+        - lambda: |-
+            uint32_t s = (uint32_t) x, d = s / 86400, h = (s % 86400) / 3600, m = (s % 3600) / 60;
+            char b[24];
+            if (d) snprintf(b, sizeof(b), "%ud %uh", (unsigned) d, (unsigned) h);
+            else snprintf(b, sizeof(b), "%uh %um", (unsigned) h, (unsigned) m);
+            lv_label_set_text(id(set_up), b);
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      id: set_ip_s
+      name: IP Address
+      on_value:
+        then:
+          - lambda: 'lv_label_set_text(id(set_ip), x.c_str());'
+  - platform: homeassistant
+    id: set_presence_s
+    entity_id: ${ent_presence}
+    attribute: area
+    internal: true
+    on_value:
+      then:
+        - lambda: |-
+            std::string a = x;
+            if (a.empty() || a == "unknown" || a == "unavailable" || a == "None") a = "Away";
+            lv_label_set_text(id(set_presence), a.c_str());

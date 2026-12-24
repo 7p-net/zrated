@@ -1,0 +1,76 @@
+# =============================================================================
+#  houses/beacon/layout-s3-4.yaml  -  house beacon, 4.3" Waveshare screens
+#  Tabs (left to right): Home | Lights | Shades | Climate | Media | Scenes,
+#  Settings behind the gear. Function-centric: the same on every beacon 4.3"
+#  panel. The only room-specific part is the four Home quick buttons, which
+#  each device file sets with the qk_* substitutions:
+#    qk_light / qk_light_name / qk_light_icon    the room's primary light
+#    qk_cover / qk_cover_name                    the room's shade
+#    qk_fan / qk_fan_name                        the room's ceiling fan
+#  (the fourth is play / pause on the house speaker)
+# =============================================================================
+
+packages:
+  # ---- shared data (include once)
+  data_media: !include ../../widgets/p4-data-media.yaml
+  # ---- tabs, left to right (idx = position)
+  tab_home: !include ../../widgets/s3-tab-home.yaml
+  tab_lights: !include {file: ../../widgets/s3-tab-lights.yaml, vars: {idx: 1}}
+  tab_shades: !include {file: ../../widgets/s3-tab-shades.yaml, vars: {idx: 2}}
+  tab_climate: !include {file: ../../widgets/s3-tab-climate.yaml, vars: {idx: 3}}
+  tab_media: !include {file: ../../widgets/s3-tab-media.yaml, vars: {idx: 4}}
+  tab_scenes: !include {file: ../../widgets/s3-tab-scenes.yaml, vars: {idx: 5}}
+  tab_settings: !include ../../widgets/s3-tab-settings.yaml
+
+  # ---- Home quick buttons (2x2 beside the clock)
+  qk_0: !include {file: ../../widgets/s3-quick-light.yaml, vars: {slot: 0, entity: '${qk_light}', name: '${qk_light_name}', icon: '${qk_light_icon}'}}
+  qk_1: !include {file: ../../widgets/s3-quick-cover.yaml, vars: {slot: 1, entity: '${qk_cover}', name: '${qk_cover_name}', icon: "\U000F1A6C"}}
+  qk_2: !include {file: ../../widgets/s3-quick-media.yaml, vars: {slot: 2, entity: '${ent_media_player}', name: Music}}
+  qk_3: !include {file: ../../widgets/s3-quick-fan.yaml, vars: {slot: 3, entity: '${qk_fan}', name: '${qk_fan_name}', icon: "\U000F1797"}}
+
+  # ---- Lights: left column Kitchen, Living, Dining, Office; right Bedroom, Bath, Other
+  lr_kitchen: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: kitchen, name: Kitchen, icon: "\U000F0290", group: '${ent_kitchen_group}', col: 0, row: 0}}
+  lc_kitchen_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: kitchen, n: 1, entity: '${ent_kitchen_1}', name: Ceiling, icon: "\U000F179B", title: Kitchen ceiling}}
+  lc_kitchen_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: kitchen, n: 2, entity: '${ent_kitchen_2}', name: Pendant, icon: "\U000F0769", title: Kitchen pendant}}
+  lc_kitchen_3: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: kitchen, n: 3, entity: '${ent_kitchen_3}', name: Counter, icon: "\U000F181C", title: Kitchen counter}}
+  lr_living: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: living, name: Living, icon: "\U000F04B9", group: '${ent_living_group}', col: 0, row: 1}}
+  lc_living_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: living, n: 1, entity: '${ent_living_1}', name: Ceiling, icon: "\U000F179B", title: Living ceiling}}
+  lc_living_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: living, n: 2, entity: '${ent_living_2}', name: Pendant, icon: "\U000F0769", title: Living pendant}}
+  lc_living_3: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: living, n: 3, entity: '${ent_living_3}', name: Lamp, icon: "\U000F08DD", title: Living lamp}}
+  lr_dining: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: dining, name: Dining, icon: "\U000F0A70", group: '${ent_dining_group}', col: 0, row: 2}}
+  lc_dining_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: dining, n: 1, entity: '${ent_dining_1}', name: Ceiling, icon: "\U000F179B", title: Dining ceiling}}
+  lc_dining_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: dining, n: 2, entity: '${ent_dining_2}', name: Fan light, icon: "\U000F1798", title: Dining fan light}}
+  lr_office: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: office, name: Office, icon: "\U000F0F48", group: '${ent_office_group}', col: 0, row: 3}}
+  lc_office_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: office, n: 1, entity: '${ent_office_1}', name: Lamp, icon: "\U000F06B5", title: Office lamp}}
+  lc_office_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: office, n: 2, entity: '${ent_office_2}', name: Fan light, icon: "\U000F1798", title: Office fan light}}
+  lr_bedroom: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: bedroom, name: Bedroom, icon: "\U000F02E3", group: '${ent_bedroom_group}', col: 1, row: 0}}
+  lc_bedroom_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: bedroom, n: 1, entity: '${ent_bedroom_1}', name: Lamp, icon: "\U000F06B5", title: Bedroom lamp}}
+  lc_bedroom_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: bedroom, n: 2, entity: '${ent_bedroom_2}', name: Fan light, icon: "\U000F1798", title: Bedroom fan light}}
+  lr_bathroom: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: bathroom, name: Bath, icon: "\U000F1819", group: '${ent_bathroom_group}', col: 1, row: 1}}
+  lc_bathroom_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: bathroom, n: 1, entity: '${ent_bathroom_1}', name: Vanity, icon: "\U000F179B", title: Bath vanity}}
+  lc_bathroom_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: bathroom, n: 2, entity: '${ent_bathroom_2}', name: Lamp, icon: "\U000F06B5", title: Bath lamp}}
+  lr_other: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: other, name: Other, icon: "\U000F0B8D", group: '${ent_other_group}', col: 1, row: 2}}
+  lc_other_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: other, n: 1, entity: '${ent_other_1}', name: Hallway, icon: "\U000F109E", title: Hallway}}
+  lc_other_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: other, n: 2, entity: '${ent_other_2}', name: Closet, icon: "\U000F02C8", title: Closet}}
+  lc_other_3: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: other, n: 3, entity: '${ent_other_3}', name: Patio, icon: "\U000F1817", title: Patio}}
+
+  # ---- Shades & fans
+  sh_0: !include {file: ../../widgets/s3-shade-row.yaml, vars: {n: 0, entity: '${ent_bedroom_3}', name: Bedroom}}
+  sh_1: !include {file: ../../widgets/s3-shade-row.yaml, vars: {n: 1, entity: '${ent_office_3}', name: Office}}
+  sh_2: !include {file: ../../widgets/s3-shade-row.yaml, vars: {n: 2, entity: '${ent_dining_3}', name: Dining}}
+  fn_0: !include {file: ../../widgets/s3-fan-row.yaml, vars: {n: 0, entity: '${ent_bedroom_fan}', name: Bedroom}}
+  fn_1: !include {file: ../../widgets/s3-fan-row.yaml, vars: {n: 1, entity: '${ent_office_fan}', name: Office}}
+  fn_2: !include {file: ../../widgets/s3-fan-row.yaml, vars: {n: 2, entity: '${ent_dining_fan}', name: Dining}}
+
+  # ---- Scenes
+  sc_0: !include {file: ../../widgets/s3-scene-button.yaml, vars: {n: 0, action: scene.turn_on, entity: scene.party, name: Party, icon: "\U000F1056"}}
+  sc_1: !include {file: ../../widgets/s3-scene-button.yaml, vars: {n: 1, action: script.turn_on, entity: script.sonos_group_all, name: Group speakers, icon: "\U000F0D38"}}
+  sc_2: !include {file: ../../widgets/s3-scene-button.yaml, vars: {n: 2, action: script.turn_on, entity: script.roborock_clean, name: Vacuum, icon: "\U000F070D"}}
+  sc_3: !include {file: ../../widgets/s3-scene-button.yaml, vars: {n: 3, action: switch.toggle, entity: switch.power_duke, name: Duke, icon: "\U000F06A5"}}
+
+  # ---- Settings > Display
+  set_0: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 0, number: n_bright, name: Brightness, unit: '%'}}
+  set_1: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 1, number: n_dimlvl, name: Dimmed level, unit: '%'}}
+  set_2: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 2, number: n_dim_to, name: Dim after, unit: min}}
+  set_3: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 3, number: n_off_to, name: Sleep screen after, unit: min}}
+  set_4: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 4, number: n_blank_to, name: Screen off after, unit: min}}

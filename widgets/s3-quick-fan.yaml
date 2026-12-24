@@ -1,0 +1,52 @@
+# =============================================================================
+#  widgets/s3-quick-fan.yaml  -  Home quick button: the room's ceiling fan
+#  Tap toggles; the state shows the speed.
+#  vars: slot (0..3), entity (fan), name, icon
+# =============================================================================
+
+packages:
+  face: !include {file: s3-quick.yaml, vars: {slot: '${slot}', name: '${name}', icon: "${icon}"}}
+
+lvgl:
+  pages:
+    - id: !extend pg_home
+      widgets:
+        - button:
+            id: !extend qk_${slot}
+            on_click:
+              - homeassistant.action:
+                  action: fan.toggle
+                  data:
+                    entity_id: ${entity}
+
+script:
+  - id: qk_${slot}_update
+    mode: restart
+    then:
+      - script.execute:
+          id: qk_${slot}_paint
+          lit: !lambda 'return id(qk_${slot}_s).state == "on";'
+          txt: !lambda |-
+            if (id(qk_${slot}_s).state != "on") return std::string("Off");
+            float p = id(qk_${slot}_p).state;
+            if (std::isnan(p)) return std::string("On");
+            return std::string(p <= 34 ? "Low" : p <= 67 ? "Medium" : "High");
+
+text_sensor:
+  - platform: homeassistant
+    id: qk_${slot}_s
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - script.execute: qk_${slot}_update
+
+sensor:
+  - platform: homeassistant
+    id: qk_${slot}_p
+    entity_id: ${entity}
+    attribute: percentage
+    internal: true
+    on_value:
+      then:
+        - script.execute: qk_${slot}_update

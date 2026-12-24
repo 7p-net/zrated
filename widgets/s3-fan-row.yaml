@@ -1,0 +1,116 @@
+# =============================================================================
+#  widgets/s3-fan-row.yaml  -  one ceiling fan in the Ceiling fans card
+#  Name on top, Off / Low / Med / High below (Low 33 %, Med 66 %, High 100 %).
+#  vars: n (0..3, row), entity (fan), name
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend pg_shades
+      widgets:
+        - obj:
+            id: !extend fans_card
+            widgets:
+              - label:
+                  x: 18
+                  y: ${50 + n * 96}
+                  text: ${name}
+                  text_font: f_18
+                  text_color: ${c_text}
+              - buttonmatrix:
+                  id: fn_${n}
+                  x: 16
+                  y: ${76 + n * 96}
+                  width: 354
+                  height: 50
+                  styles: st_plain
+                  bg_color: ${c_key}
+                  bg_opa: COVER
+                  border_color: ${c_key_line}
+                  border_width: 1
+                  radius: 12
+                  pad_all: 3
+                  pad_column: 3
+                  items:
+                    styles: st_plain
+                    radius: 9
+                    text_font: f_14
+                    text_color: ${c_soft}
+                    pressed:
+                      bg_color: ${c_press}
+                      bg_opa: COVER
+                    checked:
+                      bg_color: ${c_lit}
+                      bg_opa: COVER
+                      text_color: ${c_gold_hi}
+                  rows:
+                    - buttons:
+                        - id: fn_${n}_off
+                          text: 'Off'
+                          control:
+                            checkable: true
+                          on_click:
+                            - homeassistant.action:
+                                action: fan.turn_off
+                                data:
+                                  entity_id: ${entity}
+                        - id: fn_${n}_low
+                          text: Low
+                          control:
+                            checkable: true
+                          on_click:
+                            - homeassistant.action:
+                                action: fan.set_percentage
+                                data:
+                                  entity_id: ${entity}
+                                  percentage: '33'
+                        - id: fn_${n}_med
+                          text: Med
+                          control:
+                            checkable: true
+                          on_click:
+                            - homeassistant.action:
+                                action: fan.set_percentage
+                                data:
+                                  entity_id: ${entity}
+                                  percentage: '66'
+                        - id: fn_${n}_high
+                          text: High
+                          control:
+                            checkable: true
+                          on_click:
+                            - homeassistant.action:
+                                action: fan.set_percentage
+                                data:
+                                  entity_id: ${entity}
+                                  percentage: '100'
+                  one_checked: true
+
+script:
+  - id: fn_${n}_update
+    mode: restart
+    then:
+      - lambda: |-
+          bool on = id(fn_${n}_s).state == "on";
+          float p = id(fn_${n}_p).state;
+          int i = !on ? 0 : std::isnan(p) ? 3 : p <= 34 ? 1 : p <= 67 ? 2 : 3;
+          lv_buttonmatrix_set_button_ctrl(id(fn_${n})->obj, i, LV_BUTTONMATRIX_CTRL_CHECKED);
+
+text_sensor:
+  - platform: homeassistant
+    id: fn_${n}_s
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - script.execute: fn_${n}_update
+
+sensor:
+  - platform: homeassistant
+    id: fn_${n}_p
+    entity_id: ${entity}
+    attribute: percentage
+    internal: true
+    on_value:
+      then:
+        - script.execute: fn_${n}_update

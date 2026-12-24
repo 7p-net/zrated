@@ -1,0 +1,84 @@
+# =============================================================================
+#  hw/s3-hw-waveshare-4-3b.yaml  -  Waveshare ESP32-S3-Touch-LCD-4.3B
+#  800x480 RGB panel, GT911 touch, CH422G IO expander (display reset/enable,
+#  touch reset), backlight PWM on GPIO44 (inverted). 8 MB flash, octal PSRAM.
+#  Values carried over from zrated-scene-controller, which runs on these boards.
+#  The optional encoder and piezo on the SD header are not used.
+# =============================================================================
+
+substitutions:
+  bl_pwm_frequency: 25000Hz
+
+esp32:
+  board: esp32-s3-devkitc-1
+  flash_size: 8MB
+  cpu_frequency: 240MHZ
+  framework:
+    type: esp-idf
+    sdkconfig_options:
+      CONFIG_ESP32S3_DATA_CACHE_64KB: "y"
+      CONFIG_SPIRAM_FETCH_INSTRUCTIONS: "y"
+      CONFIG_SPIRAM_RODATA: "y"
+
+psram:
+  mode: octal
+  speed: 80MHz
+
+logger:
+  level: INFO
+
+i2c:
+  - id: bus_a
+    sda: GPIO08
+    scl: GPIO09
+
+ch422g:
+  - id: ch422g_hub
+
+display:
+  - platform: mipi_rgb
+    model: ESP32-S3-TOUCH-LCD-4.3
+    id: my_display
+    auto_clear_enabled: false
+    update_interval: never
+    reset_pin:
+      ch422g: ch422g_hub
+      number: 3
+    enable_pin:
+      ch422g: ch422g_hub
+      number: 2
+
+touchscreen:
+  - platform: gt911
+    id: my_touchscreen
+    interrupt_pin: GPIO4
+    reset_pin:
+      ch422g: ch422g_hub
+      number: 1
+      mode: OUTPUT
+    on_touch:
+      - script.execute: touch_activity
+
+output:
+  - platform: ledc
+    id: backlight_pwm
+    pin: GPIO44
+    frequency: ${bl_pwm_frequency}
+    min_power: 0.0
+    zero_means_zero: true
+    inverted: true
+
+light:
+  - platform: monochromatic
+    id: display_backlight
+    output: backlight_pwm
+    restore_mode: ALWAYS_ON
+    default_transition_length: 0.5s
+    gamma_correct: 1.0
+    internal: true
+
+lvgl:
+  displays:
+    - my_display
+  touchscreens:
+    - my_touchscreen
