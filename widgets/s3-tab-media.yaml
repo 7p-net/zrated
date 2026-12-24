@@ -151,12 +151,12 @@ lvgl:
                       text: "\U000F04AD"
                       text_font: mdi_26
                       text_color: ${c_soft}
-        # ---- volume: - level +, one group under it
+        # ---- volume: - level +, same size as transport, a gap above it
         - obj:
-            x: 566
+            x: 534
             y: 300
-            width: 210
-            height: 56
+            width: 242
+            height: 64
             styles: st_plain
             bg_color: ${c_key}
             bg_opa: COVER
@@ -173,8 +173,8 @@ lvgl:
               pad_column: 0
             widgets:
             - button:
-                width: 64
-                height: 54
+                width: 80
+                height: 62
                 styles: st_plain
                 pressed:
                   bg_color: ${c_press}
@@ -190,7 +190,7 @@ lvgl:
                       text_color: ${c_soft}
             - obj:
                 width: 80
-                height: 54
+                height: 62
                 styles: st_plain
                 border_side: LEFT
                 border_width: 1
@@ -203,8 +203,8 @@ lvgl:
                       text_font: f_18
                       text_color: ${c_text}
             - button:
-                width: 64
-                height: 54
+                width: 80
+                height: 62
                 styles: st_plain
                 border_side: LEFT
                 border_width: 1

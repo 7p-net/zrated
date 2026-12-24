@@ -225,11 +225,11 @@ lvgl:
                   text: "\U000F0415"
                   text_font: mdi_36
                   text_color: ${c_soft}
-        # ---- readings, between the dial and the keys
+        # ---- readings, bottom, between the dial and the keys
         - label:
             id: cl_read
             x: 380
-            y: 196
+            y: 348
             width: 310
             text_align: RIGHT
             text: ''
