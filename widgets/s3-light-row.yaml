@@ -60,7 +60,7 @@ lvgl:
                               long_mode: DOT
                               text: ${name}
                               text_font: f_18
-                              text_color: ${c_text}
+                              text_color: ${c_soft}
 
                     - obj:                # break between the room button and its lights
                         width: 10
@@ -81,4 +81,4 @@ script:
           lv_obj_t *g = id(lg_${room});
           if (on) lv_obj_add_state(g, LV_STATE_CHECKED); else lv_obj_remove_state(g, LV_STATE_CHECKED);
           lv_obj_set_style_text_color(id(lg_${room}_ico), lv_color_hex(on ? ${c_gold} : ${c_soft}), 0);
-          lv_obj_set_style_text_color(id(lg_${room}_nm), lv_color_hex(on ? ${c_gold_hi} : ${c_text}), 0);
+          lv_obj_set_style_text_color(id(lg_${room}_nm), lv_color_hex(on ? ${c_gold_hi} : ${c_soft}), 0);

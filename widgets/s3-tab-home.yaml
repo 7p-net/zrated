@@ -45,7 +45,7 @@ lvgl:
                   id: hm_wx_icon
                   text: "\U000F0590"
                   text_font: mdi_26
-                  text_color: ${c_gold}
+                  text_color: ${c_soft}
               - label:
                   id: hm_wx_temp
                   text: '--°'

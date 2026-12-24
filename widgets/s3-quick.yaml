@@ -21,9 +21,6 @@ lvgl:
             scrollable: false
             pressed:
               bg_color: ${c_press}
-            checked:
-              bg_color: ${c_lit}
-              border_color: ${c_lit_line}
             widgets:
               - label:
                   id: qk_${slot}_ico
@@ -39,7 +36,7 @@ lvgl:
                   long_mode: DOT
                   text: ${name}
                   text_font: f_20
-                  text_color: ${c_text}
+                  text_color: ${c_soft}
               - label:
                   id: qk_${slot}_st
                   x: 62
@@ -48,10 +45,10 @@ lvgl:
                   long_mode: DOT
                   text: '--'
                   text_font: f_16
-                  text_color: ${c_dim}
+                  text_color: ${c_text}
 
 script:
-  # paint the button lit (on/open/playing) or not, with its state text
+  # active (on / open / playing): gold icon; the state text is the value (white)
   - id: qk_${slot}_paint
     parameters:
       lit: bool
@@ -61,5 +58,4 @@ script:
           lv_obj_t *b = id(qk_${slot});
           if (lit) lv_obj_add_state(b, LV_STATE_CHECKED); else lv_obj_remove_state(b, LV_STATE_CHECKED);
           lv_obj_set_style_text_color(id(qk_${slot}_ico), lv_color_hex(lit ? ${c_gold} : ${c_soft}), 0);
-          lv_obj_set_style_text_color(id(qk_${slot}_st), lv_color_hex(lit ? ${c_gold_sub} : ${c_dim}), 0);
           lv_label_set_text(id(qk_${slot}_st), txt.c_str());

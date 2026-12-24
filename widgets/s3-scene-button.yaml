@@ -18,8 +18,7 @@ lvgl:
                   styles: st_key
                   scrollable: false
                   pressed:
-                    bg_color: ${c_lit}
-                    border_color: ${c_lit_line}
+                    bg_color: ${c_press}
                   on_click:
                     - homeassistant.action:
                         action: ${action}
@@ -39,4 +38,4 @@ lvgl:
                         long_mode: WRAP
                         text: ${name}
                         text_font: f_20
-                        text_color: ${c_text}
+                        text_color: ${c_soft}

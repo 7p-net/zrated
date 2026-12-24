@@ -35,7 +35,8 @@ lvgl:
           height: 412
           styles: st_card
           bg_opa: COVER
-          border_color: ${c_lit_line}
+          bg_color: ${c_bg}
+          border_color: ${c_key_line}
           scrollable: false
           hidden: true
           widgets:
@@ -47,7 +48,7 @@ lvgl:
                 long_mode: DOT
                 text: ''
                 text_font: f_18
-                text_color: ${c_text}
+                text_color: ${c_soft}
             - button:
                 x: 184
                 y: 6
@@ -70,7 +71,7 @@ lvgl:
                 text_align: CENTER
                 text: '--%'
                 text_font: f_36
-                text_color: ${c_gold}
+                text_color: ${c_text}
             - slider:
                 id: dim_slider
                 x: 82
@@ -122,7 +123,7 @@ lvgl:
                       align: CENTER
                       text: Turn off
                       text_font: f_16
-                      text_color: ${c_text}
+                      text_color: ${c_soft}
       - obj:
           id: cov_panel
           x: 556
@@ -131,7 +132,8 @@ lvgl:
           height: 412
           styles: st_card
           bg_opa: COVER
-          border_color: ${c_lit_line}
+          bg_color: ${c_bg}
+          border_color: ${c_key_line}
           scrollable: false
           hidden: true
           widgets:
@@ -143,7 +145,7 @@ lvgl:
                 long_mode: DOT
                 text: ''
                 text_font: f_18
-                text_color: ${c_text}
+                text_color: ${c_soft}
             - button:
                 x: 184
                 y: 6
@@ -250,7 +252,8 @@ lvgl:
           height: 412
           styles: st_card
           bg_opa: COVER
-          border_color: ${c_lit_line}
+          bg_color: ${c_bg}
+          border_color: ${c_key_line}
           scrollable: false
           hidden: true
           widgets:
@@ -262,7 +265,7 @@ lvgl:
                 long_mode: DOT
                 text: ''
                 text_font: f_18
-                text_color: ${c_text}
+                text_color: ${c_soft}
             - button:
                 x: 184
                 y: 6
@@ -287,9 +290,7 @@ lvgl:
                 pressed:
                   bg_color: ${c_press}
                 checked:
-                  bg_color: ${c_lit}
-                  border_color: ${c_lit_line}
-                  text_color: ${c_gold_hi}
+                  text_color: ${c_text}
                 layout:
                   type: flex
                   flex_flow: ROW
@@ -321,9 +322,7 @@ lvgl:
                 pressed:
                   bg_color: ${c_press}
                 checked:
-                  bg_color: ${c_lit}
-                  border_color: ${c_lit_line}
-                  text_color: ${c_gold_hi}
+                  text_color: ${c_text}
                 layout:
                   type: flex
                   flex_flow: ROW
@@ -355,9 +354,7 @@ lvgl:
                 pressed:
                   bg_color: ${c_press}
                 checked:
-                  bg_color: ${c_lit}
-                  border_color: ${c_lit_line}
-                  text_color: ${c_gold_hi}
+                  text_color: ${c_text}
                 layout:
                   type: flex
                   flex_flow: ROW
@@ -389,9 +386,7 @@ lvgl:
                 pressed:
                   bg_color: ${c_press}
                 checked:
-                  bg_color: ${c_lit}
-                  border_color: ${c_lit_line}
-                  text_color: ${c_gold_hi}
+                  text_color: ${c_text}
                 layout:
                   type: flex
                   flex_flow: ROW

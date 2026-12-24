@@ -58,7 +58,7 @@ lvgl:
             long_mode: DOT
             text: ''
             text_font: f_20
-            text_color: ${c_soft}
+            text_color: ${c_gold}
         - label:
             id: md_album
             x: 296
@@ -98,7 +98,7 @@ lvgl:
                         align: CENTER
                         text: "\U000F0374"
                         text_font: mdi_26
-                        text_color: ${c_text}
+                        text_color: ${c_soft}
               - label:
                   id: md_vol
                   width: 64
@@ -120,7 +120,7 @@ lvgl:
                         align: CENTER
                         text: "\U000F0415"
                         text_font: mdi_26
-                        text_color: ${c_text}
+                        text_color: ${c_soft}
               - obj:
                   width: 16
                   height: 10
@@ -141,7 +141,7 @@ lvgl:
                         align: CENTER
                         text: "\U000F04AE"
                         text_font: mdi_26
-                        text_color: ${c_text}
+                        text_color: ${c_soft}
               - button:
                   width: 72
                   height: 56
@@ -159,7 +159,7 @@ lvgl:
                         align: CENTER
                         text: "\U000F040A"
                         text_font: mdi_26
-                        text_color: ${c_text}
+                        text_color: ${c_soft}
               - button:
                   width: 56
                   height: 56
@@ -176,7 +176,7 @@ lvgl:
                         align: CENTER
                         text: "\U000F04AD"
                         text_font: mdi_26
-                        text_color: ${c_text}
+                        text_color: ${c_soft}
         - button:
             id: md_src0
             x: 24
@@ -187,9 +187,10 @@ lvgl:
             scrollable: false
             pressed:
               bg_color: ${c_press}
+            text_color: ${c_soft}
             checked:
-              border_color: ${c_gold}
-              border_width: 2
+              text_color: ${c_text}
+              border_color: ${c_soft}
             on_click:
               - homeassistant.action:
                   action: media_player.select_source
@@ -204,7 +205,6 @@ lvgl:
                   long_mode: DOT
                   text: "${cfg_source_1_label}"
                   text_font: f_16
-                  text_color: ${c_text}
         - button:
             id: md_src1
             x: 151
@@ -215,9 +215,10 @@ lvgl:
             scrollable: false
             pressed:
               bg_color: ${c_press}
+            text_color: ${c_soft}
             checked:
-              border_color: ${c_gold}
-              border_width: 2
+              text_color: ${c_text}
+              border_color: ${c_soft}
             on_click:
               - homeassistant.action:
                   action: media_player.select_source
@@ -232,7 +233,6 @@ lvgl:
                   long_mode: DOT
                   text: "${cfg_source_2_label}"
                   text_font: f_16
-                  text_color: ${c_text}
         - button:
             id: md_src2
             x: 278
@@ -243,9 +243,10 @@ lvgl:
             scrollable: false
             pressed:
               bg_color: ${c_press}
+            text_color: ${c_soft}
             checked:
-              border_color: ${c_gold}
-              border_width: 2
+              text_color: ${c_text}
+              border_color: ${c_soft}
             on_click:
               - homeassistant.action:
                   action: media_player.select_source
@@ -260,7 +261,6 @@ lvgl:
                   long_mode: DOT
                   text: "${cfg_source_3_label}"
                   text_font: f_16
-                  text_color: ${c_text}
         - button:
             id: md_src3
             x: 405
@@ -271,9 +271,10 @@ lvgl:
             scrollable: false
             pressed:
               bg_color: ${c_press}
+            text_color: ${c_soft}
             checked:
-              border_color: ${c_gold}
-              border_width: 2
+              text_color: ${c_text}
+              border_color: ${c_soft}
             on_click:
               - homeassistant.action:
                   action: media_player.select_source
@@ -288,7 +289,6 @@ lvgl:
                   long_mode: DOT
                   text: "${cfg_source_4_label}"
                   text_font: f_16
-                  text_color: ${c_text}
         - button:
             id: md_src4
             x: 532
@@ -299,9 +299,10 @@ lvgl:
             scrollable: false
             pressed:
               bg_color: ${c_press}
+            text_color: ${c_soft}
             checked:
-              border_color: ${c_gold}
-              border_width: 2
+              text_color: ${c_text}
+              border_color: ${c_soft}
             on_click:
               - homeassistant.action:
                   action: media_player.select_source
@@ -316,7 +317,6 @@ lvgl:
                   long_mode: DOT
                   text: "${cfg_source_5_label}"
                   text_font: f_16
-                  text_color: ${c_text}
         - button:
             id: md_src5
             x: 659
@@ -327,9 +327,10 @@ lvgl:
             scrollable: false
             pressed:
               bg_color: ${c_press}
+            text_color: ${c_soft}
             checked:
-              border_color: ${c_gold}
-              border_width: 2
+              text_color: ${c_text}
+              border_color: ${c_soft}
             on_click:
               - homeassistant.action:
                   action: media_player.select_source
@@ -344,7 +345,6 @@ lvgl:
                   long_mode: DOT
                   text: "${cfg_source_6_label}"
                   text_font: f_16
-                  text_color: ${c_text}
 
 image:
   - platform: online_image

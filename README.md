@@ -76,6 +76,7 @@ A panel without a speaker leaves out `common/speaker.yaml`. The 4.3" panels have
 
 ## Rules that keep it working
 
+- **Colour use on the 4.3" panels** (`s3`): names, titles and idle icons are gray (`c_soft`, `c_dim`); entity values (state, level, readings) and the chosen option in a set (mode, fan speed, station) are white (`c_text`); something that is on, open or playing shows a gold icon (`c_gold`), with no fill. Only room buttons on the Lights tab get the amber fill (`c_lit`), so they stand apart from single lights. Song title, artist and album are gold, as on the 7".
 - New MDI icons must be added to the glyph list of the matching `mdi_*` font in the platform file, or they draw blank.
 - Panels need ESPHome 2026.11 or newer. In lambdas show and hide with `lv_obj_set_hidden(obj, bool)` (LVGL 9.6 deprecates the flag functions).
 - A flex container with `flex_align_cross: CENTER` also needs `flex_align_track: CENTER`, or its row sits at the top.

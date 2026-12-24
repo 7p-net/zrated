@@ -45,7 +45,7 @@ lvgl:
                         align: CENTER
                         text: Open all
                         text_font: f_16
-                        text_color: ${c_text}
+                        text_color: ${c_soft}
               - button:
                   x: 198
                   y: 344
@@ -64,7 +64,7 @@ lvgl:
                         align: CENTER
                         text: Close all
                         text_font: f_16
-                        text_color: ${c_text}
+                        text_color: ${c_soft}
         - obj:
             id: fans_card
             x: 404
@@ -98,4 +98,4 @@ lvgl:
                         align: CENTER
                         text: All fans off
                         text_font: f_16
-                        text_color: ${c_text}
+                        text_color: ${c_soft}

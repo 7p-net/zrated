@@ -1,7 +1,8 @@
 # =============================================================================
 #  widgets/s3-tab-climate.yaml  -  Climate: set point, mode, fan, readings
-#  No card: set point on the left; mode and fan as icon keys (as on the 7")
-#  with a status line on the right; readings below.
+#  Layout of the original 4.3" panel: mode keys (off / cool / heat) down the
+#  left edge, fan key bottom-left, set-point dial in the middle with -/+ in
+#  its gap, readings bottom-right. Gray throughout; the chosen mode is white.
 #  vars: idx (tab position)
 #  Uses: ent_climate, cfg_climate_min/max/step, ent_hvac_fan_switch (on = High),
 #        ent_outdoor_temp, ent_supply_temp, ent_hvac_current, ent_dehumidifier
@@ -19,104 +20,20 @@ lvgl:
   pages:
     - id: !extend pg_climate
       widgets:
-        # ---- set point
-        - arc:
-            id: cl_arc
-            x: 50
-            y: 74
-            width: 290
-            height: 290
-            min_value: ${((cfg_climate_min | float) * 2) | int}
-            max_value: ${((cfg_climate_max | float) * 2) | int}
-            value: 144
-            start_angle: 135
-            end_angle: 45
-            adjustable: true
-            arc_color: ${c_key}
-            arc_width: 16
-            arc_rounded: true
-            indicator:
-              arc_color: ${c_cool}
-              arc_width: 16
-              arc_rounded: true
-            knob:
-              bg_color: ${c_knob}
-              pad_all: 4
-            on_value:
-              - lambda: |-
-                  id(cl_sp) = x / 2.0f;
-                  char b[12];
-                  snprintf(b, sizeof(b), "%.1f\xC2\xB0", id(cl_sp));
-                  lv_label_set_text(id(cl_sp_lbl), b);
-            on_release:
-              - script.execute: cl_send
-        - label:
-            id: cl_sp_lbl
-            x: 50
-            y: 186
-            width: 290
-            text_align: CENTER
-            text: '--'
-            text_font: f_64
-            text_color: ${c_text}
-        - label:
-            id: cl_inside
-            x: 50
-            y: 262
-            width: 290
-            text_align: CENTER
-            text: Inside --
-            text_font: f_16
-            text_color: ${c_dim}
-        - button:
-            x: 92
-            y: 392
-            width: 96
-            height: 60
-            styles: st_btn
-            pressed:
-              bg_color: ${c_press}
-            on_click:
-              - lambda: id(cl_sp) = std::max((float) ${cfg_climate_min}, id(cl_sp) - (float) (${cfg_climate_step}));
-              - script.execute: cl_nudge
-            widgets:
-              - label:
-                  align: CENTER
-                  text: "\U000F0374"
-                  text_font: mdi_26
-                  text_color: ${c_text}
-        - button:
-            x: 202
-            y: 392
-            width: 96
-            height: 60
-            styles: st_btn
-            pressed:
-              bg_color: ${c_press}
-            on_click:
-              - lambda: id(cl_sp) = std::min((float) ${cfg_climate_max}, id(cl_sp) + (float) (${cfg_climate_step}));
-              - script.execute: cl_nudge
-            widgets:
-              - label:
-                  align: CENTER
-                  text: "\U000F0415"
-                  text_font: mdi_26
-                  text_color: ${c_text}
-        # ---- mode (off / heat / cool) and fan (tap: low <-> high), icons as on the 7"
+        # ---- mode keys, left edge
         - button:
             id: cl_off
-            x: 420
-            y: 150
-            width: 80
-            height: 72
+            x: 16
+            y: 72
+            width: 68
+            height: 68
             styles: st_key
             scrollable: false
+            text_color: ${c_dim}
             pressed:
               bg_color: ${c_press}
             checked:
-              bg_color: ${c_lit}
-              border_color: ${c_lit_line}
-              text_color: ${c_gold}
+              text_color: ${c_text}
             on_click:
               - homeassistant.action:
                   action: climate.set_hvac_mode
@@ -130,45 +47,18 @@ lvgl:
                   text: "\U000F0425"
                   text_font: mdi_36
         - button:
-            id: cl_heat
-            x: 512
-            y: 150
-            width: 80
-            height: 72
-            styles: st_key
-            scrollable: false
-            pressed:
-              bg_color: ${c_press}
-            checked:
-              bg_color: ${c_lit}
-              border_color: ${c_lit_line}
-              text_color: ${c_gold}
-            on_click:
-              - homeassistant.action:
-                  action: climate.set_hvac_mode
-                  data:
-                    entity_id: ${ent_climate}
-                    hvac_mode: heat
-            widgets:
-              - label:
-                  id: cl_heat_ico
-                  align: CENTER
-                  text: "\U000F0238"
-                  text_font: mdi_36
-        - button:
             id: cl_cool
-            x: 604
-            y: 150
-            width: 80
-            height: 72
+            x: 16
+            y: 152
+            width: 68
+            height: 68
             styles: st_key
             scrollable: false
+            text_color: ${c_dim}
             pressed:
               bg_color: ${c_press}
             checked:
-              bg_color: ${c_lit}
-              border_color: ${c_lit_line}
-              text_color: ${c_gold}
+              text_color: ${c_text}
             on_click:
               - homeassistant.action:
                   action: climate.set_hvac_mode
@@ -182,19 +72,42 @@ lvgl:
                   text: "\U000F0717"
                   text_font: mdi_36
         - button:
-            id: cl_fan
-            x: 696
-            y: 150
-            width: 80
-            height: 72
+            id: cl_heat
+            x: 16
+            y: 232
+            width: 68
+            height: 68
             styles: st_key
             scrollable: false
+            text_color: ${c_dim}
             pressed:
               bg_color: ${c_press}
             checked:
-              bg_color: ${c_lit}
-              border_color: ${c_lit_line}
-              text_color: ${c_gold}
+              text_color: ${c_text}
+            on_click:
+              - homeassistant.action:
+                  action: climate.set_hvac_mode
+                  data:
+                    entity_id: ${ent_climate}
+                    hvac_mode: heat
+            widgets:
+              - label:
+                  id: cl_heat_ico
+                  align: CENTER
+                  text: "\U000F0238"
+                  text_font: mdi_36
+        # ---- fan key, bottom-left (tap: low <-> high)
+        - button:
+            id: cl_fan
+            x: 16
+            y: 396
+            width: 68
+            height: 68
+            styles: st_key
+            scrollable: false
+            text_color: ${c_soft}
+            pressed:
+              bg_color: ${c_press}
             on_click:
               - homeassistant.action:
                   action: switch.toggle
@@ -206,26 +119,117 @@ lvgl:
                   align: CENTER
                   text: "\U000F1472"
                   text_font: mdi_36
+        # ---- set-point dial, centred, open at the bottom for -/+
+        - arc:
+            id: cl_arc
+            x: 240
+            y: 66
+            width: 320
+            height: 320
+            min_value: ${((cfg_climate_min | float) * 2) | int}
+            max_value: ${((cfg_climate_max | float) * 2) | int}
+            value: 144
+            start_angle: 135
+            end_angle: 45
+            adjustable: true
+            arc_color: ${c_key}
+            arc_width: 18
+            arc_rounded: true
+            indicator:
+              arc_color: ${c_cool}
+              arc_width: 18
+              arc_rounded: true
+            knob:
+              bg_color: ${c_knob}
+              pad_all: 4
+            on_value:
+              - lambda: |-
+                  id(cl_sp) = x / 2.0f;
+                  char b[12];
+                  snprintf(b, sizeof(b), "%.1f\xC2\xB0", id(cl_sp));
+                  lv_label_set_text(id(cl_sp_lbl), b);
+            on_release:
+              - script.execute: cl_send
         - label:
-            id: cl_status
-            x: 420
-            y: 236
-            width: 356
+            id: cl_action
+            x: 240
+            y: 150
+            width: 320
             text_align: CENTER
             text: ''
             text_font: f_18
             text_color: ${c_soft}
-        # ---- readings, bottom right
+        - label:
+            id: cl_sp_lbl
+            x: 240
+            y: 190
+            width: 320
+            text_align: CENTER
+            text: '--'
+            text_font: f_64
+            text_color: ${c_text}
+        - label:
+            id: cl_inside
+            x: 240
+            y: 268
+            width: 320
+            text_align: CENTER
+            text: Inside --
+            text_font: f_16
+            text_color: ${c_soft}
+        - button:
+            x: 320
+            y: 322
+            width: 64
+            height: 64
+            styles: st_plain
+            radius: 32
+            border_width: 2
+            border_color: ${c_key_line}
+            pressed:
+              bg_color: ${c_press}
+              bg_opa: COVER
+            on_click:
+              - lambda: id(cl_sp) = std::max((float) ${cfg_climate_min}, id(cl_sp) - (float) (${cfg_climate_step}));
+              - script.execute: cl_nudge
+            widgets:
+              - label:
+                  align: CENTER
+                  text: "\U000F0374"
+                  text_font: mdi_36
+                  text_color: ${c_soft}
+        - button:
+            x: 416
+            y: 322
+            width: 64
+            height: 64
+            styles: st_plain
+            radius: 32
+            border_width: 2
+            border_color: ${c_key_line}
+            pressed:
+              bg_color: ${c_press}
+              bg_opa: COVER
+            on_click:
+              - lambda: id(cl_sp) = std::min((float) ${cfg_climate_max}, id(cl_sp) + (float) (${cfg_climate_step}));
+              - script.execute: cl_nudge
+            widgets:
+              - label:
+                  align: CENTER
+                  text: "\U000F0415"
+                  text_font: mdi_36
+                  text_color: ${c_soft}
+        # ---- readings, bottom-right
         - label:
             id: cl_read
-            x: 380
-            y: 376
-            width: 396
+            x: 564
+            y: 340
+            width: 220
             text_align: RIGHT
             text: ''
             text_font: f_18
             text_color: ${c_soft}
-            text_line_space: 6
+            text_line_space: 4
 
 script:
   # +/- moved the set point: show it now, send it once tapping stops
@@ -258,9 +262,10 @@ script:
           }
           uint32_t col = m == "cool" ? ${c_cool} : m == "heat" ? ${c_heat} : ${c_dim};
           lv_obj_set_style_arc_color(id(cl_arc), lv_color_hex(col), LV_PART_INDICATOR);
-          std::string mn = m == "cool" ? "Cool" : m == "heat" ? "Heat" : m == "off" ? "Off" : "--";
-          std::string st = mn + "  \xC2\xB7  Fan " + (id(cl_fan_s).state == "on" ? "high" : "low");
-          lv_label_set_text(id(cl_status), st.c_str());
+          std::string a = id(cl_action_s).state;
+          if (a.empty() || a == "unknown" || a == "unavailable" || a == "None") a = m;
+          if (!a.empty()) a[0] = toupper(a[0]);
+          lv_label_set_text(id(cl_action), a.c_str());
           char b[24];
           float t = id(cl_cur).state;
           if (std::isnan(t)) lv_label_set_text(id(cl_inside), "Inside --");
@@ -280,9 +285,9 @@ script:
           std::string d = id(cl_dehum).state;
           if (d.empty() || d == "unknown" || d == "unavailable") d = "--";
           std::string s = "Outdoor " + num(id(cl_out).state, "%.1f\xC2\xB0") +
-                          "  \xC2\xB7  Supply " + num(id(cl_sup).state, "%.1f\xC2\xB0") +
+                          "\nSupply " + num(id(cl_sup).state, "%.1f\xC2\xB0") +
                           "\nCurrent " + num(id(cl_amps).state, "%.1f A") +
-                          "  \xC2\xB7  Dehumidifier " + d;
+                          "\nDehumidifier " + d;
           lv_label_set_text(id(cl_read), s.c_str());
 
 text_sensor:
@@ -300,6 +305,14 @@ text_sensor:
     on_value:
       then:
         - lambda: 'lv_label_set_text(id(cl_fan_ico), x == "on" ? "\U000F1474" : "\U000F1472");'
+        - script.execute: cl_render
+  - platform: homeassistant
+    id: cl_action_s
+    entity_id: ${ent_climate}
+    attribute: hvac_action
+    internal: true
+    on_value:
+      then:
         - script.execute: cl_render
   - platform: homeassistant
     id: cl_dehum

@@ -251,7 +251,7 @@ lvgl:
                     - label:
                         text: Restart
                         text_font: f_16
-                        text_color: ${c_text}
+                        text_color: ${c_soft}
 
 script:
   - id: settings_refresh

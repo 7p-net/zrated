@@ -64,4 +64,4 @@ lvgl:
                     - label:
                         text: All off
                         text_font: f_16
-                        text_color: ${c_text}
+                        text_color: ${c_soft}

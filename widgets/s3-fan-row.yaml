@@ -1,7 +1,7 @@
 # =============================================================================
 #  widgets/s3-fan-row.yaml  -  one ceiling fan in the Ceiling fans card
 #  Same layout as a shade row: name and state on the left, a segmented
-#  off / low / medium / high (icons) on the right. Low 33 %, Med 66 %, High 100 %.
+#  off / low / medium / high (icons) on the right; the chosen speed is white. Low 33 %, Med 66 %, High 100 %.
 #  vars: n (0..3, row), entity (fan), name
 # =============================================================================
 
@@ -17,14 +17,14 @@ lvgl:
                   y: ${50 + n * 96}
                   text: ${name}
                   text_font: f_18
-                  text_color: ${c_text}
+                  text_color: ${c_soft}
               - label:
                   id: fn_${n}_st
                   x: 18
                   y: ${76 + n * 96}
                   text: '--'
-                  text_font: f_14
-                  text_color: ${c_dim}
+                  text_font: f_16
+                  text_color: ${c_text}
               - obj:
                   x: 170
                   y: ${44 + n * 96}
@@ -54,10 +54,8 @@ lvgl:
                           bg_color: ${c_press}
                           bg_opa: COVER
                         checked:
-                          bg_color: ${c_lit}
-                          bg_opa: COVER
-                          text_color: ${c_gold}
-                        text_color: ${c_text}
+                          text_color: ${c_text}
+                        text_color: ${c_dim}
                         on_click:
                           - homeassistant.action:
                               action: fan.turn_off
@@ -80,10 +78,8 @@ lvgl:
                           bg_color: ${c_press}
                           bg_opa: COVER
                         checked:
-                          bg_color: ${c_lit}
-                          bg_opa: COVER
-                          text_color: ${c_gold}
-                        text_color: ${c_text}
+                          text_color: ${c_text}
+                        text_color: ${c_dim}
                         on_click:
                           - homeassistant.action:
                               action: fan.set_percentage
@@ -107,10 +103,8 @@ lvgl:
                           bg_color: ${c_press}
                           bg_opa: COVER
                         checked:
-                          bg_color: ${c_lit}
-                          bg_opa: COVER
-                          text_color: ${c_gold}
-                        text_color: ${c_text}
+                          text_color: ${c_text}
+                        text_color: ${c_dim}
                         on_click:
                           - homeassistant.action:
                               action: fan.set_percentage
@@ -134,10 +128,8 @@ lvgl:
                           bg_color: ${c_press}
                           bg_opa: COVER
                         checked:
-                          bg_color: ${c_lit}
-                          bg_opa: COVER
-                          text_color: ${c_gold}
-                        text_color: ${c_text}
+                          text_color: ${c_text}
+                        text_color: ${c_dim}
                         on_click:
                           - homeassistant.action:
                               action: fan.set_percentage
@@ -164,7 +156,6 @@ script:
           }
           static const char *names[] = {"Off", "Low", "Medium", "High"};
           lv_label_set_text(id(fn_${n}_st), id(fn_${n}_s).state.empty() || id(fn_${n}_s).state == "unavailable" ? "--" : names[lvl]);
-          lv_obj_set_style_text_color(id(fn_${n}_st), lv_color_hex(on ? ${c_gold_sub} : ${c_dim}), 0);
 
 text_sensor:
   - platform: homeassistant

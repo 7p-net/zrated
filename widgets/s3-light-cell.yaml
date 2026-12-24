@@ -1,6 +1,6 @@
 # =============================================================================
 #  widgets/s3-light-cell.yaml  -  one light in a Lights card row
-#  Icon and name only: lit (amber) means on. Tap toggles; hold opens the
+#  Icon and name only: a gold icon means on (no fill: that marks room buttons). Tap toggles; hold opens the
 #  brightness panel (s3-popups.yaml), which shows the level.
 #  vars: room (row it sits in), n (1..3), entity, name, icon (mdi_26),
 #        title (brightness panel heading)
@@ -24,9 +24,6 @@ lvgl:
                         scrollable: false
                         pressed:
                           bg_color: ${c_press}
-                        checked:
-                          bg_color: ${c_lit}
-                          border_color: ${c_lit_line}
                         on_short_click:
                           - homeassistant.action:
                               action: light.toggle
@@ -66,7 +63,7 @@ script:
           lv_obj_t *c = id(lc_${room}_${n});
           if (on) lv_obj_add_state(c, LV_STATE_CHECKED); else lv_obj_remove_state(c, LV_STATE_CHECKED);
           lv_obj_set_style_text_color(id(lc_${room}_${n}_ico), lv_color_hex(on ? ${c_gold} : ${c_soft}), 0);
-          lv_obj_set_style_text_color(id(lc_${room}_${n}_nm), lv_color_hex(on ? ${c_gold_hi} : ${c_soft}), 0);
+          lv_obj_set_style_text_color(id(lc_${room}_${n}_nm), lv_color_hex(${c_soft}), 0);
       - script.execute: lg_${room}_count
 
 text_sensor:
