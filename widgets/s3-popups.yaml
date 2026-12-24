@@ -184,7 +184,7 @@ lvgl:
                 widgets:
                   - label:
                       text: "\U000F0143"
-                      text_font: mdi_36
+                      text_font: mdi_28
                   - label:
                       text: Open
                       text_font: f_18
@@ -212,7 +212,7 @@ lvgl:
                 widgets:
                   - label:
                       text: "\U000F04DB"
-                      text_font: mdi_36
+                      text_font: mdi_28
                   - label:
                       text: Stop
                       text_font: f_18
@@ -240,7 +240,7 @@ lvgl:
                 widgets:
                   - label:
                       text: "\U000F0140"
-                      text_font: mdi_36
+                      text_font: mdi_28
                   - label:
                       text: Close
                       text_font: f_18
@@ -310,7 +310,7 @@ lvgl:
                 widgets:
                   - label:
                       text: "\U000F1474"
-                      text_font: mdi_36
+                      text_font: mdi_28
                   - label:
                       text: High
                       text_font: f_18
@@ -344,7 +344,7 @@ lvgl:
                 widgets:
                   - label:
                       text: "\U000F1473"
-                      text_font: mdi_36
+                      text_font: mdi_28
                   - label:
                       text: Medium
                       text_font: f_18
@@ -378,7 +378,7 @@ lvgl:
                 widgets:
                   - label:
                       text: "\U000F1472"
-                      text_font: mdi_36
+                      text_font: mdi_28
                   - label:
                       text: Low
                       text_font: f_18
@@ -411,7 +411,7 @@ lvgl:
                 widgets:
                   - label:
                       text: "\U000F081D"
-                      text_font: mdi_36
+                      text_font: mdi_28
                   - label:
                       text: 'Off'
                       text_font: f_18

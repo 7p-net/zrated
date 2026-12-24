@@ -47,7 +47,7 @@ lvgl:
                   id: cl_off_ico
                   align: CENTER
                   text: "\U000F0425"
-                  text_font: mdi_36
+                  text_font: mdi_28
         - button:
             id: cl_cool
             x: 16
@@ -74,7 +74,7 @@ lvgl:
                   id: cl_cool_ico
                   align: CENTER
                   text: "\U000F0717"
-                  text_font: mdi_36
+                  text_font: mdi_28
         - button:
             id: cl_heat
             x: 16
@@ -101,7 +101,7 @@ lvgl:
                   id: cl_heat_ico
                   align: CENTER
                   text: "\U000F0238"
-                  text_font: mdi_36
+                  text_font: mdi_28
         # ---- fan key, last in the column (tap: low <-> high)
         - button:
             id: cl_fan
@@ -124,7 +124,7 @@ lvgl:
                   id: cl_fan_ico
                   align: CENTER
                   text: "\U000F1472"
-                  text_font: mdi_36
+                  text_font: mdi_28
         # ---- set-point dial in the centre; -/+ in its gap
         - arc:
             id: cl_arc

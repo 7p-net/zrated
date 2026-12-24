@@ -32,17 +32,6 @@ script:
       - script.execute:
           id: qk_${slot}_paint
           lit: !lambda 'return id(qk_${slot}_s).state == "open" || id(qk_${slot}_s).state == "opening";'
-          txt: !lambda |-
-            std::string s = id(qk_${slot}_s).state;
-            float p = id(qk_${slot}_p).state;
-            if (s == "open" && !std::isnan(p) && p > 0 && p < 100) {
-              char t[32];
-              snprintf(t, sizeof(t), "Open \xC2\xB7 %d%%", (int) p);
-              return std::string(t);
-            }
-            if (s.empty() || s == "unknown" || s == "unavailable") return std::string("--");
-            s[0] = toupper(s[0]);
-            return s;
 
 text_sensor:
   - platform: homeassistant

@@ -1,7 +1,7 @@
 # =============================================================================
 #  widgets/s3-tab-page.yaml  -  one tab: its button in the top bar and its page
 #  vars: tab (short name), idx (position in the tab bar, 0 = Home), page (id),
-#  label, icon (MDI glyph in the mdi_26 font). Tabs share the bar's width. Include in tab order, left to right.
+#  label, icon (MDI glyph in the mdi_20 font, as on the 7"). Tabs share the bar's width. Include in tab order, left to right.
 #  Settings is not a tab: it opens from the gear (widgets/s3-tab-settings.yaml).
 # =============================================================================
 
@@ -38,10 +38,10 @@ lvgl:
                       widgets:
                         - label:
                             text: "${icon}"
-                            text_font: mdi_26
+                            text_font: mdi_20
                         - label:
                             text: ${label}
-                            text_font: f_18
+                            text_font: f_16
   pages:
     - id: ${page}
       bg_color: ${c_bg}

@@ -77,6 +77,8 @@ A panel without a speaker leaves out `common/speaker.yaml`. The 4.3" panels have
 ## Rules that keep it working
 
 - **Colour use on the 4.3" panels** (`s3`): names, titles and idle icons are gray (`c_soft`, `c_dim`); entity values (state, level, readings) and the chosen option in a set (mode, fan speed, station) are white (`c_text`); something that is on, open or playing shows a gold icon (`c_gold`), with no fill. The one fill for state is a light that is on: a faint gold fill (20 %) with gold icon and name, as on the 7"; room buttons show only a gold icon. Song title, artist and album are gold, as on the 7".
+- **No state text on buttons**: a button shows its icon and name only; the icon colour is the state. Values (readings, levels) appear only where there is room for them, outside buttons.
+- **Icon sizes no larger than the 7"**: tabs 20 px, lights / rows / settings 22, keys and quick buttons 28.
 - **Same behaviour as the 7"**: tap toggles, hold opens the panel for more (a light or room: brightness; a fan light: fan speed; a quick shade: open / stop / close). Toggles use `on_short_click`, so a hold never also toggles. Icons match the 7" where the control is the same (volume down / up); the climate dial keeps - / +.
 - New MDI icons must be added to the glyph list of the matching `mdi_*` font in the platform file, or they draw blank.
 - Panels need ESPHome 2026.11 or newer. In lambdas show and hide with `lv_obj_set_hidden(obj, bool)` (LVGL 9.6 deprecates the flag functions).

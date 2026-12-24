@@ -66,7 +66,7 @@ lvgl:
                           - label:
                               align: CENTER
                               text: "\U000F081D"
-                              text_font: mdi_26
+                              text_font: mdi_22
                     - button:
                         id: fn_${n}_1
                         width: 49
@@ -92,7 +92,7 @@ lvgl:
                           - label:
                               align: CENTER
                               text: "\U000F1472"
-                              text_font: mdi_26
+                              text_font: mdi_22
                     - button:
                         id: fn_${n}_2
                         width: 49
@@ -118,7 +118,7 @@ lvgl:
                           - label:
                               align: CENTER
                               text: "\U000F1473"
-                              text_font: mdi_26
+                              text_font: mdi_22
                     - button:
                         id: fn_${n}_3
                         width: 49
@@ -144,7 +144,7 @@ lvgl:
                           - label:
                               align: CENTER
                               text: "\U000F1474"
-                              text_font: mdi_26
+                              text_font: mdi_22
 
 script:
   - id: fn_${n}_update

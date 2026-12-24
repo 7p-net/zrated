@@ -59,7 +59,7 @@ lvgl:
                           - label:
                               align: CENTER
                               text: "\U000F0143"
-                              text_font: mdi_26
+                              text_font: mdi_22
                               text_color: ${c_soft}
                     - button:
                         width: 66
@@ -80,7 +80,7 @@ lvgl:
                           - label:
                               align: CENTER
                               text: "\U000F04DB"
-                              text_font: mdi_26
+                              text_font: mdi_22
                               text_color: ${c_soft}
                     - button:
                         width: 66
@@ -98,7 +98,7 @@ lvgl:
                           - label:
                               align: CENTER
                               text: "\U000F0140"
-                              text_font: mdi_26
+                              text_font: mdi_22
                               text_color: ${c_soft}
 
 script:

@@ -29,12 +29,12 @@ lvgl:
                         x: 14
                         align: LEFT_MID
                         text: "${icon}"
-                        text_font: mdi_36
+                        text_font: mdi_28
                         text_color: ${c_soft}
                     - label:
-                        x: 62
+                        x: 54
                         align: LEFT_MID
-                        width: ${cfg_qk_w - 70}
+                        width: ${cfg_qk_w - 62}
                         long_mode: WRAP
                         text: ${name}
                         text_font: f_20

@@ -2,7 +2,7 @@
 #  widgets/s3-quick-action.yaml  -  Home quick button: one tap runs an action
 #  For a scene, script or anything else without an on/off state worth showing.
 #  vars: slot (0..3), action (e.g. scene.turn_on, script.turn_on,
-#        switch.toggle), entity, name, icon, sub (the second line, e.g. Scene)
+#        switch.toggle), entity, name, icon
 # =============================================================================
 
 packages:
@@ -27,4 +27,3 @@ esphome:
         - script.execute:
             id: qk_${slot}_paint
             lit: false
-            txt: ${sub}

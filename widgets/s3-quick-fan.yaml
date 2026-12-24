@@ -36,11 +36,6 @@ script:
       - script.execute:
           id: qk_${slot}_paint
           lit: !lambda 'return id(qk_${slot}_s).state == "on";'
-          txt: !lambda |-
-            if (id(qk_${slot}_s).state != "on") return std::string("Off");
-            float p = id(qk_${slot}_p).state;
-            if (std::isnan(p)) return std::string("On");
-            return std::string(p <= 34 ? "Low" : p <= 67 ? "Medium" : "High");
 
 text_sensor:
   - platform: homeassistant

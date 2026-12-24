@@ -29,8 +29,3 @@ text_sensor:
         - script.execute:
             id: qk_${slot}_paint
             lit: !lambda 'return x == "playing";'
-            txt: !lambda |-
-              if (x == "playing") return std::string("Playing");
-              if (x == "paused") return std::string("Paused");
-              if (x == "unavailable" || x == "unknown" || x.empty()) return std::string("--");
-              return std::string("Stopped");

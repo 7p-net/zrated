@@ -4,7 +4,7 @@
 #  which add what the button does. Slots 0-3 fill a 2x2 block right of the
 #  clock; size and position come from cfg_qk_* (platform/s3-core.yaml).
 #  vars: slot (0..3), name, icon (MDI glyph in mdi_26)
-#  Ids: qk_<slot> (button), qk_<slot>_ico, qk_<slot>_st (state text)
+#  Ids: qk_<slot> (button), qk_<slot>_ico. No state text: the icon turns gold.
 # =============================================================================
 
 lvgl:
@@ -30,35 +30,24 @@ lvgl:
                   x: 14
                   align: LEFT_MID
                   text: "${icon}"
-                  text_font: mdi_36
+                  text_font: mdi_28
                   text_color: ${c_soft}
               - label:
-                  x: 62
-                  y: ${(cfg_qk_h // 2) - 26}
-                  width: ${cfg_qk_w - 70}
+                  x: 54
+                  align: LEFT_MID
+                  width: ${cfg_qk_w - 62}
                   long_mode: DOT
                   text: ${name}
                   text_font: f_20
                   text_color: ${c_soft}
-              - label:
-                  id: qk_${slot}_st
-                  x: 62
-                  y: ${(cfg_qk_h // 2) + 2}
-                  width: ${cfg_qk_w - 70}
-                  long_mode: DOT
-                  text: '--'
-                  text_font: f_16
-                  text_color: ${c_text}
 
 script:
-  # active (on / open / playing): gold icon; the state text is the value (white)
+  # active (on / open / playing): gold icon; no state text (the colour says it)
   - id: qk_${slot}_paint
     parameters:
       lit: bool
-      txt: std::string
     then:
       - lambda: |-
           lv_obj_t *b = id(qk_${slot});
           if (lit) lv_obj_add_state(b, LV_STATE_CHECKED); else lv_obj_remove_state(b, LV_STATE_CHECKED);
           lv_obj_set_style_text_color(id(qk_${slot}_ico), lv_color_hex(lit ? ${c_gold} : ${c_soft}), 0);
-          lv_label_set_text(id(qk_${slot}_st), txt.c_str());
