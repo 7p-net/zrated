@@ -7,6 +7,7 @@ substitutions:
   device_name: zrated-office-10
   friendly_name: zrated-office-10
   # HA builds this from the friendly name; confirm it after the first connect
+  cfg_amp_always_on: "true"     # this board played sound with the amps always on
   ent_self_media_player: media_player.zrated_office_10_speaker
 
 packages:

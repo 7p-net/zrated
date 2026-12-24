@@ -6,6 +6,7 @@
 #  Chime file: substitution chime_file (core default).
 # =============================================================================
 substitutions:
+  cfg_amp_always_on: "false"    # "true" keeps the amps on (zrated-office-10); "false" = on only while playing
   amp_inverted: "true"
   amp_poll_interval: "50ms"     # how fast the amps follow the speaker
   audio_sample_rate: "48000"
@@ -28,9 +29,9 @@ interval:
   - interval: ${amp_poll_interval}
     then:
       - lambda: |-
-          const bool playing = id(spk_hw).is_running();
-          if (playing != id(amp_enable).state) {
-            if (playing) id(amp_enable).turn_on();
+          const bool want = ${cfg_amp_always_on} || id(spk_hw).is_running();
+          if (want != id(amp_enable).state) {
+            if (want) id(amp_enable).turn_on();
             else id(amp_enable).turn_off();
           }
 

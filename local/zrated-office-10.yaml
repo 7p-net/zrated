@@ -13,7 +13,7 @@ substitutions:
   #  V2.0 : uncomment, and switch the audio file in devices/zrated-office-10.yaml
   #         to hw/p4-audio-v2.yaml
   # p4_engineering_sample: "false"
-  cfg_ha_url: http://homeassistant.local:8123   # HA as the panel reaches it (IP, not .local)
+  cfg_ha_url: http://CHANGE-ME:8123   # REQUIRED: HA as the panel reaches it, by IP or DNS name (not .local)
 
 packages:
   zrated:
