@@ -3,7 +3,7 @@
 #  Paste this over the panel's YAML in ESPHome (zrated-office-7.yaml).
 #  Everything else comes from github.com/7p-net/zrated; only secrets and
 #  the Home Assistant address live here.
-#  secrets.yaml needs: wifi_ssid, wifi_password, api_key, ap_password
+#  secrets.yaml needs: wifi_ssid, wifi_password, api_key
 #  Keep logo.bmp and blank_album.bmp in /config/esphome/custom/.
 # =============================================================================
 
@@ -20,16 +20,11 @@ packages:
     url: https://github.com/7p-net/zrated
     ref: main
     files: [devices/zrated-office-7.yaml]
-    refresh: 300s        # 0s while testing a fresh push
+    refresh: 300s        # "always" while testing a fresh push
 
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
-  ap:
-    ssid: ${device_name}
-    password: !secret ap_password
-
-captive_portal:
 
 api:
   encryption:
