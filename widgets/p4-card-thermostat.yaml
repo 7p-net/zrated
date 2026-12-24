@@ -97,7 +97,7 @@ lvgl:
                   styles: st_icon
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   on_click:
                     - lambda: float t = id(th_target); if (std::isnan(t)) return; t += ${cfg_climate_step}; if (t > ${cfg_climate_max}) t = ${cfg_climate_max}; if (t < ${cfg_climate_min}) t = ${cfg_climate_min}; id(th_target) = t;
@@ -130,7 +130,7 @@ lvgl:
                   styles: st_icon
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   on_click:
                     - lambda: float t = id(th_target); if (std::isnan(t)) return; t += -${cfg_climate_step}; if (t > ${cfg_climate_max}) t = ${cfg_climate_max}; if (t < ${cfg_climate_min}) t = ${cfg_climate_min}; id(th_target) = t;
@@ -162,7 +162,7 @@ lvgl:
                     bg_opa: 0%
                     border_width: 0
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   on_click:
                     - homeassistant.action:
@@ -189,7 +189,7 @@ lvgl:
                     bg_opa: 0%
                     border_width: 0
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   on_click:
                     - homeassistant.action:
@@ -216,7 +216,7 @@ lvgl:
                     bg_opa: 0%
                     border_width: 0
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   on_click:
                     - homeassistant.action:
@@ -237,7 +237,7 @@ lvgl:
                   styles: st_icon
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   on_click:
                     - homeassistant.action:

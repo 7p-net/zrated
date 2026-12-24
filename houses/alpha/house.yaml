@@ -28,6 +28,10 @@ substitutions:
   c_cool: '0x9CCFFF'
   c_heat: '0xFF9500'
   c_warn: '0xFFB547'
+  c_press: '0x2B5573'           # pressed button: a step lighter than c_btn_top
+  c_track: '0x24485F'
+  c_knob: '0xF2F6FA'
+  c_tab_off: '0x9FB3C8'
   # ---- weather and climate (widgets/p4-card-weather, p4-card-thermostat)
   ent_weather: weather.forecast_home
   cfg_forecast_refresh: 30min

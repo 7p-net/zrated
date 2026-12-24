@@ -27,6 +27,10 @@ substitutions:
   c_bg: '0x000000'
   c_bg2: '0x000000'             # page gradient bottom colour (same as c_bg = flat)
   c_card: '0x191919'
+  c_press: '0x4A4A4A'           # button face while pressed
+  c_track: '0x333333'           # slider track
+  c_knob: '0xDDDDDD'            # slider knob
+  c_tab_off: '0xAAAAAA'         # inactive tab icon
   c_bar: '0x2C2C2C'             # top bar
   c_line: '0x2A2A2A'
   c_btn_top: '0x383838'
@@ -478,7 +482,7 @@ lvgl:
       border_width: 3
       border_color: ${c_gold}
       border_opa: 0%
-      text_color: '0xAAAAAA'
+      text_color: ${c_tab_off}
       pad_all: 0
       shadow_width: 0
       outline_width: 0

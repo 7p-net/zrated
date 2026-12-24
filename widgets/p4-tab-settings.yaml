@@ -83,7 +83,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -123,7 +123,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -155,7 +155,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -195,7 +195,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -227,7 +227,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -267,7 +267,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -299,7 +299,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -339,7 +339,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -392,7 +392,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -432,7 +432,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -464,7 +464,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -504,7 +504,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -530,7 +530,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -554,7 +554,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
@@ -612,7 +612,7 @@ lvgl:
                   styles: st_btn
                   scrollable: false
                   pressed:
-                    bg_color: '0x4A4A4A'
+                    bg_color: ${c_press}
                     bg_opa: COVER
                   checked:
                     bg_color: ${c_btn_top}
