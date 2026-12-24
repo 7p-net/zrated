@@ -21,12 +21,14 @@ lvgl:
                         width: 76
                         height: 88
                         styles: st_key
+                        bg_opa: 0%              # flat, no outline (as on the 7")
+                        border_width: 0
                         scrollable: false
                         pressed:
                           bg_color: ${c_press}
-                        checked:                # keep the face: only the icon turns gold
-                          bg_color: ${c_key}
-                          border_color: ${c_key_line}
+                          bg_opa: COVER
+                        checked:                # only the icon turns gold
+                          bg_opa: 0%
                         on_short_click:
                           - homeassistant.action:
                               action: light.toggle

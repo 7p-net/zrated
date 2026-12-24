@@ -13,6 +13,16 @@ lvgl:
         - obj:
             id: !extend lights_card
             widgets:
+              - obj:                    # rule between room rows
+                  x: ${20 + col * 396}
+                  y: ${21 + row * 96}
+                  width: 360
+                  height: 1
+                  styles: st_plain
+                  bg_color: ${c_line}
+                  bg_opa: COVER
+                  clickable: false
+                  hidden: ${row == 0}
               - obj:
                   id: lr_${room}
                   x: ${19 + col * 396}
@@ -33,12 +43,15 @@ lvgl:
                         width: 104
                         height: 88
                         styles: st_key
+                        bg_opa: 0%              # flat at rest; amber fill when any light is on
+                        border_width: 0
                         scrollable: false
                         pressed:
                           bg_color: ${c_press}
+                          bg_opa: COVER
                         checked:
                           bg_color: ${c_lit}
-                          border_color: ${c_lit_line}
+                          bg_opa: COVER
                         on_click:
                           - homeassistant.action:
                               action: light.toggle
