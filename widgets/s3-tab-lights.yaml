@@ -45,11 +45,11 @@ lvgl:
                   bg_color: ${c_line}
                   bg_opa: COVER
                   clickable: false
-              - button:
-                  x: 596
-                  y: 330
-                  width: 180
-                  height: 56
+              - button:                 # same size and place as All fans off / Restart
+                  x: 420
+                  y: 358
+                  width: 354
+                  height: 52
                   styles: st_btn
                   pressed:
                     bg_color: ${c_press}

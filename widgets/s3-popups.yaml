@@ -30,9 +30,9 @@ lvgl:
       - obj:
           id: dim_panel
           x: 556
-          y: 60
+          y: 66
           width: 236
-          height: 412
+          height: 406
           styles: st_card
           bg_opa: COVER
           bg_color: ${c_bg}
@@ -127,9 +127,9 @@ lvgl:
       - obj:
           id: cov_panel
           x: 556
-          y: 60
+          y: 66
           width: 236
-          height: 412
+          height: 406
           styles: st_card
           bg_opa: COVER
           bg_color: ${c_bg}
@@ -247,9 +247,9 @@ lvgl:
       - obj:
           id: fan_panel
           x: 556
-          y: 60
+          y: 66
           width: 236
-          height: 412
+          height: 406
           styles: st_card
           bg_opa: COVER
           bg_color: ${c_bg}

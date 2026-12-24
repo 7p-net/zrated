@@ -40,9 +40,19 @@ lvgl:
                         action: cover.open_cover
                         data:
                           entity_id: ${ent_covers_all}
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_main: CENTER
+                    flex_align_cross: CENTER
+                    flex_align_track: CENTER
+                    pad_column: 8
                   widgets:
                     - label:
-                        align: CENTER
+                        text: "\U000F0143"
+                        text_font: mdi_20
+                        text_color: ${c_soft}
+                    - label:
                         text: Open all
                         text_font: f_16
                         text_color: ${c_soft}
@@ -59,9 +69,19 @@ lvgl:
                         action: cover.close_cover
                         data:
                           entity_id: ${ent_covers_all}
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_main: CENTER
+                    flex_align_cross: CENTER
+                    flex_align_track: CENTER
+                    pad_column: 8
                   widgets:
                     - label:
-                        align: CENTER
+                        text: "\U000F0140"
+                        text_font: mdi_20
+                        text_color: ${c_soft}
+                    - label:
                         text: Close all
                         text_font: f_16
                         text_color: ${c_soft}
@@ -93,9 +113,19 @@ lvgl:
                         action: fan.turn_off
                         data:
                           entity_id: ${ent_fans_all}
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_main: CENTER
+                    flex_align_cross: CENTER
+                    flex_align_track: CENTER
+                    pad_column: 8
                   widgets:
                     - label:
-                        align: CENTER
+                        text: "\U000F081D"
+                        text_font: mdi_20
+                        text_color: ${c_soft}
+                    - label:
                         text: All fans off
                         text_font: f_16
                         text_color: ${c_soft}

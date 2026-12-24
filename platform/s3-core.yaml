@@ -328,7 +328,7 @@ lvgl:
       bg_opa: COVER
       border_color: ${c_key_line}
       border_width: 1
-      radius: 10
+      radius: 12
       text_color: ${c_text}
       pad_all: 0
       shadow_width: 0

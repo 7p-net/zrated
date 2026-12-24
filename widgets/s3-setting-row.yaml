@@ -1,6 +1,6 @@
 # =============================================================================
 #  widgets/s3-setting-row.yaml  -  one row in the Settings > Display card:
-#  name on the left, then - value + together on the right
+#  name on the left, then - value + as one grouped control on the right
 #  vars: n (row 0..4), number (id of a template number), name,
 #        unit ('%' or 'min'; 0 min shows as Never)
 # =============================================================================
@@ -18,53 +18,80 @@ lvgl:
                   text: ${name}
                   text_font: f_16
                   text_color: ${c_dim}
-              - button:
-                  x: 204
+              - obj:                    # - value + as one group (same style as the media volume)
+                  x: 190
                   y: ${50 + n * 66}
-                  width: 52
+                  width: 180
                   height: 52
-                  styles: st_btn
-                  pressed:
-                    bg_color: ${c_press}
-                  on_click:
-                    - number.decrement:
-                        id: ${number}
-                        cycle: false
-                    - script.execute: settings_refresh
+                  styles: st_plain
+                  bg_color: ${c_key}
+                  bg_opa: COVER
+                  border_color: ${c_key_line}
+                  border_width: 1
+                  radius: 12
+                  clip_corner: true
+                  scrollable: false
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_cross: CENTER
+                    flex_align_track: CENTER
+                    pad_column: 0
                   widgets:
-                    - label:
-                        align: CENTER
-                        text: "\U000F0374"
-                        text_font: mdi_22
-                        text_color: ${c_soft}
-              - label:
-                  id: set_${n}_val
-                  x: 256
-                  y: ${65 + n * 66}
-                  width: 60
-                  text_align: CENTER
-                  text: '--'
-                  text_font: f_18
-                  text_color: ${c_text}
-              - button:
-                  x: 316
-                  y: ${50 + n * 66}
-                  width: 52
-                  height: 52
-                  styles: st_btn
-                  pressed:
-                    bg_color: ${c_press}
-                  on_click:
-                    - number.increment:
-                        id: ${number}
-                        cycle: false
-                    - script.execute: settings_refresh
-                  widgets:
-                    - label:
-                        align: CENTER
-                        text: "\U000F0415"
-                        text_font: mdi_22
-                        text_color: ${c_soft}
+                    - button:
+                        width: 52
+                        height: 50
+                        styles: st_plain
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        on_click:
+                          - number.decrement:
+                              id: ${number}
+                              cycle: false
+                          - script.execute: settings_refresh
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F0374"
+                              text_font: mdi_22
+                              text_color: ${c_soft}
+                    - obj:
+                        width: 74
+                        height: 50
+                        styles: st_plain
+                        border_side: LEFT
+                        border_width: 1
+                        border_color: ${c_key_line}
+                        clickable: false
+                        widgets:
+                          - label:
+                              id: set_${n}_val
+                              align: CENTER
+                              text: '--'
+                              text_font: f_18
+                              text_color: ${c_text}
+                    - button:
+                        width: 52
+                        height: 50
+                        styles: st_plain
+                        border_side: LEFT
+                        border_width: 1
+                        border_color: ${c_key_line}
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        on_click:
+                          - number.increment:
+                              id: ${number}
+                              cycle: false
+                          - script.execute: settings_refresh
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F0415"
+                              text_font: mdi_22
+                              text_color: ${c_soft}
 
 script:
   - id: !extend settings_refresh
