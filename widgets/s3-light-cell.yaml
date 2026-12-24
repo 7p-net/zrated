@@ -1,6 +1,6 @@
 # =============================================================================
 #  widgets/s3-light-cell.yaml  -  one light in a Lights card row
-#  Icon and name only: a gold icon means on (no fill: that marks room buttons). Tap toggles; hold opens the
+#  Icon and name only: a gold icon means on (no fill). Tap toggles; hold opens the
 #  brightness panel (s3-popups.yaml), which shows the level.
 #  vars: room (row it sits in), n (1..3), entity, name, icon (mdi_26),
 #        title (brightness panel heading)

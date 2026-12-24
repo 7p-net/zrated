@@ -30,13 +30,13 @@ packages:
   lc_living_3: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: living, n: 3, entity: '${ent_living_3}', name: Lamp, icon: "\U000F08DD", title: Living lamp}}
   lr_dining: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: dining, name: Dining, icon: "\U000F0A70", group: '${ent_dining_group}', col: 0, row: 2}}
   lc_dining_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: dining, n: 1, entity: '${ent_dining_1}', name: Ceiling, icon: "\U000F179B", title: Dining ceiling}}
-  lc_dining_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: dining, n: 2, entity: '${ent_dining_2}', name: Fan light, icon: "\U000F1798", title: Dining fan light}}
+  lc_dining_2: !include {file: ../../widgets/s3-light-cell-fan.yaml, vars: {room: dining, n: 2, entity: '${ent_dining_2}', name: Fan light, icon: "\U000F1798", title: Dining fan, fan: '${ent_dining_fan}'}}
   lr_office: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: office, name: Office, icon: "\U000F0F48", group: '${ent_office_group}', col: 0, row: 3}}
   lc_office_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: office, n: 1, entity: '${ent_office_1}', name: Lamp, icon: "\U000F06B5", title: Office lamp}}
-  lc_office_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: office, n: 2, entity: '${ent_office_2}', name: Fan light, icon: "\U000F1798", title: Office fan light}}
+  lc_office_2: !include {file: ../../widgets/s3-light-cell-fan.yaml, vars: {room: office, n: 2, entity: '${ent_office_2}', name: Fan light, icon: "\U000F1798", title: Office fan, fan: '${ent_office_fan}'}}
   lr_bedroom: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: bedroom, name: Bedroom, icon: "\U000F02E3", group: '${ent_bedroom_group}', col: 1, row: 0}}
   lc_bedroom_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: bedroom, n: 1, entity: '${ent_bedroom_1}', name: Lamp, icon: "\U000F06B5", title: Bedroom lamp}}
-  lc_bedroom_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: bedroom, n: 2, entity: '${ent_bedroom_2}', name: Fan light, icon: "\U000F1798", title: Bedroom fan light}}
+  lc_bedroom_2: !include {file: ../../widgets/s3-light-cell-fan.yaml, vars: {room: bedroom, n: 2, entity: '${ent_bedroom_2}', name: Fan light, icon: "\U000F1798", title: Bedroom fan, fan: '${ent_bedroom_fan}'}}
   lr_bathroom: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: bathroom, name: Bath, icon: "\U000F1819", group: '${ent_bathroom_group}', col: 1, row: 1}}
   lc_bathroom_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: bathroom, n: 1, entity: '${ent_bathroom_1}', name: Vanity, icon: "\U000F179B", title: Bath vanity}}
   lc_bathroom_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: bathroom, n: 2, entity: '${ent_bathroom_2}', name: Lamp, icon: "\U000F06B5", title: Bath lamp}}

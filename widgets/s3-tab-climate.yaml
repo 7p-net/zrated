@@ -201,7 +201,7 @@ lvgl:
             widgets:
               - label:
                   align: CENTER
-                  text: "\U000F0374"
+                  text: "\U000F0140"
                   text_font: mdi_36
                   text_color: ${c_soft}
         - button:
@@ -222,7 +222,7 @@ lvgl:
             widgets:
               - label:
                   align: CENTER
-                  text: "\U000F0415"
+                  text: "\U000F0143"
                   text_font: mdi_36
                   text_color: ${c_soft}
         # ---- readings, bottom, between the dial and the keys

@@ -185,7 +185,7 @@ lvgl:
                 widgets:
                   - label:
                       align: CENTER
-                      text: "\U000F0374"
+                      text: "\U000F075E"
                       text_font: mdi_26
                       text_color: ${c_soft}
             - obj:
@@ -218,7 +218,7 @@ lvgl:
                 widgets:
                   - label:
                       align: CENTER
-                      text: "\U000F0415"
+                      text: "\U000F075D"
                       text_font: mdi_26
                       text_color: ${c_soft}
         - button:

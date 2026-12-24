@@ -1,7 +1,7 @@
 # =============================================================================
 #  widgets/s3-light-row.yaml  -  one room row of the Lights card
-#  The room button (lit when any of its lights is on, tap toggles the room
-#  group) then, after a small break, up to three lights from s3-light-cell.yaml.
+#  The room button (gold icon when any of its lights is on; tap toggles the
+#  room group, hold sets the group's brightness) then, after a small break, up to three lights from s3-light-cell.yaml.
 #  vars: room (id-safe), name, icon (mdi_26), group (light group entity),
 #        col (0 left, 1 right), row (0..3)
 # =============================================================================
@@ -43,20 +43,27 @@ lvgl:
                         width: 104
                         height: 88
                         styles: st_key
-                        bg_opa: 0%              # flat at rest; amber fill when any light is on
+                        bg_opa: 0%              # flat, like the lights; gold icon when any is on
                         border_width: 0
                         scrollable: false
                         pressed:
                           bg_color: ${c_press}
                           bg_opa: COVER
                         checked:
-                          bg_color: ${c_lit}
-                          bg_opa: COVER
-                        on_click:
+                          bg_opa: 0%
+                        on_short_click:
                           - homeassistant.action:
                               action: light.toggle
                               data:
                                 entity_id: ${group}
+                        on_long_press:
+                          - script.execute:
+                              id: open_dim
+                              entity: ${group}
+                              title: ${name}
+                              pct: !lambda |-
+                                float b = id(lg_${room}_b).state;
+                                return std::isnan(b) ? 0 : (int) roundf(b / 2.55f);
                         widgets:
                           - label:
                               id: lg_${room}_ico
@@ -94,4 +101,11 @@ script:
           lv_obj_t *g = id(lg_${room});
           if (on) lv_obj_add_state(g, LV_STATE_CHECKED); else lv_obj_remove_state(g, LV_STATE_CHECKED);
           lv_obj_set_style_text_color(id(lg_${room}_ico), lv_color_hex(on ? ${c_gold} : ${c_soft}), 0);
-          lv_obj_set_style_text_color(id(lg_${room}_nm), lv_color_hex(on ? ${c_gold_hi} : ${c_soft}), 0);
+          lv_obj_set_style_text_color(id(lg_${room}_nm), lv_color_hex(${c_soft}), 0);
+
+sensor:
+  - platform: homeassistant
+    id: lg_${room}_b
+    entity_id: ${group}
+    attribute: brightness
+    internal: true
