@@ -1,0 +1,30 @@
+# =============================================================================
+#  local/zrated-office-7.yaml  -  the ESPHome dashboard file for zrated-office-7
+#  Paste this over the panel's YAML in ESPHome (zrated-office-7.yaml).
+#  Everything else comes from github.com/zembrzycki/zrated; only secrets and
+#  the Home Assistant address live here.
+#  secrets.yaml needs: wifi_ssid, wifi_password, api_key, ota_password
+#  The boot logo is read from custom/logo.bmp next to this file.
+# =============================================================================
+
+substitutions:
+  cfg_ha_url: http://homeassistant.local:8123   # HA as the panel reaches it (album art, printer camera)
+
+packages:
+  zrated:
+    url: https://github.com/zembrzycki/zrated
+    ref: main
+    files: [devices/zrated-office-7.yaml]
+    refresh: 300s        # 0s while testing a fresh push
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password

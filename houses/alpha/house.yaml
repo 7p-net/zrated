@@ -7,7 +7,6 @@
 
 substitutions:
   # ---- connection and region
-  cfg_ha_url: http://10.0.4.82
   cfg_tz: America/New_York
   # ---- theme: deep blue to teal, orange accent
   c_bg: '0x071B33'

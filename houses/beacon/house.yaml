@@ -7,7 +7,6 @@
 
 substitutions:
   # ---- connection and region
-  cfg_ha_url: http://ha.7p.net
   cfg_tz: America/New_York
   # ---- weather and climate (widgets/p4-card-weather, p4-card-thermostat)
   ent_weather: weather.beacon

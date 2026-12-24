@@ -1,0 +1,33 @@
+# =============================================================================
+#  local/zrated-office-10.yaml  -  the ESPHome dashboard file for zrated-office-10
+#  Paste this over the panel's YAML in ESPHome and name the file
+#  zrated-office-10.yaml. Everything else comes from github.com/zembrzycki/zrated;
+#  only secrets and the Home Assistant address live here.
+#  secrets.yaml needs: wifi_ssid, wifi_password, api_key, ota_pass
+#  The boot logo is read from custom/logo.bmp next to this file.
+# =============================================================================
+
+substitutions:
+  cfg_ha_url: http://homeassistant.local:8123   # HA as the panel reaches it (IP, not .local)
+
+packages:
+  zrated:
+    url: https://github.com/zembrzycki/zrated
+    ref: main
+    files: [devices/zrated-office-10.yaml]
+    refresh: 300s        # 0s while testing a fresh push
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # First install after the rename only: reach the panel at its old name,
+  # then delete this line (see README, "Moving a panel over").
+  # use_address: <old-device-name>.local
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_pass

@@ -12,6 +12,7 @@ One repository for every Z-Rated wall panel in every house. Anything that does s
 | `widgets/` | Reusable screen pieces with their own logic: cards (weather, thermostat, lights rows and cells, list rows, HVAC), whole tabs (Media, Printer, Markets, Plants, Settings), shared data files (`*-data-*`) | placed by `vars:` (page, x, y ...), never by editing the file |
 | `houses/<house>/` | `house.yaml`: every entity id, address, time zone, theme colour. `layout-<platform>-<size>.yaml`: which tabs a panel shows and where each widget sits | placement and names only, no lambdas or scripts |
 | `devices/` | One manifest per panel: platform, hardware, the common functions it calls, its layout, its house | a list of includes |
+| `local/` | One file per panel to paste into the ESPHome dashboard: the GitHub hook, secrets, the Home Assistant address | copied, never included |
 | `sounds/` | Notification chime | |
 
 A house never copies a widget to change it. If a house needs something a widget can't do, the widget gets a new `vars:` option or a new widget file is added to `widgets/`, where every house can use it.
@@ -93,33 +94,14 @@ Until a panel shows "builds from this repo", it keeps using its old repository
 
 ## Moving a panel over
 
-The panel's YAML in the ESPHome dashboard shrinks to this. Replace
-`<device>` with the file name in `devices/` and keep the panel's existing
-`secrets.yaml` entries. `custom/logo.bmp` stays next to it, as today.
+Paste `local/<device_name>.yaml` over the panel's YAML in the ESPHome dashboard,
+set `cfg_ha_url` to that house's Home Assistant address, and keep the panel's
+existing `secrets.yaml`. `custom/logo.bmp` stays next to it, as today. The
+Home Assistant address is kept out of this repo on purpose.
 
-```yaml
-packages:
-  zrated:
-    url: https://github.com/zembrzycki/zrated
-    ref: main
-    files: [devices/<device>.yaml]
-    refresh: 300s
 
-wifi:
-  ssid: !secret wifi_ssid
-  password: !secret wifi_password
-
-api:
-  encryption:
-    key: !secret api_key
-
-ota:
-  - platform: esphome
-    password: !secret ota_password     # some secrets files call it ota_pass
-```
-
-1. Paste the block over the panel's YAML and press Install. The device name
-   in `devices/` matches the current one, so Home Assistant keeps the same
+1. Press Install. The device name
+   in `devices/` matches the current one (except a renamed panel, step 3), so Home Assistant keeps the same
    device and entities.
 2. If the build fails, paste the old file back: nothing on the panel changes
    until an install succeeds.
