@@ -38,6 +38,11 @@ api:
   encryption:
     key: !secret api_key
 
+# OTA: the panel still expects its password, so the first install uses it.
+# After that install, swap to the encrypted form (same api_key, no password):
+#   ota:
+#     - platform: esphome
+#       encryption:
 ota:
   - platform: esphome
     password: !secret ota_pass

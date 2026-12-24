@@ -48,7 +48,8 @@ logger:
 # The P4 has no radio. Wi-Fi runs through the on-board ESP32-C6.
 esp32_hosted:
   variant: esp32c6
-  active_high: true          # required from ESPHome 2026.10
+  # no active_high: newer ESPHome ignores it (removed in 2027.5); only
+  # ESPHome 2026.10 requires it, so this board needs a newer ESPHome
   reset_pin: GPIO32
   cmd_pin: GPIO19
   clk_pin: GPIO18
