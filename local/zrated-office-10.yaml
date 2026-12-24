@@ -1,7 +1,7 @@
 # =============================================================================
 #  local/zrated-office-10.yaml  -  the ESPHome dashboard file for zrated-office-10
 #  Paste this over the panel's YAML in ESPHome and name the file
-#  zrated-office-10.yaml. Everything else comes from github.com/zembrzycki/zrated;
+#  zrated-office-10.yaml. Everything else comes from github.com/7p-net/zrated;
 #  only secrets and the Home Assistant address live here.
 #  secrets.yaml needs: wifi_ssid, wifi_password, api_key, ota_pass, ap_pass
 #  Keep logo.bmp in /config/esphome/custom/.
@@ -17,7 +17,7 @@ substitutions:
 
 packages:
   zrated:
-    url: https://github.com/zembrzycki/zrated
+    url: https://github.com/7p-net/zrated
     ref: main
     files: [devices/zrated-office-10.yaml]
     refresh: 300s        # 0s while testing a fresh push

@@ -6,7 +6,7 @@
 # =============================================================================
 
 substitutions:
-  cfg_chime_file: https://raw.githubusercontent.com/zembrzycki/zrated/main/sounds/ship-preamble.mp3
+  cfg_chime_file: https://raw.githubusercontent.com/7p-net/zrated/main/sounds/ship-preamble.mp3
 
 esphome:
   on_boot:
