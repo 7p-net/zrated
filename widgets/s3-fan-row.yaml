@@ -56,6 +56,7 @@ lvgl:
                         checked:
                           bg_opa: 0%
                           text_color: ${c_text}
+                          text_opa: ${cfg_active_opa_pct}
                         text_color: ${c_dim}
                         on_click:
                           - homeassistant.action:
@@ -81,6 +82,7 @@ lvgl:
                         checked:
                           bg_opa: 0%
                           text_color: ${c_text}
+                          text_opa: ${cfg_active_opa_pct}
                         text_color: ${c_dim}
                         on_click:
                           - homeassistant.action:
@@ -107,6 +109,7 @@ lvgl:
                         checked:
                           bg_opa: 0%
                           text_color: ${c_text}
+                          text_opa: ${cfg_active_opa_pct}
                         text_color: ${c_dim}
                         on_click:
                           - homeassistant.action:
@@ -133,6 +136,7 @@ lvgl:
                         checked:
                           bg_opa: 0%
                           text_color: ${c_text}
+                          text_opa: ${cfg_active_opa_pct}
                         text_color: ${c_dim}
                         on_click:
                           - homeassistant.action:

@@ -45,7 +45,10 @@ substitutions:
   c_gold: '0xF0B43C'             # accent: active tab, lit icon, primary button
   c_gold_hi: '0xF3DDA8'          # text on a lit button
   c_gold_sub: '0xD9B66A'         # state text on a lit button
-  cfg_active_opa: '191'          # opacity of an active (gold) icon, 0-255: 191 = 75 %, takes the glare off
+  # opacity of anything showing state (gold icons, selected options, active tab,
+  # thermostat arc): takes the glare off. Keep the two equal.
+  cfg_active_opa: '191'          # 0-255 (lambdas): 191 = 75 %
+  cfg_active_opa_pct: 75%        # the same as a percentage (styles)
   c_lit: '0x2A2314'              # face of a lit button
   c_lit_line: '0x5A4518'         # border of a lit button
   c_cool: '0x6CB8FF'
@@ -283,6 +286,8 @@ script:
           bool ok = id(ha_up) && wifi::global_wifi_component->is_connected();
           lv_obj_set_style_text_color(lv_obj_get_child(id(btn_gear), 0),
               lv_color_hex(ok ? (lv_obj_has_state(id(btn_gear), LV_STATE_CHECKED) ? ${c_gold} : ${c_tab_off}) : ${c_alert}), 0);
+          lv_obj_set_style_text_opa(lv_obj_get_child(id(btn_gear), 0),
+              ok && lv_obj_has_state(id(btn_gear), LV_STATE_CHECKED) ? ${cfg_active_opa} : LV_OPA_COVER, 0);
   # highlight the tab of the page now showing (-1: Settings, the gear)
   - id: tab_highlight
     parameters:
@@ -296,6 +301,8 @@ script:
             if (on) lv_obj_add_state(t, LV_STATE_CHECKED); else lv_obj_remove_state(t, LV_STATE_CHECKED);
             lv_obj_set_style_text_color(lv_obj_get_child(t, 0), lv_color_hex(on ? ${c_gold} : ${c_tab_off}), 0);
             lv_obj_set_style_text_color(lv_obj_get_child(t, 1), lv_color_hex(on ? ${c_gold} : ${c_tab_off}), 0);
+            lv_obj_set_style_text_opa(lv_obj_get_child(t, 0), on ? ${cfg_active_opa} : LV_OPA_COVER, 0);
+            lv_obj_set_style_text_opa(lv_obj_get_child(t, 1), on ? ${cfg_active_opa} : LV_OPA_COVER, 0);
           }
           if (tab < 0) lv_obj_add_state(id(btn_gear), LV_STATE_CHECKED); else lv_obj_remove_state(id(btn_gear), LV_STATE_CHECKED);
       - script.execute: conn_changed

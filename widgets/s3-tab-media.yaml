@@ -235,6 +235,7 @@ lvgl:
             checked:
               bg_color: ${c_key}
               text_color: ${c_text}
+              text_opa: ${cfg_active_opa_pct}
               border_color: ${c_soft}
             on_click:
               - homeassistant.action:
@@ -264,6 +265,7 @@ lvgl:
             checked:
               bg_color: ${c_key}
               text_color: ${c_text}
+              text_opa: ${cfg_active_opa_pct}
               border_color: ${c_soft}
             on_click:
               - homeassistant.action:
@@ -293,6 +295,7 @@ lvgl:
             checked:
               bg_color: ${c_key}
               text_color: ${c_text}
+              text_opa: ${cfg_active_opa_pct}
               border_color: ${c_soft}
             on_click:
               - homeassistant.action:
@@ -322,6 +325,7 @@ lvgl:
             checked:
               bg_color: ${c_key}
               text_color: ${c_text}
+              text_opa: ${cfg_active_opa_pct}
               border_color: ${c_soft}
             on_click:
               - homeassistant.action:
@@ -351,6 +355,7 @@ lvgl:
             checked:
               bg_color: ${c_key}
               text_color: ${c_text}
+              text_opa: ${cfg_active_opa_pct}
               border_color: ${c_soft}
             on_click:
               - homeassistant.action:
@@ -380,6 +385,7 @@ lvgl:
             checked:
               bg_color: ${c_key}
               text_color: ${c_text}
+              text_opa: ${cfg_active_opa_pct}
               border_color: ${c_soft}
             on_click:
               - homeassistant.action:

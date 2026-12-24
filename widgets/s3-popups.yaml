@@ -293,6 +293,7 @@ lvgl:
                   bg_color: ${c_key}
                   border_color: ${c_key_line}
                   text_color: ${c_text}
+                  text_opa: ${cfg_active_opa_pct}
                 layout:
                   type: flex
                   flex_flow: ROW
@@ -327,6 +328,7 @@ lvgl:
                   bg_color: ${c_key}
                   border_color: ${c_key_line}
                   text_color: ${c_text}
+                  text_opa: ${cfg_active_opa_pct}
                 layout:
                   type: flex
                   flex_flow: ROW
@@ -361,6 +363,7 @@ lvgl:
                   bg_color: ${c_key}
                   border_color: ${c_key_line}
                   text_color: ${c_text}
+                  text_opa: ${cfg_active_opa_pct}
                 layout:
                   type: flex
                   flex_flow: ROW
@@ -395,6 +398,7 @@ lvgl:
                   bg_color: ${c_key}
                   border_color: ${c_key_line}
                   text_color: ${c_text}
+                  text_opa: ${cfg_active_opa_pct}
                 layout:
                   type: flex
                   flex_flow: ROW
