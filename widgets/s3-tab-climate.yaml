@@ -1,7 +1,8 @@
 # =============================================================================
 #  widgets/s3-tab-climate.yaml  -  Climate: set point, mode, fan, readings
 #  Mode keys (off / cool / heat), a gap, and the fan key down the left edge;
-#  set-point dial in the centre with -/+ in its gap; readings on the right.
+#  set-point dial in the centre with -/+ in its gap; readings on the right
+#  (gray names, white values).
 #  Gray throughout; the chosen mode is white.
 #  vars: idx (tab position)
 #  Uses: ent_climate, cfg_climate_min/max/step, ent_hvac_fan_switch (on = High),
@@ -225,16 +226,24 @@ lvgl:
                   text: "\U000F0415"
                   text_font: mdi_36
                   text_color: ${c_soft}
-        # ---- readings on the right, right-justified; last line level with the fan key
+        # ---- readings on the right: gray names, white values (as on Settings);
+        # the last line is level with the fan key
+        - label:
+            x: 560
+            y: 330
+            text: "Outdoor\nSupply\nCurrent\nDehumidifier"
+            text_font: f_18
+            text_color: ${c_dim}
+            text_line_space: 4
         - label:
             id: cl_read
-            x: 564
+            x: 664
             y: 330
-            width: 220
+            width: 120
             text_align: RIGHT
             text: ''
             text_font: f_18
-            text_color: ${c_soft}
+            text_color: ${c_text}
             text_line_space: 4
 
 script:
@@ -290,10 +299,10 @@ script:
           };
           std::string d = id(cl_dehum).state;
           if (d.empty() || d == "unknown" || d == "unavailable") d = "--";
-          std::string s = "Outdoor " + num(id(cl_out).state, "%.1f\xC2\xB0") +
-                          "\nSupply " + num(id(cl_sup).state, "%.1f\xC2\xB0") +
-                          "\nCurrent " + num(id(cl_amps).state, "%.1f A") +
-                          "\nDehumidifier " + d;
+          std::string s = num(id(cl_out).state, "%.1f\xC2\xB0") +
+                          "\n" + num(id(cl_sup).state, "%.1f\xC2\xB0") +
+                          "\n" + num(id(cl_amps).state, "%.1f A") +
+                          "\n" + d;
           lv_label_set_text(id(cl_read), s.c_str());
 
 text_sensor:

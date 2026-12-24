@@ -31,7 +31,7 @@ lvgl:
                           outline_width: 0
                         checked:                # on: faint gold fill, gold icon and name (as on the 7")
                           bg_color: ${c_gold}
-                          bg_opa: 20%
+                          bg_opa: 12%
                           shadow_width: 0
                           outline_width: 0
                         focused:
