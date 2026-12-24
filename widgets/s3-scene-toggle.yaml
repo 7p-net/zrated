@@ -1,7 +1,7 @@
 # =============================================================================
 #  widgets/s3-scene-toggle.yaml  -  a Scenes-tab button for something with an
 #  on/off state (a switch, a plug, an input_boolean). Same size and face as a
-#  Home quick button: gold icon when on, the state (On / Off) under the name.
+#  Home quick button; the icon turns gold when on (no state text).
 #  Tap toggles. vars: n (unique number), entity, name, icon (mdi_36)
 # =============================================================================
 
@@ -35,21 +35,12 @@ lvgl:
                         text_color: ${c_soft}
                     - label:
                         x: 62
-                        y: ${(cfg_qk_h // 2) - 26}
+                        align: LEFT_MID
                         width: ${cfg_qk_w - 70}
-                        long_mode: DOT
+                        long_mode: WRAP
                         text: ${name}
                         text_font: f_20
                         text_color: ${c_soft}
-                    - label:
-                        id: sc_${n}_st
-                        x: 62
-                        y: ${(cfg_qk_h // 2) + 2}
-                        width: ${cfg_qk_w - 70}
-                        long_mode: DOT
-                        text: '--'
-                        text_font: f_16
-                        text_color: ${c_text}
 
 text_sensor:
   - platform: homeassistant
@@ -61,4 +52,3 @@ text_sensor:
         - lambda: |-
             bool on = x == "on";
             lv_obj_set_style_text_color(id(sc_${n}_ico), lv_color_hex(on ? ${c_gold} : ${c_soft}), 0);
-            lv_label_set_text(id(sc_${n}_st), on ? "On" : x == "off" ? "Off" : "--");
