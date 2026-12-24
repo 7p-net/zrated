@@ -1,0 +1,64 @@
+# =============================================================================
+#  widgets/s3-scene-toggle.yaml  -  a Scenes-tab button for something with an
+#  on/off state (a switch, a plug, an input_boolean). Same size and face as a
+#  Home quick button: gold icon when on, the state (On / Off) under the name.
+#  Tap toggles. vars: n (unique number), entity, name, icon (mdi_36)
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend pg_scenes
+      widgets:
+        - obj:
+            id: !extend scenes_card
+            widgets:
+              - button:
+                  id: sc_${n}
+                  width: ${cfg_qk_w}
+                  height: ${cfg_qk_h}
+                  styles: st_key
+                  scrollable: false
+                  pressed:
+                    bg_color: ${c_press}
+                  on_click:
+                    - homeassistant.action:
+                        action: homeassistant.toggle
+                        data:
+                          entity_id: ${entity}
+                  widgets:
+                    - label:
+                        id: sc_${n}_ico
+                        x: 14
+                        align: LEFT_MID
+                        text: "${icon}"
+                        text_font: mdi_36
+                        text_color: ${c_soft}
+                    - label:
+                        x: 62
+                        y: ${(cfg_qk_h // 2) - 26}
+                        width: ${cfg_qk_w - 70}
+                        long_mode: DOT
+                        text: ${name}
+                        text_font: f_20
+                        text_color: ${c_soft}
+                    - label:
+                        id: sc_${n}_st
+                        x: 62
+                        y: ${(cfg_qk_h // 2) + 2}
+                        width: ${cfg_qk_w - 70}
+                        long_mode: DOT
+                        text: '--'
+                        text_font: f_16
+                        text_color: ${c_text}
+
+text_sensor:
+  - platform: homeassistant
+    id: sc_${n}_s
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - lambda: |-
+            bool on = x == "on";
+            lv_obj_set_style_text_color(id(sc_${n}_ico), lv_color_hex(on ? ${c_gold} : ${c_soft}), 0);
+            lv_label_set_text(id(sc_${n}_st), on ? "On" : x == "off" ? "Off" : "--");

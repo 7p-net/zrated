@@ -1,0 +1,54 @@
+# =============================================================================
+#  hw/s3-encoder-volume.yaml  -  rotary encoder on the 4.3B's SD header
+#  Turn: house speaker volume up / down (ent_script_volume_up / _down).
+#  Push: play / pause (ent_media_player).
+#  Wiring (carried over from the original 4.3" panel): A = GPIO11, B = GPIO12,
+#  push button on CH422G IO4 (active low). Only on panels that have one fitted.
+# =============================================================================
+
+sensor:
+  - platform: rotary_encoder
+    id: volume_encoder
+    pin_a:
+      number: GPIO11
+      mode:
+        input: true
+        pullup: true
+    pin_b:
+      number: GPIO12
+      mode:
+        input: true
+        pullup: true
+    resolution: 1
+    min_value: -32768
+    max_value: 32767
+    publish_initial_value: false
+    internal: true
+    on_clockwise:
+      - homeassistant.action:
+          action: script.turn_on
+          data:
+            entity_id: ${ent_script_volume_up}
+    on_anticlockwise:
+      - homeassistant.action:
+          action: script.turn_on
+          data:
+            entity_id: ${ent_script_volume_down}
+
+binary_sensor:
+  - platform: gpio
+    id: encoder_switch
+    pin:
+      ch422g: ch422g_hub
+      number: 4
+      mode: INPUT
+      inverted: true
+    internal: true
+    filters:
+      - delayed_on: 20ms
+      - delayed_off: 20ms
+    on_press:
+      - homeassistant.action:
+          action: media_player.media_play_pause
+          data:
+            entity_id: ${ent_media_player}

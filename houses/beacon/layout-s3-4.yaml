@@ -57,7 +57,7 @@ packages:
   sc_0: !include {file: ../../widgets/s3-scene-button.yaml, vars: {n: 0, action: scene.turn_on, entity: scene.party, name: Party, icon: "\U000F1056"}}
   sc_1: !include {file: ../../widgets/s3-scene-button.yaml, vars: {n: 1, action: script.turn_on, entity: script.sonos_group_all, name: Group speakers, icon: "\U000F0D38"}}
   sc_2: !include {file: ../../widgets/s3-scene-button.yaml, vars: {n: 2, action: script.turn_on, entity: script.roborock_clean, name: Vacuum, icon: "\U000F070D"}}
-  sc_3: !include {file: ../../widgets/s3-scene-button.yaml, vars: {n: 3, action: switch.toggle, entity: switch.power_duke, name: Duke, icon: "\U000F06A5"}}
+  sc_3: !include {file: ../../widgets/s3-scene-toggle.yaml, vars: {n: 3, entity: switch.power_duke, name: Duke, icon: "\U000F0991"}}
 
   # ---- Settings > Display
   set_0: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 0, number: n_bright, name: Brightness, unit: '%'}}

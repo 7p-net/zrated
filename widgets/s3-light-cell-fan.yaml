@@ -29,8 +29,14 @@ lvgl:
                         pressed:
                           bg_color: ${c_press}
                           bg_opa: COVER
+                          shadow_width: 0
+                          outline_width: 0
                         checked:                # only the icon turns gold
                           bg_opa: 0%
+                          shadow_width: 0
+                          outline_width: 0
+                        focused:
+                          outline_width: 0
                         on_short_click:
                           - homeassistant.action:
                               action: light.toggle

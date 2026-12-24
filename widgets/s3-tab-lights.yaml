@@ -36,6 +36,15 @@ lvgl:
                   height: 406
                   styles: st_card
                   clickable: false
+              - obj:                    # rule under the last room row, above All off
+                  x: 416
+                  y: 309
+                  width: 360
+                  height: 1
+                  styles: st_plain
+                  bg_color: ${c_line}
+                  bg_opa: COVER
+                  clickable: false
               - button:
                   x: 596
                   y: 330
