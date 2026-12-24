@@ -1,8 +1,8 @@
 # =============================================================================
 #  widgets/s3-tab-settings.yaml  -  Settings (opened from the gear, not a tab)
 #  Display card: timers and brightness with -/+ (rows from s3-setting-row.yaml).
-#  Device card: location, name, Wi-Fi, IP, Home Assistant, presence,
-#  firmware, uptime; Restart.
+#  Device card, grouped: this panel (location, name) | connection (Wi-Fi, IP,
+#  Home Assistant) | status (presence, uptime, firmware); Restart.
 #  Uses: cfg_location, ent_presence (Bermuda BLE tracker, attribute area)
 # =============================================================================
 
@@ -50,56 +50,13 @@ lvgl:
                   text_color: ${c_dim}
               - label:
                   x: 18
-                  y: 50
+                  y: 46
                   text: Location
                   text_font: f_16
                   text_color: ${c_dim}
               - label:
-                  x: 18
-                  y: 84
-                  text: Name
-                  text_font: f_16
-                  text_color: ${c_dim}
-              - label:
-                  x: 18
-                  y: 118
-                  text: Wi-Fi
-                  text_font: f_16
-                  text_color: ${c_dim}
-              - label:
-                  x: 18
-                  y: 152
-                  text: IP address
-                  text_font: f_16
-                  text_color: ${c_dim}
-              - label:
-                  x: 18
-                  y: 186
-                  text: Home Assistant
-                  text_font: f_16
-                  text_color: ${c_dim}
-              - label:
-                  x: 18
-                  y: 220
-                  text: Presence
-                  text_font: f_16
-                  text_color: ${c_dim}
-              - label:
-                  x: 18
-                  y: 254
-                  text: Firmware
-                  text_font: f_16
-                  text_color: ${c_dim}
-              - label:
-                  x: 18
-                  y: 288
-                  text: Uptime
-                  text_font: f_16
-                  text_color: ${c_dim}
-              # values, right-aligned; Wi-Fi and Home Assistant get a status dot
-              - label:
                   x: 150
-                  y: 50
+                  y: 46
                   width: 220
                   text_align: RIGHT
                   long_mode: DOT
@@ -107,17 +64,37 @@ lvgl:
                   text_font: f_16
                   text_color: ${c_text}
               - label:
+                  x: 18
+                  y: 76
+                  text: Name
+                  text_font: f_16
+                  text_color: ${c_dim}
+              - label:
                   x: 150
-                  y: 84
+                  y: 76
                   width: 220
                   text_align: RIGHT
                   long_mode: DOT
                   text: ${device_name}
                   text_font: f_16
                   text_color: ${c_text}
+              - obj:                    # group divider
+                  x: 18
+                  y: 112
+                  width: 352
+                  height: 1
+                  styles: st_plain
+                  bg_color: ${c_line}
+                  bg_opa: COVER
+              - label:
+                  x: 18
+                  y: 120
+                  text: Wi-Fi
+                  text_font: f_16
+                  text_color: ${c_dim}
               - obj:
                   x: 150
-                  y: 116
+                  y: 118
                   width: 220
                   height: 24
                   styles: st_plain
@@ -144,18 +121,30 @@ lvgl:
                         text_font: f_16
                         text_color: ${c_text}
               - label:
+                  x: 18
+                  y: 150
+                  text: IP address
+                  text_font: f_16
+                  text_color: ${c_dim}
+              - label:
                   id: set_ip
                   x: 150
-                  y: 152
+                  y: 150
                   width: 220
                   text_align: RIGHT
                   long_mode: DOT
                   text: '--'
                   text_font: f_16
                   text_color: ${c_text}
+              - label:
+                  x: 18
+                  y: 180
+                  text: Home Assistant
+                  text_font: f_16
+                  text_color: ${c_dim}
               - obj:
                   x: 150
-                  y: 184
+                  y: 178
                   width: 220
                   height: 24
                   styles: st_plain
@@ -181,10 +170,24 @@ lvgl:
                         text: Disconnected
                         text_font: f_16
                         text_color: ${c_text}
+              - obj:                    # group divider
+                  x: 18
+                  y: 216
+                  width: 352
+                  height: 1
+                  styles: st_plain
+                  bg_color: ${c_line}
+                  bg_opa: COVER
+              - label:
+                  x: 18
+                  y: 224
+                  text: Presence
+                  text_font: f_16
+                  text_color: ${c_dim}
               - label:
                   id: set_presence
                   x: 150
-                  y: 220
+                  y: 224
                   width: 220
                   text_align: RIGHT
                   long_mode: DOT
@@ -192,23 +195,35 @@ lvgl:
                   text_font: f_16
                   text_color: ${c_text}
               - label:
-                  id: set_fw
+                  x: 18
+                  y: 254
+                  text: Uptime
+                  text_font: f_16
+                  text_color: ${c_dim}
+              - label:
+                  id: set_up
                   x: 150
                   y: 254
                   width: 220
                   text_align: RIGHT
                   long_mode: DOT
-                  text: ESPHome
+                  text: '--'
                   text_font: f_16
                   text_color: ${c_text}
               - label:
-                  id: set_up
+                  x: 18
+                  y: 284
+                  text: Firmware
+                  text_font: f_16
+                  text_color: ${c_dim}
+              - label:
+                  id: set_fw
                   x: 150
-                  y: 288
+                  y: 284
                   width: 220
                   text_align: RIGHT
                   long_mode: DOT
-                  text: '--'
+                  text: ESPHome
                   text_font: f_16
                   text_color: ${c_text}
               - button:

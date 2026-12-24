@@ -48,7 +48,7 @@ lvgl:
             long_mode: DOT
             text: Nothing playing
             text_font: f_28
-            text_color: ${c_text}
+            text_color: ${c_gold}
         - label:
             id: md_artist
             x: 296
@@ -68,7 +68,7 @@ lvgl:
             long_mode: DOT
             text: ''
             text_font: f_18
-            text_color: ${c_dim}
+            text_color: ${c_gold}
         - obj:
             x: 296
             y: 252

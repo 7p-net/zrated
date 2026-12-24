@@ -1,7 +1,7 @@
 # =============================================================================
 #  widgets/s3-light-cell.yaml  -  one light in a Lights card row
 #  Icon and name only: lit (amber) means on. Tap toggles; hold opens the
-#  brightness panel (s3-tab-lights.yaml), which shows the level.
+#  brightness panel (s3-popups.yaml), which shows the level.
 #  vars: room (row it sits in), n (1..3), entity, name, icon (mdi_26),
 #        title (brightness panel heading)
 # =============================================================================
@@ -18,7 +18,7 @@ lvgl:
                   widgets:
                     - button:
                         id: lc_${room}_${n}
-                        width: 78
+                        width: 76
                         height: 88
                         styles: st_key
                         scrollable: false

@@ -2,7 +2,7 @@
 #  widgets/s3-quick-cover.yaml  -  Home quick button: the room's shade
 #  Tap opens a closed shade and closes an open one (stops it while moving).
 #  vars: slot (0..3), entity, name, icon
-#  Hold opens the Shades tab.
+#  Hold opens the shade panel (open / stop / close, s3-popups.yaml).
 # =============================================================================
 
 packages:
@@ -15,7 +15,10 @@ lvgl:
         - button:
             id: !extend qk_${slot}
             on_long_press:
-              - lvgl.page.show: pg_shades
+              - script.execute:
+                  id: open_cover
+                  entity: ${entity}
+                  title: ${name}
             on_short_click:
               - homeassistant.action:
                   action: cover.toggle

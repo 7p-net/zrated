@@ -1,6 +1,7 @@
 # =============================================================================
 #  widgets/s3-tab-climate.yaml  -  Climate: set point, mode, fan, readings
-#  No card: set point on the left, mode and fan on the right, readings below.
+#  No card: set point on the left; mode and fan as icon keys (as on the 7")
+#  with a status line on the right; readings below.
 #  vars: idx (tab position)
 #  Uses: ent_climate, cfg_climate_min/max/step, ent_hvac_fan_switch (on = High),
 #        ent_outdoor_temp, ent_supply_temp, ent_hvac_current, ent_dehumidifier
@@ -101,134 +102,128 @@ lvgl:
                   text: "\U000F0415"
                   text_font: mdi_26
                   text_color: ${c_text}
-        # ---- mode and fan
-        - label:
+        # ---- mode (off / heat / cool) and fan (tap: low <-> high), icons as on the 7"
+        - button:
+            id: cl_off
             x: 420
-            y: 94
-            text: MODE
-            text_font: f_14
-            text_color: ${c_dim}
-        - buttonmatrix:
-            id: cl_mode
-            x: 420
-            y: 118
-            width: 356
-            height: 64
-            styles: st_plain
-            bg_color: ${c_key}
-            bg_opa: COVER
-            border_color: ${c_key_line}
-            border_width: 1
-            radius: 12
-            pad_all: 3
-            pad_column: 3
-            one_checked: true
-            items:
-              styles: st_plain
-              radius: 9
-              text_font: f_16
-              text_color: ${c_soft}
-              pressed:
-                bg_color: ${c_press}
-                bg_opa: COVER
-              checked:
-                bg_color: ${c_lit}
-                bg_opa: COVER
-                text_color: ${c_gold_hi}
-            rows:
-              - buttons:
-                  - id: cl_mode_off
-                    text: 'Off'
-                    control:
-                      checkable: true
-                    on_click:
-                      - homeassistant.action:
-                          action: climate.set_hvac_mode
-                          data:
-                            entity_id: ${ent_climate}
-                            hvac_mode: 'off'
-                  - id: cl_mode_cool
-                    text: Cool
-                    control:
-                      checkable: true
-                    on_click:
-                      - homeassistant.action:
-                          action: climate.set_hvac_mode
-                          data:
-                            entity_id: ${ent_climate}
-                            hvac_mode: cool
-                  - id: cl_mode_heat
-                    text: Heat
-                    control:
-                      checkable: true
-                    on_click:
-                      - homeassistant.action:
-                          action: climate.set_hvac_mode
-                          data:
-                            entity_id: ${ent_climate}
-                            hvac_mode: heat
-        - label:
-            x: 420
-            y: 212
-            text: FAN
-            text_font: f_14
-            text_color: ${c_dim}
-        - buttonmatrix:
+            y: 150
+            width: 80
+            height: 72
+            styles: st_key
+            scrollable: false
+            pressed:
+              bg_color: ${c_press}
+            checked:
+              bg_color: ${c_lit}
+              border_color: ${c_lit_line}
+              text_color: ${c_gold}
+            on_click:
+              - homeassistant.action:
+                  action: climate.set_hvac_mode
+                  data:
+                    entity_id: ${ent_climate}
+                    hvac_mode: 'off'
+            widgets:
+              - label:
+                  id: cl_off_ico
+                  align: CENTER
+                  text: "\U000F0425"
+                  text_font: mdi_36
+        - button:
+            id: cl_heat
+            x: 512
+            y: 150
+            width: 80
+            height: 72
+            styles: st_key
+            scrollable: false
+            pressed:
+              bg_color: ${c_press}
+            checked:
+              bg_color: ${c_lit}
+              border_color: ${c_lit_line}
+              text_color: ${c_gold}
+            on_click:
+              - homeassistant.action:
+                  action: climate.set_hvac_mode
+                  data:
+                    entity_id: ${ent_climate}
+                    hvac_mode: heat
+            widgets:
+              - label:
+                  id: cl_heat_ico
+                  align: CENTER
+                  text: "\U000F0238"
+                  text_font: mdi_36
+        - button:
+            id: cl_cool
+            x: 604
+            y: 150
+            width: 80
+            height: 72
+            styles: st_key
+            scrollable: false
+            pressed:
+              bg_color: ${c_press}
+            checked:
+              bg_color: ${c_lit}
+              border_color: ${c_lit_line}
+              text_color: ${c_gold}
+            on_click:
+              - homeassistant.action:
+                  action: climate.set_hvac_mode
+                  data:
+                    entity_id: ${ent_climate}
+                    hvac_mode: cool
+            widgets:
+              - label:
+                  id: cl_cool_ico
+                  align: CENTER
+                  text: "\U000F0717"
+                  text_font: mdi_36
+        - button:
             id: cl_fan
+            x: 696
+            y: 150
+            width: 80
+            height: 72
+            styles: st_key
+            scrollable: false
+            pressed:
+              bg_color: ${c_press}
+            checked:
+              bg_color: ${c_lit}
+              border_color: ${c_lit_line}
+              text_color: ${c_gold}
+            on_click:
+              - homeassistant.action:
+                  action: switch.toggle
+                  data:
+                    entity_id: ${ent_hvac_fan_switch}
+            widgets:
+              - label:
+                  id: cl_fan_ico
+                  align: CENTER
+                  text: "\U000F1472"
+                  text_font: mdi_36
+        - label:
+            id: cl_status
             x: 420
             y: 236
             width: 356
-            height: 64
-            styles: st_plain
-            bg_color: ${c_key}
-            bg_opa: COVER
-            border_color: ${c_key_line}
-            border_width: 1
-            radius: 12
-            pad_all: 3
-            pad_column: 3
-            one_checked: true
-            items:
-              styles: st_plain
-              radius: 9
-              text_font: f_16
-              text_color: ${c_soft}
-              pressed:
-                bg_color: ${c_press}
-                bg_opa: COVER
-              checked:
-                bg_color: ${c_lit}
-                bg_opa: COVER
-                text_color: ${c_gold_hi}
-            rows:
-              - buttons:
-                  - id: cl_fan_low
-                    text: Low
-                    control:
-                      checkable: true
-                    on_click:
-                      - homeassistant.action:
-                          action: switch.turn_off
-                          data:
-                            entity_id: ${ent_hvac_fan_switch}
-                  - id: cl_fan_high
-                    text: High
-                    control:
-                      checkable: true
-                    on_click:
-                      - homeassistant.action:
-                          action: switch.turn_on
-                          data:
-                            entity_id: ${ent_hvac_fan_switch}
+            text_align: CENTER
+            text: ''
+            text_font: f_18
+            text_color: ${c_soft}
         # ---- readings, bottom right
         - label:
             id: cl_read
-            x: 420
-            y: 404
-            width: 356
+            x: 380
+            y: 376
+            width: 396
             text_align: RIGHT
             text: ''
-            text_font: f_16
+            text_font: f_18
             text_color: ${c_soft}
             text_line_space: 6
 
@@ -256,10 +251,16 @@ script:
     then:
       - lambda: |-
           std::string m = id(cl_mode_s).state;
-          int i = m == "cool" ? 1 : m == "heat" ? 2 : 0;
-          lv_buttonmatrix_set_button_ctrl(id(cl_mode)->obj, i, LV_BUTTONMATRIX_CTRL_CHECKED);
+          lv_obj_t *k[] = {id(cl_off), id(cl_heat), id(cl_cool)};
+          const char *km[] = {"off", "heat", "cool"};
+          for (int i = 0; i < 3; i++) {
+            if (m == km[i]) lv_obj_add_state(k[i], LV_STATE_CHECKED); else lv_obj_remove_state(k[i], LV_STATE_CHECKED);
+          }
           uint32_t col = m == "cool" ? ${c_cool} : m == "heat" ? ${c_heat} : ${c_dim};
           lv_obj_set_style_arc_color(id(cl_arc), lv_color_hex(col), LV_PART_INDICATOR);
+          std::string mn = m == "cool" ? "Cool" : m == "heat" ? "Heat" : m == "off" ? "Off" : "--";
+          std::string st = mn + "  \xC2\xB7  Fan " + (id(cl_fan_s).state == "on" ? "high" : "low");
+          lv_label_set_text(id(cl_status), st.c_str());
           char b[24];
           float t = id(cl_cur).state;
           if (std::isnan(t)) lv_label_set_text(id(cl_inside), "Inside --");
@@ -280,7 +281,7 @@ script:
           if (d.empty() || d == "unknown" || d == "unavailable") d = "--";
           std::string s = "Outdoor " + num(id(cl_out).state, "%.1f\xC2\xB0") +
                           "  \xC2\xB7  Supply " + num(id(cl_sup).state, "%.1f\xC2\xB0") +
-                          "\nUnit " + num(id(cl_amps).state, "%.1f A") +
+                          "\nCurrent " + num(id(cl_amps).state, "%.1f A") +
                           "  \xC2\xB7  Dehumidifier " + d;
           lv_label_set_text(id(cl_read), s.c_str());
 
@@ -298,7 +299,8 @@ text_sensor:
     internal: true
     on_value:
       then:
-        - lambda: 'lv_buttonmatrix_set_button_ctrl(id(cl_fan)->obj, x == "on" ? 1 : 0, LV_BUTTONMATRIX_CTRL_CHECKED);'
+        - lambda: 'lv_label_set_text(id(cl_fan_ico), x == "on" ? "\U000F1474" : "\U000F1472");'
+        - script.execute: cl_render
   - platform: homeassistant
     id: cl_dehum
     entity_id: ${ent_dehumidifier}

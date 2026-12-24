@@ -30,9 +30,9 @@ packages:
   # Slots 0 1 / 2 3 fill the 2x2 block beside the clock; any kind in any slot,
   # fewer than four is fine. Kinds (widgets/s3-quick-*.yaml):
   #   light   entity, name, icon        tap toggles, hold: brightness panel
-  #   cover   entity, name, icon        tap opens / closes, hold: Shades tab
-  #   fan     entity, name, icon        tap toggles, hold: Shades tab
-  #   media   entity, name              play / pause, hold: Media tab
+  #   cover   entity, name, icon        tap opens / closes, hold: shade panel
+  #   fan     entity, name, icon        tap toggles, hold: fan speed panel
+  #   media   entity, name              play / pause
   #   action  action, entity, name, icon, sub   one-tap scene, script, switch...
   # Size and position: cfg_qk_w / _h / _gap / _x / _y in substitutions.
   # An icon must be in the mdi_36 list in platform/s3-core.yaml.

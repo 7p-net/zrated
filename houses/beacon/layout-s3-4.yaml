@@ -9,6 +9,7 @@
 packages:
   # ---- shared data (include once)
   data_media: !include ../../widgets/p4-data-media.yaml
+  popups: !include ../../widgets/s3-popups.yaml
   # ---- tabs, left to right (idx = position)
   tab_home: !include ../../widgets/s3-tab-home.yaml
   tab_lights: !include {file: ../../widgets/s3-tab-lights.yaml, vars: {idx: 1}}

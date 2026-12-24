@@ -2,7 +2,7 @@
 #  widgets/s3-quick-fan.yaml  -  Home quick button: the room's ceiling fan
 #  Tap toggles; the state shows the speed.
 #  vars: slot (0..3), entity (fan), name, icon
-#  Hold opens the Shades tab.
+#  Hold opens the fan speed panel (s3-popups.yaml).
 # =============================================================================
 
 packages:
@@ -15,7 +15,14 @@ lvgl:
         - button:
             id: !extend qk_${slot}
             on_long_press:
-              - lvgl.page.show: pg_shades
+              - script.execute:
+                  id: open_fan
+                  entity: ${entity}
+                  title: ${name}
+                  level: !lambda |-
+                    if (id(qk_${slot}_s).state != "on") return 0;
+                    float p = id(qk_${slot}_p).state;
+                    return std::isnan(p) ? 3 : p <= 34 ? 1 : p <= 67 ? 2 : 3;
             on_short_click:
               - homeassistant.action:
                   action: fan.toggle

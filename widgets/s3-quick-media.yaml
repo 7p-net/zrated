@@ -1,7 +1,6 @@
 # =============================================================================
 #  widgets/s3-quick-media.yaml  -  Home quick button: music play / pause
 #  vars: slot (0..3), entity (media player), name
-#  Hold opens the Media tab.
 # =============================================================================
 
 packages:
@@ -13,8 +12,6 @@ lvgl:
       widgets:
         - button:
             id: !extend qk_${slot}
-            on_long_press:
-              - lvgl.page.show: pg_media
             on_short_click:
               - homeassistant.action:
                   action: media_player.media_play_pause

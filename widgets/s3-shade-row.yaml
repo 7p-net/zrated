@@ -80,7 +80,7 @@ lvgl:
                           - label:
                               align: CENTER
                               text: "\U000F04DB"
-                              text_font: mdi_20
+                              text_font: mdi_26
                               text_color: ${c_soft}
                     - button:
                         width: 66

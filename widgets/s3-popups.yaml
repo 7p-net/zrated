@@ -1,0 +1,461 @@
+# =============================================================================
+#  widgets/s3-popups.yaml  -  the hold-for-more panels, on the right edge
+#  Brightness (lights), shade (open / stop / close) and fan speed. Opened by
+#  holding a light on the Lights tab or a quick button on Home; they sit on
+#  the top layer above the tab bar and close on a tap outside, the X, or
+#  15 s without a touch. Include once, from the layout, before the tabs.
+#  Scripts: open_dim(entity, title, pct), open_cover(entity, title),
+#           open_fan(entity, title, level 0 off .. 3 high), pop_close
+# =============================================================================
+
+globals:
+  - id: pop_entity
+    type: std::string
+
+lvgl:
+  top_layer:
+    widgets:
+      - obj:
+          id: pop_scrim
+          x: 0
+          y: 0
+          width: ${cfg_screen_w}
+          height: ${cfg_screen_h}
+          styles: st_plain
+          bg_color: 0x000000
+          bg_opa: 50%
+          hidden: true
+          on_click:
+            - script.execute: pop_close
+      - obj:
+          id: dim_panel
+          x: 556
+          y: 60
+          width: 236
+          height: 412
+          styles: st_card
+          bg_opa: COVER
+          border_color: ${c_lit_line}
+          scrollable: false
+          hidden: true
+          widgets:
+            - label:
+                id: dim_title
+                x: 16
+                y: 16
+                width: 160
+                long_mode: DOT
+                text: ''
+                text_font: f_18
+                text_color: ${c_text}
+            - button:
+                x: 184
+                y: 6
+                width: 44
+                height: 40
+                styles: st_plain
+                on_click:
+                  - script.execute: pop_close
+                widgets:
+                  - label:
+                      align: CENTER
+                      text: "\U000F0156"
+                      text_font: mdi_20
+                      text_color: ${c_dim}
+            - label:
+                id: dim_pct
+                x: 0
+                y: 52
+                width: 236
+                text_align: CENTER
+                text: '--%'
+                text_font: f_36
+                text_color: ${c_gold}
+            - slider:
+                id: dim_slider
+                x: 82
+                y: 104
+                width: 72
+                height: 220
+                min_value: 1
+                max_value: 100
+                value: 50
+                radius: 14
+                bg_color: ${c_key}
+                bg_opa: COVER
+                border_color: ${c_key_line}
+                border_width: 1
+                indicator:
+                  bg_color: ${c_gold}
+                  radius: 14
+                knob:
+                  bg_opa: 0%
+                  border_width: 0
+                  shadow_width: 0
+                on_value:
+                  - lambda: |-
+                      char b[8];
+                      snprintf(b, sizeof(b), "%d%%", (int) x);
+                      lv_label_set_text(id(dim_pct), b);
+                on_release:
+                  - homeassistant.action:
+                      action: light.turn_on
+                      data:
+                        entity_id: !lambda 'return id(pop_entity);'
+                        brightness_pct: !lambda 'return (int) lv_slider_get_value(id(dim_slider));'
+            - button:
+                x: 16
+                y: 344
+                width: 204
+                height: 52
+                styles: st_btn
+                pressed:
+                  bg_color: ${c_press}
+                on_click:
+                  - homeassistant.action:
+                      action: light.turn_off
+                      data:
+                        entity_id: !lambda 'return id(pop_entity);'
+                  - script.execute: pop_close
+                widgets:
+                  - label:
+                      align: CENTER
+                      text: Turn off
+                      text_font: f_16
+                      text_color: ${c_text}
+      - obj:
+          id: cov_panel
+          x: 556
+          y: 60
+          width: 236
+          height: 412
+          styles: st_card
+          bg_opa: COVER
+          border_color: ${c_lit_line}
+          scrollable: false
+          hidden: true
+          widgets:
+            - label:
+                id: cov_title
+                x: 16
+                y: 16
+                width: 160
+                long_mode: DOT
+                text: ''
+                text_font: f_18
+                text_color: ${c_text}
+            - button:
+                x: 184
+                y: 6
+                width: 44
+                height: 40
+                styles: st_plain
+                on_click:
+                  - script.execute: pop_close
+                widgets:
+                  - label:
+                      align: CENTER
+                      text: "\U000F0156"
+                      text_font: mdi_20
+                      text_color: ${c_dim}
+            - button:
+                id: cov_up
+                x: 16
+                y: 72
+                width: 204
+                height: 72
+                styles: st_key
+                pressed:
+                  bg_color: ${c_press}
+                layout:
+                  type: flex
+                  flex_flow: ROW
+                  flex_align_main: CENTER
+                  flex_align_cross: CENTER
+                  flex_align_track: CENTER
+                  pad_column: 12
+                on_click:
+                  - homeassistant.action:
+                      action: cover.open_cover
+                      data:
+                        entity_id: !lambda 'return id(pop_entity);'
+                widgets:
+                  - label:
+                      text: "\U000F0143"
+                      text_font: mdi_36
+                  - label:
+                      text: Open
+                      text_font: f_18
+            - button:
+                id: cov_stop
+                x: 16
+                y: 160
+                width: 204
+                height: 72
+                styles: st_key
+                pressed:
+                  bg_color: ${c_press}
+                layout:
+                  type: flex
+                  flex_flow: ROW
+                  flex_align_main: CENTER
+                  flex_align_cross: CENTER
+                  flex_align_track: CENTER
+                  pad_column: 12
+                on_click:
+                  - homeassistant.action:
+                      action: cover.stop_cover
+                      data:
+                        entity_id: !lambda 'return id(pop_entity);'
+                widgets:
+                  - label:
+                      text: "\U000F04DB"
+                      text_font: mdi_36
+                  - label:
+                      text: Stop
+                      text_font: f_18
+            - button:
+                id: cov_down
+                x: 16
+                y: 248
+                width: 204
+                height: 72
+                styles: st_key
+                pressed:
+                  bg_color: ${c_press}
+                layout:
+                  type: flex
+                  flex_flow: ROW
+                  flex_align_main: CENTER
+                  flex_align_cross: CENTER
+                  flex_align_track: CENTER
+                  pad_column: 12
+                on_click:
+                  - homeassistant.action:
+                      action: cover.close_cover
+                      data:
+                        entity_id: !lambda 'return id(pop_entity);'
+                widgets:
+                  - label:
+                      text: "\U000F0140"
+                      text_font: mdi_36
+                  - label:
+                      text: Close
+                      text_font: f_18
+      - obj:
+          id: fan_panel
+          x: 556
+          y: 60
+          width: 236
+          height: 412
+          styles: st_card
+          bg_opa: COVER
+          border_color: ${c_lit_line}
+          scrollable: false
+          hidden: true
+          widgets:
+            - label:
+                id: fan_title
+                x: 16
+                y: 16
+                width: 160
+                long_mode: DOT
+                text: ''
+                text_font: f_18
+                text_color: ${c_text}
+            - button:
+                x: 184
+                y: 6
+                width: 44
+                height: 40
+                styles: st_plain
+                on_click:
+                  - script.execute: pop_close
+                widgets:
+                  - label:
+                      align: CENTER
+                      text: "\U000F0156"
+                      text_font: mdi_20
+                      text_color: ${c_dim}
+            - button:
+                id: fan_hi
+                x: 16
+                y: 60
+                width: 204
+                height: 72
+                styles: st_key
+                pressed:
+                  bg_color: ${c_press}
+                checked:
+                  bg_color: ${c_lit}
+                  border_color: ${c_lit_line}
+                  text_color: ${c_gold_hi}
+                layout:
+                  type: flex
+                  flex_flow: ROW
+                  flex_align_main: CENTER
+                  flex_align_cross: CENTER
+                  flex_align_track: CENTER
+                  pad_column: 12
+                on_click:
+                  - homeassistant.action:
+                      action: fan.set_percentage
+                      data:
+                        entity_id: !lambda 'return id(pop_entity);'
+                        percentage: '100'
+                  - script.execute: pop_close
+                widgets:
+                  - label:
+                      text: "\U000F1474"
+                      text_font: mdi_36
+                  - label:
+                      text: High
+                      text_font: f_18
+            - button:
+                id: fan_med
+                x: 16
+                y: 144
+                width: 204
+                height: 72
+                styles: st_key
+                pressed:
+                  bg_color: ${c_press}
+                checked:
+                  bg_color: ${c_lit}
+                  border_color: ${c_lit_line}
+                  text_color: ${c_gold_hi}
+                layout:
+                  type: flex
+                  flex_flow: ROW
+                  flex_align_main: CENTER
+                  flex_align_cross: CENTER
+                  flex_align_track: CENTER
+                  pad_column: 12
+                on_click:
+                  - homeassistant.action:
+                      action: fan.set_percentage
+                      data:
+                        entity_id: !lambda 'return id(pop_entity);'
+                        percentage: '66'
+                  - script.execute: pop_close
+                widgets:
+                  - label:
+                      text: "\U000F1473"
+                      text_font: mdi_36
+                  - label:
+                      text: Medium
+                      text_font: f_18
+            - button:
+                id: fan_lo
+                x: 16
+                y: 228
+                width: 204
+                height: 72
+                styles: st_key
+                pressed:
+                  bg_color: ${c_press}
+                checked:
+                  bg_color: ${c_lit}
+                  border_color: ${c_lit_line}
+                  text_color: ${c_gold_hi}
+                layout:
+                  type: flex
+                  flex_flow: ROW
+                  flex_align_main: CENTER
+                  flex_align_cross: CENTER
+                  flex_align_track: CENTER
+                  pad_column: 12
+                on_click:
+                  - homeassistant.action:
+                      action: fan.set_percentage
+                      data:
+                        entity_id: !lambda 'return id(pop_entity);'
+                        percentage: '33'
+                  - script.execute: pop_close
+                widgets:
+                  - label:
+                      text: "\U000F1472"
+                      text_font: mdi_36
+                  - label:
+                      text: Low
+                      text_font: f_18
+            - button:
+                id: fan_off
+                x: 16
+                y: 312
+                width: 204
+                height: 72
+                styles: st_key
+                pressed:
+                  bg_color: ${c_press}
+                checked:
+                  bg_color: ${c_lit}
+                  border_color: ${c_lit_line}
+                  text_color: ${c_gold_hi}
+                layout:
+                  type: flex
+                  flex_flow: ROW
+                  flex_align_main: CENTER
+                  flex_align_cross: CENTER
+                  flex_align_track: CENTER
+                  pad_column: 12
+                on_click:
+                  - homeassistant.action:
+                      action: fan.turn_off
+                      data:
+                        entity_id: !lambda 'return id(pop_entity);'
+                  - script.execute: pop_close
+                widgets:
+                  - label:
+                      text: "\U000F081D"
+                      text_font: mdi_36
+                  - label:
+                      text: 'Off'
+                      text_font: f_18
+  on_idle:
+    - timeout: 15s
+      then:
+        - script.execute: pop_close
+
+script:
+  - id: pop_close
+    then:
+      - lvgl.widget.hide: [pop_scrim, dim_panel, cov_panel, fan_panel]
+  - id: open_dim
+    parameters:
+      entity: std::string
+      title: std::string
+      pct: int
+    then:
+      - lambda: |-
+          id(pop_entity) = entity;
+          lv_label_set_text(id(dim_title), title.c_str());
+          int p = pct < 1 ? 1 : pct > 100 ? 100 : pct;
+          lv_slider_set_value(id(dim_slider), p, LV_ANIM_OFF);
+          char b[8];
+          snprintf(b, sizeof(b), "%d%%", pct);
+          lv_label_set_text(id(dim_pct), b);
+      - lvgl.widget.show: [pop_scrim, dim_panel]
+  - id: open_cover
+    parameters:
+      entity: std::string
+      title: std::string
+    then:
+      - lambda: |-
+          id(pop_entity) = entity;
+          lv_label_set_text(id(cov_title), title.c_str());
+      - lvgl.widget.show: [pop_scrim, cov_panel]
+  - id: open_fan
+    parameters:
+      entity: std::string
+      title: std::string
+      level: int
+    then:
+      - lambda: |-
+          id(pop_entity) = entity;
+          lv_label_set_text(id(fan_title), title.c_str());
+          lv_obj_t *b[] = {id(fan_off), id(fan_lo), id(fan_med), id(fan_hi)};
+          for (int i = 0; i < 4; i++) {
+            if (i == level) lv_obj_add_state(b[i], LV_STATE_CHECKED); else lv_obj_remove_state(b[i], LV_STATE_CHECKED);
+          }
+      - lvgl.widget.show: [pop_scrim, fan_panel]

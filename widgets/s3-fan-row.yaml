@@ -1,6 +1,7 @@
 # =============================================================================
 #  widgets/s3-fan-row.yaml  -  one ceiling fan in the Ceiling fans card
-#  Name on top, Off / Low / Med / High below (Low 33 %, Med 66 %, High 100 %).
+#  Same layout as a shade row: name and state on the left, a segmented
+#  off / low / medium / high (icons) on the right. Low 33 %, Med 66 %, High 100 %.
 #  vars: n (0..3, row), entity (fan), name
 # =============================================================================
 
@@ -17,74 +18,137 @@ lvgl:
                   text: ${name}
                   text_font: f_18
                   text_color: ${c_text}
-              - buttonmatrix:
-                  id: fn_${n}
-                  x: 16
+              - label:
+                  id: fn_${n}_st
+                  x: 18
                   y: ${76 + n * 96}
-                  width: 354
-                  height: 50
+                  text: '--'
+                  text_font: f_14
+                  text_color: ${c_dim}
+              - obj:
+                  x: 170
+                  y: ${44 + n * 96}
+                  width: 200
+                  height: 60
                   styles: st_plain
                   bg_color: ${c_key}
                   bg_opa: COVER
                   border_color: ${c_key_line}
                   border_width: 1
                   radius: 12
-                  pad_all: 3
-                  pad_column: 3
-                  items:
-                    styles: st_plain
-                    radius: 9
-                    text_font: f_14
-                    text_color: ${c_soft}
-                    pressed:
-                      bg_color: ${c_press}
-                      bg_opa: COVER
-                    checked:
-                      bg_color: ${c_lit}
-                      bg_opa: COVER
-                      text_color: ${c_gold_hi}
-                  rows:
-                    - buttons:
-                        - id: fn_${n}_off
-                          text: 'Off'
-                          control:
-                            checkable: true
-                          on_click:
-                            - homeassistant.action:
-                                action: fan.turn_off
-                                data:
-                                  entity_id: ${entity}
-                        - id: fn_${n}_low
-                          text: Low
-                          control:
-                            checkable: true
-                          on_click:
-                            - homeassistant.action:
-                                action: fan.set_percentage
-                                data:
-                                  entity_id: ${entity}
-                                  percentage: '33'
-                        - id: fn_${n}_med
-                          text: Med
-                          control:
-                            checkable: true
-                          on_click:
-                            - homeassistant.action:
-                                action: fan.set_percentage
-                                data:
-                                  entity_id: ${entity}
-                                  percentage: '66'
-                        - id: fn_${n}_high
-                          text: High
-                          control:
-                            checkable: true
-                          on_click:
-                            - homeassistant.action:
-                                action: fan.set_percentage
-                                data:
-                                  entity_id: ${entity}
-                                  percentage: '100'
-                  one_checked: true
+                  clip_corner: true
+                  scrollable: false
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_cross: CENTER
+                    flex_align_track: CENTER
+                    pad_column: 0
+                  widgets:
+                    - button:
+                        id: fn_${n}_0
+                        width: 49
+                        height: 58
+                        styles: st_plain
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        checked:
+                          bg_color: ${c_lit}
+                          bg_opa: COVER
+                          text_color: ${c_gold}
+                        text_color: ${c_text}
+                        on_click:
+                          - homeassistant.action:
+                              action: fan.turn_off
+                              data:
+                                entity_id: ${entity}
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F081D"
+                              text_font: mdi_26
+                    - button:
+                        id: fn_${n}_1
+                        width: 49
+                        height: 58
+                        styles: st_plain
+                        border_side: LEFT
+                        border_width: 1
+                        border_color: ${c_key_line}
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        checked:
+                          bg_color: ${c_lit}
+                          bg_opa: COVER
+                          text_color: ${c_gold}
+                        text_color: ${c_text}
+                        on_click:
+                          - homeassistant.action:
+                              action: fan.set_percentage
+                              data:
+                                entity_id: ${entity}
+                                percentage: '33'
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F1472"
+                              text_font: mdi_26
+                    - button:
+                        id: fn_${n}_2
+                        width: 49
+                        height: 58
+                        styles: st_plain
+                        border_side: LEFT
+                        border_width: 1
+                        border_color: ${c_key_line}
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        checked:
+                          bg_color: ${c_lit}
+                          bg_opa: COVER
+                          text_color: ${c_gold}
+                        text_color: ${c_text}
+                        on_click:
+                          - homeassistant.action:
+                              action: fan.set_percentage
+                              data:
+                                entity_id: ${entity}
+                                percentage: '66'
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F1473"
+                              text_font: mdi_26
+                    - button:
+                        id: fn_${n}_3
+                        width: 49
+                        height: 58
+                        styles: st_plain
+                        border_side: LEFT
+                        border_width: 1
+                        border_color: ${c_key_line}
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        checked:
+                          bg_color: ${c_lit}
+                          bg_opa: COVER
+                          text_color: ${c_gold}
+                        text_color: ${c_text}
+                        on_click:
+                          - homeassistant.action:
+                              action: fan.set_percentage
+                              data:
+                                entity_id: ${entity}
+                                percentage: '100'
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F1474"
+                              text_font: mdi_26
 
 script:
   - id: fn_${n}_update
@@ -93,8 +157,14 @@ script:
       - lambda: |-
           bool on = id(fn_${n}_s).state == "on";
           float p = id(fn_${n}_p).state;
-          int i = !on ? 0 : std::isnan(p) ? 3 : p <= 34 ? 1 : p <= 67 ? 2 : 3;
-          lv_buttonmatrix_set_button_ctrl(id(fn_${n})->obj, i, LV_BUTTONMATRIX_CTRL_CHECKED);
+          int lvl = !on ? 0 : std::isnan(p) ? 3 : p <= 34 ? 1 : p <= 67 ? 2 : 3;
+          lv_obj_t *b[] = {id(fn_${n}_0), id(fn_${n}_1), id(fn_${n}_2), id(fn_${n}_3)};
+          for (int i = 0; i < 4; i++) {
+            if (i == lvl) lv_obj_add_state(b[i], LV_STATE_CHECKED); else lv_obj_remove_state(b[i], LV_STATE_CHECKED);
+          }
+          static const char *names[] = {"Off", "Low", "Medium", "High"};
+          lv_label_set_text(id(fn_${n}_st), id(fn_${n}_s).state.empty() || id(fn_${n}_s).state == "unavailable" ? "--" : names[lvl]);
+          lv_obj_set_style_text_color(id(fn_${n}_st), lv_color_hex(on ? ${c_gold_sub} : ${c_dim}), 0);
 
 text_sensor:
   - platform: homeassistant

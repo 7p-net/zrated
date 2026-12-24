@@ -1,17 +1,13 @@
 # =============================================================================
 #  widgets/s3-tab-lights.yaml  -  Lights: one card of room rows, two columns
 #  Rows come from s3-light-row.yaml and their lights from s3-light-cell.yaml.
-#  Tap a light to toggle it; hold it to open the brightness panel on the right.
+#  Tap a light to toggle it; hold it for the brightness panel (s3-popups.yaml).
 #  vars: idx (tab position)
 #  Uses: ent_lights_all
 # =============================================================================
 
 packages:
   tab: !include {file: s3-tab-page.yaml, vars: {tab: lights, idx: '${idx}', page: pg_lights, label: Lights, icon: "\U000F0336"}}
-
-globals:
-  - id: dim_entity
-    type: std::string
 
 lvgl:
   pages:
@@ -69,137 +65,3 @@ lvgl:
                         text: All off
                         text_font: f_16
                         text_color: ${c_text}
-
-  # brightness panel (hold a light, here or on Home). On the top layer, above
-  # the tab bar; it closes itself after 15 s without a touch.
-  top_layer:
-    widgets:
-      - obj:
-          id: dim_scrim
-          x: 0
-          y: 0
-          width: ${cfg_screen_w}
-          height: ${cfg_screen_h}
-          styles: st_plain
-          bg_color: 0x000000
-          bg_opa: 50%
-          hidden: true
-          on_click:
-            - lvgl.widget.hide: [dim_scrim, dim_panel]
-      - obj:
-          id: dim_panel
-          x: 556
-          y: 60
-          width: 236
-          height: 412
-          styles: st_card
-          bg_opa: COVER
-          border_color: ${c_lit_line}
-          scrollable: false
-          hidden: true
-          widgets:
-            - label:
-                id: dim_title
-                x: 16
-                y: 16
-                width: 160
-                long_mode: DOT
-                text: ''
-                text_font: f_18
-                text_color: ${c_text}
-            - button:
-                x: 184
-                y: 6
-                width: 44
-                height: 40
-                styles: st_plain
-                on_click:
-                  - lvgl.widget.hide: [dim_scrim, dim_panel]
-                widgets:
-                  - label:
-                      align: CENTER
-                      text: "\U000F0156"
-                      text_font: mdi_20
-                      text_color: ${c_dim}
-            - label:
-                id: dim_pct
-                x: 0
-                y: 52
-                width: 236
-                text_align: CENTER
-                text: '--%'
-                text_font: f_36
-                text_color: ${c_gold}
-            - slider:
-                id: dim_slider
-                x: 82
-                y: 104
-                width: 72
-                height: 220
-                min_value: 1
-                max_value: 100
-                value: 50
-                radius: 14
-                bg_color: ${c_key}
-                bg_opa: COVER
-                border_color: ${c_key_line}
-                border_width: 1
-                indicator:
-                  bg_color: ${c_gold}
-                  radius: 14
-                knob:
-                  bg_opa: 0%
-                  border_width: 0
-                  shadow_width: 0
-                on_value:
-                  - lambda: |-
-                      char b[8];
-                      snprintf(b, sizeof(b), "%d%%", (int) x);
-                      lv_label_set_text(id(dim_pct), b);
-                on_release:
-                  - homeassistant.action:
-                      action: light.turn_on
-                      data:
-                        entity_id: !lambda 'return id(dim_entity);'
-                        brightness_pct: !lambda 'return (int) lv_slider_get_value(id(dim_slider));'
-            - button:
-                x: 16
-                y: 344
-                width: 204
-                height: 52
-                styles: st_btn
-                pressed:
-                  bg_color: ${c_press}
-                on_click:
-                  - homeassistant.action:
-                      action: light.turn_off
-                      data:
-                        entity_id: !lambda 'return id(dim_entity);'
-                  - lvgl.widget.hide: [dim_scrim, dim_panel]
-                widgets:
-                  - label:
-                      align: CENTER
-                      text: Turn off
-                      text_font: f_16
-                      text_color: ${c_text}
-  on_idle:
-    - timeout: 15s
-      then:
-        - lvgl.widget.hide: [dim_scrim, dim_panel]
-
-script:
-  - id: open_dim
-    parameters:
-      entity: std::string
-      title: std::string
-      pct: int
-    then:
-      - lambda: |-
-          id(dim_entity) = entity;
-          lv_label_set_text(id(dim_title), title.c_str());
-          int p = pct < 1 ? 1 : pct > 100 ? 100 : pct;
-          lv_slider_set_value(id(dim_slider), p, LV_ANIM_OFF);
-          char b[8];
-          snprintf(b, sizeof(b), "%d%%", pct);
-          lv_label_set_text(id(dim_pct), b);
-      - lvgl.widget.show: [dim_scrim, dim_panel]
