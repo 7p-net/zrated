@@ -52,3 +52,4 @@ text_sensor:
         - lambda: |-
             bool on = x == "on";
             lv_obj_set_style_text_color(id(sc_${n}_ico), lv_color_hex(on ? ${c_gold} : ${c_soft}), 0);
+            lv_obj_set_style_text_opa(id(sc_${n}_ico), on ? ${cfg_active_opa} : LV_OPA_COVER, 0);   // muted gold

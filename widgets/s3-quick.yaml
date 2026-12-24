@@ -51,3 +51,4 @@ script:
           lv_obj_t *b = id(qk_${slot});
           if (lit) lv_obj_add_state(b, LV_STATE_CHECKED); else lv_obj_remove_state(b, LV_STATE_CHECKED);
           lv_obj_set_style_text_color(id(qk_${slot}_ico), lv_color_hex(lit ? ${c_gold} : ${c_soft}), 0);
+          lv_obj_set_style_text_opa(id(qk_${slot}_ico), lit ? ${cfg_active_opa} : LV_OPA_COVER, 0);   // muted gold

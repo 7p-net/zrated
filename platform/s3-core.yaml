@@ -45,6 +45,7 @@ substitutions:
   c_gold: '0xF0B43C'             # accent: active tab, lit icon, primary button
   c_gold_hi: '0xF3DDA8'          # text on a lit button
   c_gold_sub: '0xD9B66A'         # state text on a lit button
+  cfg_active_opa: '191'          # opacity of an active (gold) icon, 0-255: 191 = 75 %, takes the glare off
   c_lit: '0x2A2314'              # face of a lit button
   c_lit_line: '0x5A4518'         # border of a lit button
   c_cool: '0x6CB8FF'
