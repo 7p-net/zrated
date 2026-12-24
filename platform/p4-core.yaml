@@ -10,7 +10,8 @@
 #  Events other files hook into with !extend (see README):
 #    script on_ha_connected    5 s after Home Assistant connects
 #    script settings_changed   a display or volume setting changed
-#  Written for LVGL 9.5 (ESPHome 2026.10) and newer: no lv_obj_set_hidden.
+#  Needs ESPHome 2026.11 or newer (esp32_hosted without active_high).
+#  Keep lambdas LVGL 9.5-safe: no lv_obj_set_hidden.
 # =============================================================================
 
 substitutions:
@@ -54,7 +55,7 @@ substitutions:
 esphome:
   name: ${device_name}
   friendly_name: ${friendly_name}
-  min_version: 2026.10.0
+  min_version: 2026.11.0
   on_boot:
     - priority: -100
       then:

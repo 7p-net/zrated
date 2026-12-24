@@ -76,7 +76,7 @@ A panel without a speaker leaves out `common/speaker.yaml` (the 4.3" panels will
 ## Rules that keep it working
 
 - New MDI icons must be added to the glyph list of the matching `mdi_*` font in the platform file, or they draw blank.
-- Code must build on ESPHome 2026.10 (LVGL 9.5) and newer. Use `lv_obj_set_flag(obj, LV_OBJ_FLAG_HIDDEN, v)`, not `lv_obj_set_hidden`.
+- Panels need ESPHome 2026.11 or newer. Keep lambdas LVGL 9.5-safe: Use `lv_obj_set_flag(obj, LV_OBJ_FLAG_HIDDEN, v)`, not `lv_obj_set_hidden`.
 - No `!secret` anywhere in this repo: ESPHome cannot read secrets inside remote packages.
 - Test a change on one panel before others pull `main`.
 
