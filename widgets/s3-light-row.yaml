@@ -16,9 +16,9 @@ lvgl:
               - obj:
                   id: lr_${room}
                   x: ${19 + col * 396}
-                  y: ${16 + row * 100}
+                  y: ${26 + row * 96}
                   width: 362
-                  height: 92
+                  height: 88
                   styles: st_plain
                   scrollable: false
                   layout:

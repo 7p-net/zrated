@@ -22,9 +22,9 @@ lvgl:
         - obj:
             id: set_display_card
             x: 8
-            y: 60
+            y: 66
             width: 388
-            height: 412
+            height: 406
             styles: st_card
             scrollable: false
             widgets:
@@ -36,9 +36,9 @@ lvgl:
                   text_color: ${c_dim}
         - obj:
             x: 404
-            y: 60
+            y: 66
             width: 388
-            height: 412
+            height: 406
             styles: st_card
             scrollable: false
             widgets:

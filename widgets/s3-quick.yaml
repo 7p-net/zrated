@@ -21,6 +21,9 @@ lvgl:
             scrollable: false
             pressed:
               bg_color: ${c_press}
+            checked:                    # keep the face: only the icon turns gold
+              bg_color: ${c_key}
+              border_color: ${c_key_line}
             widgets:
               - label:
                   id: qk_${slot}_ico

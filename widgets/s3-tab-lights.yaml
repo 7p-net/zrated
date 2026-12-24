@@ -24,21 +24,21 @@ lvgl:
             widgets:
               - obj:                    # left column frame
                   x: 8
-                  y: 8
+                  y: 14
                   width: 388
-                  height: 412
+                  height: 406
                   styles: st_card
                   clickable: false
               - obj:                    # right column frame
                   x: 404
-                  y: 8
+                  y: 14
                   width: 388
-                  height: 412
+                  height: 406
                   styles: st_card
                   clickable: false
               - button:
                   x: 596
-                  y: 340
+                  y: 330
                   width: 180
                   height: 56
                   styles: st_btn

@@ -15,9 +15,9 @@ lvgl:
         - obj:
             id: shades_card
             x: 8
-            y: 60
+            y: 66
             width: 388
-            height: 412
+            height: 406
             styles: st_card
             scrollable: false
             widgets:
@@ -68,9 +68,9 @@ lvgl:
         - obj:
             id: fans_card
             x: 404
-            y: 60
+            y: 66
             width: 388
-            height: 412
+            height: 406
             styles: st_card
             scrollable: false
             widgets:

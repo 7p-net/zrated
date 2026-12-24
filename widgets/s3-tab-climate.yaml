@@ -1,8 +1,8 @@
 # =============================================================================
 #  widgets/s3-tab-climate.yaml  -  Climate: set point, mode, fan, readings
-#  Layout of the original 4.3" panel: mode keys (off / cool / heat) down the
-#  left edge, fan key bottom-left, set-point dial in the middle with -/+ in
-#  its gap, readings bottom-right. Gray throughout; the chosen mode is white.
+#  Set-point dial on the left with -/+ in its gap, readings in the middle,
+#  mode keys (off / cool / heat) and the fan key down the right edge.
+#  Gray throughout; the chosen mode is white.
 #  vars: idx (tab position)
 #  Uses: ent_climate, cfg_climate_min/max/step, ent_hvac_fan_switch (on = High),
 #        ent_outdoor_temp, ent_supply_temp, ent_hvac_current, ent_dehumidifier
@@ -20,19 +20,21 @@ lvgl:
   pages:
     - id: !extend pg_climate
       widgets:
-        # ---- mode keys, left edge
+        # ---- mode keys, down the right edge
         - button:
             id: cl_off
-            x: 16
-            y: 72
-            width: 68
-            height: 68
+            x: 712
+            y: 104
+            width: 72
+            height: 72
             styles: st_key
             scrollable: false
             text_color: ${c_dim}
             pressed:
               bg_color: ${c_press}
             checked:
+              bg_color: ${c_key}
+              border_color: ${c_key_line}
               text_color: ${c_text}
             on_click:
               - homeassistant.action:
@@ -48,16 +50,18 @@ lvgl:
                   text_font: mdi_36
         - button:
             id: cl_cool
-            x: 16
-            y: 152
-            width: 68
-            height: 68
+            x: 712
+            y: 188
+            width: 72
+            height: 72
             styles: st_key
             scrollable: false
             text_color: ${c_dim}
             pressed:
               bg_color: ${c_press}
             checked:
+              bg_color: ${c_key}
+              border_color: ${c_key_line}
               text_color: ${c_text}
             on_click:
               - homeassistant.action:
@@ -73,16 +77,18 @@ lvgl:
                   text_font: mdi_36
         - button:
             id: cl_heat
-            x: 16
-            y: 232
-            width: 68
-            height: 68
+            x: 712
+            y: 272
+            width: 72
+            height: 72
             styles: st_key
             scrollable: false
             text_color: ${c_dim}
             pressed:
               bg_color: ${c_press}
             checked:
+              bg_color: ${c_key}
+              border_color: ${c_key_line}
               text_color: ${c_text}
             on_click:
               - homeassistant.action:
@@ -96,13 +102,13 @@ lvgl:
                   align: CENTER
                   text: "\U000F0238"
                   text_font: mdi_36
-        # ---- fan key, bottom-left (tap: low <-> high)
+        # ---- fan key, last in the column (tap: low <-> high)
         - button:
             id: cl_fan
-            x: 16
-            y: 396
-            width: 68
-            height: 68
+            x: 712
+            y: 356
+            width: 72
+            height: 72
             styles: st_key
             scrollable: false
             text_color: ${c_soft}
@@ -119,13 +125,13 @@ lvgl:
                   align: CENTER
                   text: "\U000F1472"
                   text_font: mdi_36
-        # ---- set-point dial, centred, open at the bottom for -/+
+        # ---- set-point dial, left, centred top to bottom; -/+ in its gap
         - arc:
             id: cl_arc
-            x: 240
-            y: 66
-            width: 320
-            height: 320
+            x: 60
+            y: 100
+            width: 300
+            height: 300
             min_value: ${((cfg_climate_min | float) * 2) | int}
             max_value: ${((cfg_climate_max | float) * 2) | int}
             value: 144
@@ -152,34 +158,34 @@ lvgl:
               - script.execute: cl_send
         - label:
             id: cl_action
-            x: 240
-            y: 150
-            width: 320
+            x: 60
+            y: 182
+            width: 300
             text_align: CENTER
             text: ''
             text_font: f_18
             text_color: ${c_soft}
         - label:
             id: cl_sp_lbl
-            x: 240
-            y: 190
-            width: 320
+            x: 60
+            y: 218
+            width: 300
             text_align: CENTER
             text: '--'
             text_font: f_64
             text_color: ${c_text}
         - label:
             id: cl_inside
-            x: 240
-            y: 268
-            width: 320
+            x: 60
+            y: 294
+            width: 300
             text_align: CENTER
             text: Inside --
             text_font: f_16
             text_color: ${c_soft}
         - button:
-            x: 320
-            y: 322
+            x: 126
+            y: 384
             width: 64
             height: 64
             styles: st_plain
@@ -199,8 +205,8 @@ lvgl:
                   text_font: mdi_36
                   text_color: ${c_soft}
         - button:
-            x: 416
-            y: 322
+            x: 230
+            y: 384
             width: 64
             height: 64
             styles: st_plain
@@ -219,12 +225,12 @@ lvgl:
                   text: "\U000F0415"
                   text_font: mdi_36
                   text_color: ${c_soft}
-        # ---- readings, bottom-right
+        # ---- readings, between the dial and the keys
         - label:
             id: cl_read
-            x: 564
-            y: 340
-            width: 220
+            x: 380
+            y: 196
+            width: 310
             text_align: RIGHT
             text: ''
             text_font: f_18

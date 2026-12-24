@@ -54,6 +54,7 @@ lvgl:
                           bg_color: ${c_press}
                           bg_opa: COVER
                         checked:
+                          bg_opa: 0%
                           text_color: ${c_text}
                         text_color: ${c_dim}
                         on_click:
@@ -78,6 +79,7 @@ lvgl:
                           bg_color: ${c_press}
                           bg_opa: COVER
                         checked:
+                          bg_opa: 0%
                           text_color: ${c_text}
                         text_color: ${c_dim}
                         on_click:
@@ -103,6 +105,7 @@ lvgl:
                           bg_color: ${c_press}
                           bg_opa: COVER
                         checked:
+                          bg_opa: 0%
                           text_color: ${c_text}
                         text_color: ${c_dim}
                         on_click:
@@ -128,6 +131,7 @@ lvgl:
                           bg_color: ${c_press}
                           bg_opa: COVER
                         checked:
+                          bg_opa: 0%
                           text_color: ${c_text}
                         text_color: ${c_dim}
                         on_click:
