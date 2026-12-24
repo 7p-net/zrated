@@ -344,7 +344,7 @@ lvgl:
 globals:
   - id: hv_hist                # 3 series x 48 half-hour samples
     type: std::array<float, 144>
-    initial_value: '{}'
+    initial_value: 'std::array<float, 144>{}'   # typed: a bare {} is ambiguous from ESPHome 2026.12
   - id: hv_hist_n
     type: int
     initial_value: '0'
