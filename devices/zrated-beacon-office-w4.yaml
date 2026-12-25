@@ -1,6 +1,6 @@
 # =============================================================================
 #  devices/zrated-beacon-office-w4.yaml  -  house beacon, office, Waveshare 4.3"
-#  No speaker on the 4.3" panels: no alerts sound, no announcements.
+#  No speaker on the 4.3" panels: notification pop-up only, silent.
 # =============================================================================
 
 substitutions:
@@ -26,6 +26,8 @@ packages:
   boot: !include ../common/boot.yaml
   # ---- this panel's screens, then the house's entity ids and theme (last: overrides defaults)
   layout: !include ../houses/beacon/layout-s3-4.yaml
+  # after layout so the alert draws above its pop-ups
+  alerts: !include ../common/alerts.yaml
   house: !include ../houses/beacon/house.yaml
 
   # ---- Home quick buttons: the only room-specific part of a 4.3" panel.

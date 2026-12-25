@@ -81,8 +81,7 @@ lvgl:
             - lvgl.widget.hide: ov_alert
           widgets:
             - obj:
-                x: 212
-                y: 150
+                align: CENTER          # fits 800x480 and 1024x600
                 width: 600
                 height: 300
                 styles: st_card
