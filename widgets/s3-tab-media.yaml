@@ -1,7 +1,7 @@
 # =============================================================================
 #  widgets/s3-tab-media.yaml  -  Media: what the house speaker is playing
-#  Album art left; station, title, artist, album right-justified (long lines
-#  scroll); transport
+#  Album art left; station, title, artist, album right-justified (a long title
+#  scrolls); transport
 #  and volume as two grouped controls side by side; six stations along the bottom. The panel has no
 #  speaker of its own: everything here drives ent_media_player.
 #  Needs widgets/p4-data-media.yaml (shared media data) in the layout first.
@@ -35,7 +35,7 @@ lvgl:
             y: 80
             width: 428
             text_align: RIGHT
-            long_mode: SCROLL_CIRCULAR
+            long_mode: DOT
             text: ''
             text_font: f_16
             text_color: ${c_gold}
@@ -56,7 +56,7 @@ lvgl:
             y: 150
             width: 428
             text_align: RIGHT
-            long_mode: SCROLL_CIRCULAR
+            long_mode: DOT
             text: ''
             text_font: f_20
             text_color: ${c_gold}
@@ -66,7 +66,7 @@ lvgl:
             y: 180
             width: 428
             text_align: RIGHT
-            long_mode: SCROLL_CIRCULAR
+            long_mode: DOT
             text: ''
             text_font: f_18
             text_color: ${c_gold}
