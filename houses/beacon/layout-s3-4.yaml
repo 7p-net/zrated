@@ -65,4 +65,4 @@ packages:
   set_2: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 2, number: n_dim_to, name: Dim after, unit: min}}
   set_3: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 3, number: n_off_to, name: Sleep screen after, unit: min}}
   set_4: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 4, number: n_blank_to, name: Screen off after, unit: min}}
-  set_5: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 5, number: n_home_to, name: Home after, unit: min}}
+  set_5: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 5, number: n_home_to, name: Home screen, unit: min}}
