@@ -1,0 +1,106 @@
+# =============================================================================
+#  hw/p4-battery.yaml  -  battery level from the CrowPanel's STC8 helper MCU
+#  The CrowPanel Advanced boards have no battery ADC pin; the STC8 on the I2C
+#  bus (0x2F, Elecrow register map) reports it: u32 millivolts at 0x04,
+#  percent at 0x08, state at 0x09 (0 idle, 1 charging, 2 full, 3 on battery,
+#  4 error). Proven on the 10" board.
+#  Adds Battery Level / Voltage / State to Home Assistant and a Battery row to
+#  the Settings Device card. The row stays hidden until the STC8 answers with
+#  a real reading, so a board without one shows nothing; after three failed
+#  reads in a row polling stops until the next boot.
+#  Needs: hw/p4-hw-crowpanel-*.yaml (bus_a), widgets/p4-tab-settings.yaml.
+# =============================================================================
+
+substitutions:
+  cfg_batt_address: '0x2F'          # STC8 I2C address
+  cfg_batt_interval: 15s            # how often to read it
+
+i2c_device:
+  - id: stc8
+    i2c_id: bus_a
+    address: ${cfg_batt_address}
+
+globals:
+  - id: batt_fail
+    type: int
+    initial_value: '0'
+
+sensor:
+  - platform: template
+    id: batt_level
+    name: Battery Level
+    unit_of_measurement: '%'
+    device_class: battery
+    state_class: measurement
+    accuracy_decimals: 0
+    update_interval: never
+  - platform: template
+    id: batt_volts
+    name: Battery Voltage
+    unit_of_measurement: V
+    device_class: voltage
+    state_class: measurement
+    accuracy_decimals: 2
+    update_interval: ${cfg_batt_interval}
+    lambda: |-
+      if (id(batt_fail) >= 3) return {};          // no STC8 on this board: stop asking
+      uint8_t b[12];
+      for (int i = 0; i < 12; i++) {
+        if (!id(stc8).read_byte((uint8_t) i, &b[i])) {
+          id(batt_fail)++;
+          return NAN;
+        }
+      }
+      id(batt_fail) = 0;
+      // millivolts are a u32 at 0x04; the STC8 is an 8051, so accept either byte order
+      uint32_t le = (uint32_t) b[4] | ((uint32_t) b[5] << 8) | ((uint32_t) b[6] << 16) | ((uint32_t) b[7] << 24);
+      uint32_t be = ((uint32_t) b[4] << 24) | ((uint32_t) b[5] << 16) | ((uint32_t) b[6] << 8) | (uint32_t) b[7];
+      uint32_t mv = (le >= 2000 && le <= 5000) ? le : ((be >= 2000 && be <= 5000) ? be : 0);
+      static const char *const st[] = {"Idle", "Charging", "Full", "On battery", "Error"};
+      id(batt_state).publish_state(b[9] < 5 ? st[b[9]] : "Unknown");
+      if (b[8] <= 100 && mv > 0) id(batt_level).publish_state(b[8]);
+      if (mv == 0) return NAN;
+      return mv / 1000.0f;
+    on_value:
+      then:
+        - lambda: |-
+            bool ok = !std::isnan(x) && !std::isnan(id(batt_level).state);
+            lv_obj_set_hidden(id(set_batt_lbl), !ok);
+            lv_obj_set_hidden(id(set_batt), !ok);
+            if (!ok) return;
+            char t[40];
+            snprintf(t, sizeof(t), "%.0f%%  %s", id(batt_level).state, id(batt_state).state.c_str());
+            lv_label_set_text(id(set_batt), t);
+
+text_sensor:
+  - platform: template
+    id: batt_state
+    name: Battery State
+    icon: mdi:battery-charging
+
+lvgl:
+  pages:
+    - id: !extend pg_settings
+      widgets:
+        - obj:
+            id: !extend set_dev_card
+            widgets:
+              - label:
+                  id: set_batt_lbl
+                  x: 20
+                  y: 280
+                  hidden: true
+                  text: Battery
+                  text_font: f_16
+                  text_color: ${c_dim}
+              - label:
+                  id: set_batt
+                  x: 188
+                  y: 280
+                  width: 300
+                  hidden: true
+                  text_align: RIGHT
+                  long_mode: DOT
+                  text: '--'
+                  text_font: f_16
+                  text_color: ${c_text}

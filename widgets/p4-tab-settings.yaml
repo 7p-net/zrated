@@ -1,7 +1,7 @@
 # =============================================================================
 #  widgets/p4-tab-settings.yaml  -  Settings (opened from the gear in the top bar)
 #  Display (timers and brightness, each a - value + group), Sound (alert and
-#  announcement volume, each with a play button to test it), Device (this panel / connection / status, Restart).
+#  announcement volume, each with a play button to test it), Device (this panel / connection / status, Battery where the board reports one, Restart).
 #  Needs common/display-power, common/screensaver, common/speaker,
 #  common/alerts, common/home-return. Include last.
 # =============================================================================
@@ -763,6 +763,7 @@ lvgl:
                         text_color: ${c_soft}
         # ---- DEVICE
         - obj:
+            id: set_dev_card
             x: 512
             y: 228
             width: 508
@@ -794,13 +795,13 @@ lvgl:
                   text_color: ${c_text}
               - label:
                   x: 20
-                  y: 76
+                  y: 74
                   text: Name
                   text_font: f_16
                   text_color: ${c_dim}
               - label:
                   x: 188
-                  y: 76
+                  y: 74
                   width: 300
                   text_align: RIGHT
                   long_mode: DOT
@@ -809,7 +810,7 @@ lvgl:
                   text_color: ${c_text}
               - obj:                    # group divider
                   x: 20
-                  y: 110
+                  y: 104
                   width: 468
                   height: 1
                   styles: st_plain
@@ -817,13 +818,13 @@ lvgl:
                   bg_opa: COVER
               - label:
                   x: 20
-                  y: 118
+                  y: 112
                   text: Wi-Fi
                   text_font: f_16
                   text_color: ${c_dim}
               - obj:
                   x: 188
-                  y: 116
+                  y: 110
                   width: 300
                   height: 24
                   styles: st_plain
@@ -851,14 +852,14 @@ lvgl:
                         text_color: ${c_text}
               - label:
                   x: 20
-                  y: 146
+                  y: 138
                   text: IP address
                   text_font: f_16
                   text_color: ${c_dim}
               - label:
                   id: set_ip
                   x: 188
-                  y: 146
+                  y: 138
                   width: 300
                   text_align: RIGHT
                   long_mode: DOT
@@ -867,13 +868,13 @@ lvgl:
                   text_color: ${c_text}
               - label:
                   x: 20
-                  y: 174
+                  y: 164
                   text: Home Assistant
                   text_font: f_16
                   text_color: ${c_dim}
               - obj:
                   x: 188
-                  y: 172
+                  y: 162
                   width: 300
                   height: 24
                   styles: st_plain
@@ -901,7 +902,7 @@ lvgl:
                         text_color: ${c_text}
               - obj:                    # group divider
                   x: 20
-                  y: 208
+                  y: 194
                   width: 468
                   height: 1
                   styles: st_plain
@@ -909,14 +910,14 @@ lvgl:
                   bg_opa: COVER
               - label:
                   x: 20
-                  y: 216
+                  y: 202
                   text: Presence
                   text_font: f_16
                   text_color: ${c_dim}
               - label:
                   id: set_presence
                   x: 188
-                  y: 216
+                  y: 202
                   width: 300
                   text_align: RIGHT
                   long_mode: DOT
@@ -925,14 +926,14 @@ lvgl:
                   text_color: ${c_text}
               - label:
                   x: 20
-                  y: 244
+                  y: 228
                   text: Uptime
                   text_font: f_16
                   text_color: ${c_dim}
               - label:
                   id: set_up
                   x: 188
-                  y: 244
+                  y: 228
                   width: 300
                   text_align: RIGHT
                   long_mode: DOT
@@ -941,14 +942,14 @@ lvgl:
                   text_color: ${c_text}
               - label:
                   x: 20
-                  y: 272
+                  y: 254
                   text: Firmware
                   text_font: f_16
                   text_color: ${c_dim}
               - label:
                   id: set_fw
                   x: 188
-                  y: 272
+                  y: 254
                   width: 300
                   text_align: RIGHT
                   long_mode: DOT
@@ -957,9 +958,9 @@ lvgl:
                   text_color: ${c_text}
               - button:
                   x: 20
-                  y: 300
+                  y: 312                  # bottom of the card; a Battery row (hw/p4-battery.yaml) sits above it at y 280
                   width: 468
-                  height: 52
+                  height: 44
                   styles: st_btn
                   radius: 12
                   scrollable: false

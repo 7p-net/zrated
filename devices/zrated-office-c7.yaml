@@ -33,6 +33,7 @@ packages:
   platform: !include ../platform/p4-core.yaml
   hw: !include ../hw/p4-hw-crowpanel-7.yaml
   audio: !include ../hw/p4-audio-v1.yaml
+  battery: !include ../hw/p4-battery.yaml    # STC8 battery; its Device-card row hides itself if the board has none
   # ---- shared functions (common/)
   popups: !include ../common/popups.yaml
   alerts: !include ../common/alerts.yaml
