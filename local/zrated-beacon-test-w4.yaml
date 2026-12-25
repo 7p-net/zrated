@@ -1,0 +1,39 @@
+# =============================================================================
+#  local/zrated-beacon-test-w4.yaml  -  the ESPHome dashboard file for the
+#  test 4.3" Waveshare panel (was zrated-test, waveshare4.yaml)
+#  Paste this over the panel's YAML in ESPHome. Everything else comes from
+#  github.com/7p-net/zrated; only secrets and the Home Assistant address live here.
+#  secrets.yaml needs: wifi_ssid, wifi_password, api_key
+#  (+ ota_password for the first install only)
+#  Keep logo.bmp and blank_album.bmp in /config/esphome/custom/.
+# =============================================================================
+
+substitutions:
+  cfg_ha_url: http://ha.7p.net   # HA as the panel reaches it, by IP or DNS name (not .local)
+
+packages:
+  zrated:
+    url: https://github.com/7p-net/zrated
+    ref: main
+    files: [devices/zrated-beacon-test-w4.yaml]
+    refresh: 300s        # "always" while testing a fresh push
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # First install after the rename only: reach the panel at its old name,
+  # then delete this line.
+  use_address: zrated-test.local
+
+api:
+  encryption:
+    key: !secret api_key
+
+# OTA is encrypted with the same api_key. The panel still runs the old
+# firmware, which expects its OTA password, so the first install sends both;
+# after it succeeds, delete the two lines marked "first install".
+ota:
+  - platform: esphome
+    encryption:
+      allow_plaintext_upload: true     # first install only
+    password: !secret ota_password     # first install only

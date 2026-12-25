@@ -1,0 +1,44 @@
+# =============================================================================
+#  devices/zrated-beacon-bedroom-w4.yaml  -  house beacon, bedroom, Waveshare 4.3"
+#  No speaker on the 4.3" panels: no alerts sound, no announcements.
+# =============================================================================
+
+substitutions:
+  device_name: zrated-beacon-bedroom-w4
+  friendly_name: zrated-beacon-bedroom-w4
+  cfg_location: Bedroom
+  cfg_clock_24h: 'true'
+  # ---- screensaver sized for 800x480
+  cfg_sleep_clock_x: '-170'
+  cfg_gear_canvas: '240'
+  cfg_gear_clock_clear: '420'
+  cfg_gear_module_min: '11'
+  cfg_gear_module_max: '15'
+
+packages:
+  # ---- platform and hardware
+  platform: !include ../platform/s3-core.yaml
+  hw: !include ../hw/s3-hw-waveshare-4-3b.yaml
+  # encoder: !include ../hw/s3-encoder-volume.yaml   # only if a volume knob is fitted
+  # ---- shared functions (common/)
+  screensaver: !include ../common/screensaver.yaml
+  display_power: !include ../common/display-power.yaml
+  boot: !include ../common/boot.yaml
+  # ---- this panel's screens, then the house's entity ids and theme (last: overrides defaults)
+  layout: !include ../houses/beacon/layout-s3-4.yaml
+  house: !include ../houses/beacon/house.yaml
+
+  # ---- Home quick buttons: the only room-specific part of a 4.3" panel.
+  # Slots 0 1 / 2 3 fill the 2x2 block beside the clock; any kind in any slot,
+  # fewer than four is fine. Kinds (widgets/s3-quick-*.yaml):
+  #   light   entity, name, icon        tap toggles, hold: brightness panel
+  #   cover   entity, name, icon        tap opens / closes, hold: shade panel
+  #   fan     entity, name, icon        tap toggles, hold: fan speed panel
+  #   media   entity, name              play / pause
+  #   action  action, entity, name, icon, sub   one-tap scene, script, switch...
+  # Size and position: cfg_qk_w / _h / _gap / _x / _y in substitutions.
+  # An icon must be in the icon lists in platform/s3-core.yaml.
+  qk_0: !include {file: ../widgets/s3-quick-light.yaml, vars: {slot: 0, entity: light.bedroom_lamp, name: Lamp, icon: "\U000F06B5"}}
+  qk_1: !include {file: ../widgets/s3-quick-cover.yaml, vars: {slot: 1, entity: cover.somfy_bedroom, name: Shade, icon: "\U000F1A6C"}}
+  qk_2: !include {file: ../widgets/s3-quick-media.yaml, vars: {slot: 2, entity: '${ent_media_player}', name: Music}}
+  qk_3: !include {file: ../widgets/s3-quick-fan.yaml, vars: {slot: 3, entity: fan.fan_bedroom, name: Fan, icon: "\U000F1797"}}

@@ -97,7 +97,9 @@ A panel without a speaker leaves out `common/speaker.yaml`. The 4.3" panels have
 | `zrated-office-10` | alpha | CrowPanel 10", audio V1 | builds from this repo (not yet flashed) |
 | `zrated-bedroom` (alpha) | alpha | Waveshare 4.3" | planned (S3 core) |
 | `zrated-beacon-office-w4` | beacon | Waveshare 4.3B | builds from this repo (was `zrated-office`) |
-| `zrated-bedroom` (beacon) | beacon | Waveshare 4.3B | planned (S3 core) |
+| `zrated-beacon-bedroom-w4` | beacon | Waveshare 4.3B | ready to flash (was `zrated-bedroom`, waveshare2.yaml) |
+| `zrated-beacon-living-w4` | beacon | Waveshare 4.3B | ready to flash (was `zrated-living`, waveshare3.yaml) |
+| `zrated-beacon-test-w4` | beacon | Waveshare 4.3B | ready to flash (was `zrated-test`, waveshare4.yaml) |
 
 Until a panel shows "builds from this repo", it keeps using its old repository
 (its previous repository).

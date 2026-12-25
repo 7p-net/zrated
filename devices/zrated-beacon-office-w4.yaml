@@ -37,7 +37,7 @@ packages:
   #   media   entity, name              play / pause
   #   action  action, entity, name, icon, sub   one-tap scene, script, switch...
   # Size and position: cfg_qk_w / _h / _gap / _x / _y in substitutions.
-  # An icon must be in the mdi_36 list in platform/s3-core.yaml.
+  # An icon must be in the icon lists in platform/s3-core.yaml.
   qk_0: !include {file: ../widgets/s3-quick-light.yaml, vars: {slot: 0, entity: light.office_lamp, name: Lamp, icon: "\U000F06B5"}}
   qk_1: !include {file: ../widgets/s3-quick-cover.yaml, vars: {slot: 1, entity: cover.somfy_office, name: Shade, icon: "\U000F1A6C"}}
   qk_2: !include {file: ../widgets/s3-quick-media.yaml, vars: {slot: 2, entity: '${ent_media_player}', name: Music}}
