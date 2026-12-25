@@ -34,9 +34,9 @@ substitutions:
   cfg_qk_x: 420
   cfg_qk_y: 162
   # ---- theme (house files override any of these)
-  c_bg: '0x0E0F11'
-  c_bg2: '0x0E0F11'
-  c_bar: '0x0E0F11'
+  c_bg: '0x000000'               # pages: pure black, as on the original 4.3" (crisp text)
+  c_bg2: '0x000000'
+  c_bar: '0x0E0F11'              # tab bar stays dark gray
   c_card: '0x16181B'
   c_line: '0x24272B'
   c_key: '0x1C1F22'              # button face
