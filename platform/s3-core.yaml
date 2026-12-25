@@ -37,7 +37,7 @@ substitutions:
   c_bg: '0x000000'               # pages: pure black, as on the original 4.3" (crisp text)
   c_bg2: '0x000000'
   c_bar: '0x0E0F11'              # tab bar stays dark gray
-  c_card: '0x141518'             # cards: a touch of gray on the black page
+  c_card: '0x0E0F11'             # cards: the original dark gray (same as the tab bar) on black
   c_line: '0x24272B'
   c_key: '0x1C1F22'              # button face
   c_key_line: '0x2A2D31'         # button border
