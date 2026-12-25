@@ -4,6 +4,7 @@
 # =============================================================================
 
 substitutions:
+  cfg_home_return_default: '0'     # back-to-Home off until set in Settings (keeps this panel's behaviour)
   device_name: zrated-office-10
   friendly_name: zrated-office-10
   # HA builds this from the friendly name; confirm it after the first connect
@@ -22,6 +23,7 @@ packages:
   screensaver: !include ../common/screensaver.yaml
   display_power: !include ../common/display-power.yaml
   boot: !include ../common/boot.yaml
+  home_return: !include ../common/home-return.yaml
   # ---- this panel's screens, then the house's entity ids and theme (last: overrides defaults)
   layout: !include ../houses/alpha/layout-p4-10.yaml
   house: !include ../houses/alpha/house.yaml

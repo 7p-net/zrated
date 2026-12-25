@@ -7,6 +7,7 @@
 
 substitutions:
   device_name: zrated-office-7
+  cfg_clock_24h: 'true'            # 24 h clock (tab bar and screensaver)
   friendly_name: zrated-office-7
   # HA builds this from the friendly name; confirm it after the first connect
   ent_self_media_player: media_player.z_rated_office_7_speaker
@@ -23,6 +24,7 @@ packages:
   screensaver: !include ../common/screensaver.yaml
   display_power: !include ../common/display-power.yaml
   boot: !include ../common/boot.yaml
+  home_return: !include ../common/home-return.yaml
   # ---- this panel's screens, then the house's entity ids and theme (last: overrides defaults)
   layout: !include ../houses/beacon/layout-p4-7.yaml
   house: !include ../houses/beacon/house.yaml

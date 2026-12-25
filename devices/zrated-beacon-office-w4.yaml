@@ -24,6 +24,7 @@ packages:
   screensaver: !include ../common/screensaver.yaml
   display_power: !include ../common/display-power.yaml
   boot: !include ../common/boot.yaml
+  home_return: !include ../common/home-return.yaml
   # ---- this panel's screens, then the house's entity ids and theme (last: overrides defaults)
   layout: !include ../houses/beacon/layout-s3-4.yaml
   # after layout so the alert draws above its pop-ups

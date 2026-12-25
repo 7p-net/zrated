@@ -15,6 +15,7 @@
 # =============================================================================
 
 substitutions:
+  cfg_clock_24h: 'false'          # 'true' for a 24 h clock (tab bar and screensaver)
   device_name: zrated-panel
   friendly_name: Z-Rated Panel
   cfg_ha_url: http://homeassistant.local
@@ -96,7 +97,8 @@ interval:
           char b[24];
           int h = t.hour % 12;
           if (h == 0) h = 12;
-          snprintf(b, sizeof(b), "%d:%02d %s", h, t.minute, t.hour < 12 ? "AM" : "PM");
+          if (${cfg_clock_24h}) snprintf(b, sizeof(b), "%02d:%02d", t.hour, t.minute);
+          else snprintf(b, sizeof(b), "%d:%02d %s", h, t.minute, t.hour < 12 ? "AM" : "PM");
           if (strcmp(lv_label_get_text(id(lbl_time)), b) != 0) lv_label_set_text(id(lbl_time), b);
           t.strftime(b, sizeof(b), "%a, %b %d");
           if (strcmp(lv_label_get_text(id(lbl_date)), b) != 0) lv_label_set_text(id(lbl_date), b);

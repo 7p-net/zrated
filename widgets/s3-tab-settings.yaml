@@ -7,10 +7,6 @@
 # =============================================================================
 
 lvgl:
-  on_idle:                       # back to Home after n_home_to minutes without a touch
-    - timeout: !lambda 'return id(n_home_to).state > 0 ? (uint32_t) (id(n_home_to).state * 60000) : 0xFFFFFFF0;'
-      then:
-        - lvgl.page.show: pg_home
   pages:
     - id: pg_settings
       bg_color: ${c_bg}
@@ -322,16 +318,3 @@ text_sensor:
             if (a.empty() || a == "unknown" || a == "unavailable" || a == "None") a = "Away";
             lv_label_set_text(id(set_presence), a.c_str());
 
-# ---- go back to Home after a while without a touch (Settings > Display > Home after)
-number:
-  - platform: template
-    id: n_home_to
-    name: Timeout Home
-    optimistic: true
-    restore_value: true
-    min_value: 0
-    max_value: 60
-    step: 1
-    initial_value: ${cfg_home_return_default}
-    unit_of_measurement: min
-    entity_category: config

@@ -1,6 +1,7 @@
 # =============================================================================
 #  widgets/p4-tab-settings.yaml  -  Settings: display, sound, device. Include last.
-#  Needs common/display-power, common/screensaver, common/speaker, common/alerts.
+#  Needs common/display-power, common/screensaver, common/speaker, common/alerts,
+#  common/home-return.
 # =============================================================================
 
 packages:
@@ -31,6 +32,7 @@ script:
           put(id(set_dimlvl), id(n_dimlvl).state, "%");
           put(id(set_dim_to), id(n_dim_to).state, "");
           put(id(set_off_to), id(n_off_to).state, "");
+          put(id(set_home_to), id(n_home_to).state, "");
           snprintf(b, sizeof(b), "%.0f%%", id(n_alert).state);
           lv_label_set_text(id(set_alert), b);
           snprintf(b, sizeof(b), "%.0f%%", id(n_announce).state);
@@ -52,7 +54,7 @@ lvgl:
             x: 8
             y: 64
             width: 500
-            height: 330
+            height: 398
             styles: st_card
             scrollable: false
             widgets:
@@ -351,6 +353,78 @@ lvgl:
                   on_click:
                     - number.increment:
                         id: n_off_to
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: +
+                        text_font: f_26
+              - label:
+                  x: 14
+                  y: 330
+                  text: Home screen (min)
+                  text_font: f_16
+                  text_color: ${c_text}
+              - button:
+                  x: 252
+                  y: 316
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: ${c_press}
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.decrement:
+                        id: n_home_to
+                        cycle: false
+                  widgets:
+                    - label:
+                        align: CENTER
+                        text: '-'
+                        text_font: f_26
+              - obj:
+                  x: 322
+                  y: 316
+                  width: 80
+                  height: 52
+                  styles: st_plain
+                  scrollable: false
+                  widgets:
+                    - label:
+                        id: set_home_to
+                        text: --
+                        text_font: f_18
+                        text_color: ${c_text}
+                        align: CENTER
+              - button:
+                  x: 406
+                  y: 316
+                  width: 66
+                  height: 52
+                  styles: st_btn
+                  scrollable: false
+                  pressed:
+                    bg_color: ${c_press}
+                    bg_opa: COVER
+                  checked:
+                    bg_color: ${c_btn_top}
+                    bg_grad_color: ${c_btn_bot}
+                    bg_opa: COVER
+                    border_color: ${c_gold}
+                    border_width: 2
+                    text_color: ${c_text}
+                  on_click:
+                    - number.increment:
+                        id: n_home_to
                         cycle: false
                   widgets:
                     - label:

@@ -1,0 +1,30 @@
+# =============================================================================
+#  common/home-return.yaml  -  back to the Home page after a while without a touch
+#  Setting n_home_to (minutes, 0 = never; HA: "Timeout Home"). Needs a page
+#  with id pg_home. The panel's Settings tab shows it as "Home screen".
+# =============================================================================
+
+substitutions:
+  cfg_home_return_default: '5'     # minutes, until changed in Settings
+
+number:
+  - platform: template
+    id: n_home_to
+    name: Timeout Home
+    optimistic: true
+    restore_value: true
+    min_value: 0
+    max_value: 60
+    step: 1
+    initial_value: ${cfg_home_return_default}
+    unit_of_measurement: min
+    entity_category: config
+    on_value:
+      then:
+        - script.execute: settings_changed
+
+lvgl:
+  on_idle:
+    - timeout: !lambda 'return id(n_home_to).state > 0 ? (uint32_t) (id(n_home_to).state * 60000) : 0xFFFFFFF0;'
+      then:
+        - lvgl.page.show: pg_home

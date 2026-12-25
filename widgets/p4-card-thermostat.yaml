@@ -25,6 +25,7 @@ lvgl:
                   id: th_title
                   x: 38
                   y: 10
+                  recolor: true
                   text: THERMOSTAT
                   text_font: f_14
                   text_color: ${c_dim}
@@ -341,7 +342,13 @@ text_sensor:
       then:
         - lvgl.label.update:
             id: th_title
-            text: !lambda 'std::string s = "THERMOSTAT \xC2\xB7 "; for (auto c : x) s += (char) toupper(c); return s;'
+            text: !lambda |-
+              // the action word lights blue when cooling, orange when heating
+              std::string w; for (auto c : x) w += (char) toupper(c);
+              const char *col = x == "cooling" ? "${c_cool}" : x == "heating" ? "${c_heat}" : nullptr;
+              std::string s = "THERMOSTAT \xC2\xB7 ";
+              if (col) s += std::string("#") + (col + 2) + " " + w + "#"; else s += w;
+              return s;
   - platform: homeassistant
     id: hvac_fan_state
     entity_id: ${ent_hvac_fan_switch}
