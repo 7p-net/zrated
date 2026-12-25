@@ -14,13 +14,13 @@ lvgl:
             widgets:
               - label:
                   x: 18
-                  y: ${65 + n * 66}
+                  y: ${59 + n * 58}
                   text: ${name}
                   text_font: f_16
                   text_color: ${c_dim}
               - obj:                    # - value + as one group (same style as the media volume)
                   x: 190
-                  y: ${50 + n * 66}
+                  y: ${44 + n * 58}
                   width: 180
                   height: 52
                   styles: st_plain

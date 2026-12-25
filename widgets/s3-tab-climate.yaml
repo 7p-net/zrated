@@ -1,8 +1,8 @@
 # =============================================================================
 #  widgets/s3-tab-climate.yaml  -  Climate: set point, mode, fan, readings
 #  Mode keys (off / cool / heat), a gap, and the fan key down the left edge;
-#  set-point dial in the centre with -/+ in its gap; readings on the right
-#  (gray names, white values).
+#  set-point dial in the centre, sized like the legacy panel, with -/+
+#  tucked into its base; readings right-justified at the bottom right.
 #  Gray throughout; the chosen mode is white.
 #  vars: idx (tab position)
 #  Uses: ent_climate, cfg_climate_min/max/step, ent_hvac_fan_switch (on = High),
@@ -129,13 +129,13 @@ lvgl:
                   align: CENTER
                   text: "\U000F1472"
                   text_font: mdi_28
-        # ---- set-point dial in the centre; -/+ in its gap
+        # ---- set-point dial in the centre (legacy size); -/+ partly inside its base
         - arc:
             id: cl_arc
-            x: 250
-            y: 100
-            width: 300
-            height: 300
+            x: 210
+            y: 70
+            width: 380
+            height: 380
             min_value: ${((cfg_climate_min | float) * 2) | int}
             max_value: ${((cfg_climate_max | float) * 2) | int}
             value: 144
@@ -143,11 +143,11 @@ lvgl:
             end_angle: 45
             adjustable: true
             arc_color: ${c_key}
-            arc_width: 18
+            arc_width: 22
             arc_rounded: true
             indicator:
               arc_color: ${c_cool}
-              arc_width: 18
+              arc_width: 22
               arc_rounded: true
               arc_opa: ${cfg_active_opa_pct}
             knob:
@@ -163,38 +163,38 @@ lvgl:
               - script.execute: cl_send
         - label:
             id: cl_action
-            x: 250
-            y: 182
-            width: 300
+            x: 210
+            y: 168
+            width: 380
             text_align: CENTER
             text: ''
-            text_font: f_18
+            text_font: f_20
             text_color: ${c_soft}
         - label:
             id: cl_sp_lbl
-            x: 250
-            y: 218
-            width: 300
+            x: 210
+            y: 210
+            width: 380
             text_align: CENTER
             text: '--'
-            text_font: f_64
+            text_font: f_setpoint
             text_color: ${c_text}
         - label:
             id: cl_inside
-            x: 250
-            y: 294
-            width: 300
+            x: 210
+            y: 330
+            width: 380
             text_align: CENTER
             text: Inside --
-            text_font: f_16
+            text_font: f_18
             text_color: ${c_soft}
         - button:
-            x: 316
-            y: 384
-            width: 64
-            height: 64
+            x: 318
+            y: 378
+            width: 60
+            height: 60
             styles: st_plain
-            radius: 32
+            radius: 30
             border_width: 2
             border_color: ${c_key_line}
             pressed:
@@ -210,12 +210,12 @@ lvgl:
                   text_font: mdi_36
                   text_color: ${c_soft}
         - button:
-            x: 420
-            y: 384
-            width: 64
-            height: 64
+            x: 422
+            y: 378
+            width: 60
+            height: 60
             styles: st_plain
-            radius: 32
+            radius: 30
             border_width: 2
             border_color: ${c_key_line}
             pressed:
@@ -230,24 +230,16 @@ lvgl:
                   text: "\U000F0415"
                   text_font: mdi_36
                   text_color: ${c_soft}
-        # ---- readings on the right: gray names, white values (as on Settings);
-        # the last line is level with the fan key
-        - label:
-            x: 560
-            y: 330
-            text: "Outdoor\nSupply\nCurrent\nDehumidifier"
-            text_font: f_18
-            text_color: ${c_dim}
-            text_line_space: 4
+        # ---- readings, right-justified, bottom-right; last line level with the fan key
         - label:
             id: cl_read
-            x: 664
+            x: 590
             y: 330
-            width: 120
+            width: 194
             text_align: RIGHT
             text: ''
             text_font: f_18
-            text_color: ${c_text}
+            text_color: ${c_soft}
             text_line_space: 4
 
 script:
@@ -303,10 +295,10 @@ script:
           };
           std::string d = id(cl_dehum).state;
           if (d.empty() || d == "unknown" || d == "unavailable") d = "--";
-          std::string s = num(id(cl_out).state, "%.1f\xC2\xB0") +
-                          "\n" + num(id(cl_sup).state, "%.1f\xC2\xB0") +
-                          "\n" + num(id(cl_amps).state, "%.1f A") +
-                          "\n" + d;
+          std::string s = "Outdoor " + num(id(cl_out).state, "%.1f\xC2\xB0") +
+                          "\nSupply " + num(id(cl_sup).state, "%.1f\xC2\xB0") +
+                          "\nCurrent " + num(id(cl_amps).state, "%.1f A") +
+                          "\nDehumidifier " + d;
           lv_label_set_text(id(cl_read), s.c_str());
 
 text_sensor:

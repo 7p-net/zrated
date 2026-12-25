@@ -16,22 +16,22 @@ lvgl:
         - label:
             id: hm_clock
             x: 36
-            y: 140
+            y: 116
             text: '--:--'
             text_font: f_home_clock
             text_color: ${c_text}
         - label:
             id: hm_date
             x: 42
-            y: 272
+            y: 246
             text: ''
             text_font: f_24
             text_color: ${c_soft}
         - obj:
             x: 42
-            y: 320
-            width: 360
-            height: 40
+            y: 292
+            width: 380
+            height: 52
             styles: st_plain
             scrollable: false
             layout:
@@ -44,24 +44,24 @@ lvgl:
               - label:
                   id: hm_wx_icon
                   text: "\U000F0590"
-                  text_font: mdi_26
+                  text_font: mdi_36
                   text_color: ${c_soft}
               - label:
                   id: hm_wx_temp
                   text: '--°'
-                  text_font: f_24
+                  text_font: f_28
                   text_color: ${c_text}
               - label:
                   id: hm_wx_cond
                   text: ''
-                  text_font: f_18
+                  text_font: f_24
                   text_color: ${c_soft}
         - label:
             id: hm_wx_hilo
             x: 42
-            y: 366
+            y: 352
             text: ''
-            text_font: f_16
+            text_font: f_20
             text_color: ${c_dim}
 
 interval:
@@ -73,7 +73,8 @@ interval:
           char b[40];
           int h = t.hour % 12;
           if (h == 0) h = 12;
-          snprintf(b, sizeof(b), "%d:%02d", h, t.minute);
+          if (${cfg_clock_24h}) snprintf(b, sizeof(b), "%02d:%02d", t.hour, t.minute);
+          else snprintf(b, sizeof(b), "%d:%02d", h, t.minute);
           if (strcmp(lv_label_get_text(id(hm_clock)), b) != 0) {
             lv_label_set_text(id(hm_clock), b);
             static const char *dn[] = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};

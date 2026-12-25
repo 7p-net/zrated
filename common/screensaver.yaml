@@ -13,6 +13,7 @@ substitutions:
   cfg_gear_speed_min: '0.05'        # rotation speed range, radians/second
   cfg_gear_speed_max: '0.10'
   cfg_gear_tick: 250ms              # how often the gears step
+  cfg_clock_24h: 'false'            # 'true' for a 24 h clock
   cfg_sleep_clock_x: '-212'         # clock centre, px from screen centre
 
 globals:
@@ -221,7 +222,8 @@ script:
         char buf[24];
         int hr = tm.hour % 12;
         if (hr == 0) hr = 12;
-        snprintf(buf, sizeof(buf), "%d:%02d", hr, tm.minute);
+        if (${cfg_clock_24h}) snprintf(buf, sizeof(buf), "%02d:%02d", tm.hour, tm.minute);
+        else snprintf(buf, sizeof(buf), "%d:%02d", hr, tm.minute);
         if (strcmp(lv_label_get_text(id(lbl_sleep_time)), buf) != 0) {
           lv_label_set_text(id(lbl_sleep_time), buf);
           lv_label_set_text(id(lbl_sleep_date), tm.strftime("%A, %B %d").c_str());

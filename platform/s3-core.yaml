@@ -20,6 +20,8 @@ substitutions:
   cfg_location: Room                  # shown in Settings > Device
   cfg_ha_url: http://homeassistant.local
   cfg_tz: America/New_York
+  cfg_clock_24h: 'false'         # 'true' for a 24 h clock (Home and the screensaver)
+  cfg_home_return_default: '5'   # minutes idle before going back to Home (Settings can change it; 0 = never)
   cfg_font_url: https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Regular.ttf
   cfg_clock_font_url: https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Light.ttf
   cfg_screen_w: '800'
@@ -134,6 +136,11 @@ font:
     size: 112
     bpp: 4
     glyphs: '0123456789:'
+  - file: ${cfg_clock_font_url}
+    id: f_setpoint               # climate set point (light, like the legacy panel)
+    size: 88
+    bpp: 4
+    glyphs: '0123456789°.-'
   - file: ${cfg_clock_font_url}
     id: f_64
     size: 64
