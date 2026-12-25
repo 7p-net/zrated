@@ -1,5 +1,5 @@
 # =============================================================================
-#  local/zrated-beacon-office-c7.yaml  -  the ESPHome dashboard file for the
+#  local/zrated-office-c7.yaml  -  the ESPHome dashboard file for the
 #  office 7" CrowPanel (was zrated-office-7, zrated-7.yaml)
 #  Paste this over the panel's YAML in ESPHome (zrated-7.yaml).
 #  Everything else comes from github.com/7p-net/zrated; only secrets and
@@ -11,7 +11,7 @@
 substitutions:
   # --- board revision (check the silkscreen on the back) ---
   #  V1.x : leave as is
-  #  V2.0 : uncomment, and switch the audio file in devices/zrated-beacon-office-c7.yaml
+  #  V2.0 : uncomment, and switch the audio file in devices/zrated-office-c7.yaml
   #         to hw/p4-audio-v2.yaml
   # p4_engineering_sample: "false"
   cfg_ha_url: http://ha.7p.net   # HA as the panel reaches it, by IP or DNS name (not .local)
@@ -20,7 +20,7 @@ packages:
   zrated:
     url: https://github.com/7p-net/zrated
     ref: main
-    files: [devices/zrated-beacon-office-c7.yaml]
+    files: [devices/zrated-office-c7.yaml]
     refresh: 300s        # "always" while testing a fresh push
 
 wifi:
@@ -28,7 +28,7 @@ wifi:
   password: !secret wifi_password
   # First install after the rename only: reach the panel at its old name,
   # then delete this line.
-  use_address: zrated-office-7.local
+  use_address: zrated-office-7.local     # or zrated-beacon-office-c7.local if it was flashed under that name
 
 api:
   encryption:

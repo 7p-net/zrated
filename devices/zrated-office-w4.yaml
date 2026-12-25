@@ -1,11 +1,11 @@
 # =============================================================================
-#  devices/zrated-beacon-office-w4.yaml  -  house beacon, office, Waveshare 4.3"
+#  devices/zrated-office-w4.yaml  -  house beacon, office, Waveshare 4.3"
 #  No speaker on the 4.3" panels: notification pop-up only, silent.
 # =============================================================================
 
 substitutions:
-  device_name: zrated-beacon-office-w4
-  friendly_name: zrated-beacon-office-w4
+  device_name: zrated-office-w4
+  friendly_name: zrated-office-w4
   cfg_location: Office
   cfg_clock_24h: 'true'
   # ---- screensaver sized for 800x480

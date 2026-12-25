@@ -23,7 +23,7 @@ A house never copies a widget to change it. If a house needs something a widget 
 
 **Files.** Lowercase, hyphens only.
 
-**Panels** are `zrated-<house>-<room>-<type>`, type `w4` (Waveshare 4.3"), `c7` / `c10` (CrowPanel 7" / 10"): `zrated-beacon-office-w4`. The alpha 10" still carries its older name (`zrated-office-10`) until it is renamed.
+**Panels** are `zrated-<room>-<type>`, type `w4` (Waveshare 4.3"), `c7` / `c10` (CrowPanel 7" / 10"): `zrated-office-w4`. No house in the name: each house has its own Home Assistant, so a name only has to be unique within a house (the device file picks the house). The alpha 10" still carries its older name (`zrated-office-10`).
 
 - `common/<function>.yaml`: no platform prefix, works on every board
 - `platform/`, `hw/`, `widgets/`: `<platform>-<kind>-<name>.yaml`
@@ -93,13 +93,13 @@ A panel without a speaker leaves out `common/speaker.yaml`. The 4.3" panels have
 
 | Device | House | Hardware | Status |
 |---|---|---|---|
-| `zrated-beacon-office-c7` | beacon | CrowPanel 7", audio V1 | builds from this repo (was `zrated-office-7`) |
+| `zrated-office-c7` | beacon | CrowPanel 7", audio V1 | builds from this repo (was `zrated-office-7`) |
 | `zrated-office-10` | alpha | CrowPanel 10", audio V1 | builds from this repo (not yet flashed) |
 | `zrated-bedroom` (alpha) | alpha | Waveshare 4.3" | planned (S3 core) |
-| `zrated-beacon-office-w4` | beacon | Waveshare 4.3B | builds from this repo (was `zrated-office`) |
-| `zrated-beacon-bedroom-w4` | beacon | Waveshare 4.3B | ready to flash (was `zrated-bedroom`, waveshare2.yaml) |
-| `zrated-beacon-living-w4` | beacon | Waveshare 4.3B | ready to flash (was `zrated-living`, waveshare3.yaml) |
-| `zrated-beacon-test-w4` | beacon | Waveshare 4.3B | ready to flash (was `zrated-test`, waveshare4.yaml) |
+| `zrated-office-w4` | beacon | Waveshare 4.3B | builds from this repo (was `zrated-office`) |
+| `zrated-bedroom-w4` | beacon | Waveshare 4.3B | ready to flash (was `zrated-bedroom`, waveshare2.yaml) |
+| `zrated-living-w4` | beacon | Waveshare 4.3B | ready to flash (was `zrated-living`, waveshare3.yaml) |
+| `zrated-test-w4` | beacon | Waveshare 4.3B | ready to flash (was `zrated-test`, waveshare4.yaml) |
 
 Until a panel shows "builds from this repo", it keeps using its old repository
 (its previous repository).

@@ -1,11 +1,11 @@
 # =============================================================================
-#  devices/zrated-beacon-living-w4.yaml  -  house beacon, living, Waveshare 4.3"
+#  devices/zrated-living-w4.yaml  -  house beacon, living, Waveshare 4.3"
 #  No speaker on the 4.3" panels: no alerts sound, no announcements.
 # =============================================================================
 
 substitutions:
-  device_name: zrated-beacon-living-w4
-  friendly_name: zrated-beacon-living-w4
+  device_name: zrated-living-w4
+  friendly_name: zrated-living-w4
   cfg_location: Living room
   cfg_clock_24h: 'true'
   # ---- screensaver sized for 800x480
