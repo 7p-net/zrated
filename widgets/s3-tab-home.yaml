@@ -13,6 +13,14 @@ lvgl:
   pages:
     - id: !extend pg_home
       widgets:
+        - obj:                          # full-size card (no title), like the other tabs
+            x: 4
+            y: 56
+            width: 792
+            height: 420
+            styles: st_card
+            scrollable: false
+            clickable: false
         - label:
             id: hm_clock
             x: 36
