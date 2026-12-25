@@ -23,17 +23,17 @@ lvgl:
             scrollable: false
             widgets:
               - obj:                    # left column frame
-                  x: 8
-                  y: 14
-                  width: 388
-                  height: 406
+                  x: 4
+                  y: 4
+                  width: 394
+                  height: 420
                   styles: st_card
                   clickable: false
               - obj:                    # right column frame
-                  x: 404
-                  y: 14
-                  width: 388
-                  height: 406
+                  x: 402
+                  y: 4
+                  width: 394
+                  height: 420
                   styles: st_card
                   clickable: false
               - obj:                    # rule under the last room row, above All off
@@ -46,8 +46,8 @@ lvgl:
                   bg_opa: COVER
                   clickable: false
               - button:                 # same size and place as All fans off / Restart
-                  x: 420
-                  y: 358
+                  x: 418
+                  y: 348
                   width: 354
                   height: 52
                   styles: st_btn

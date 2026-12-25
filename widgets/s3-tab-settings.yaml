@@ -25,10 +25,10 @@ lvgl:
       widgets:
         - obj:
             id: set_display_card
-            x: 8
-            y: 66
-            width: 388
-            height: 406
+            x: 4
+            y: 56
+            width: 394
+            height: 420
             styles: st_card
             scrollable: false
             widgets:
@@ -39,10 +39,10 @@ lvgl:
                   text_font: f_14
                   text_color: ${c_dim}
         - obj:
-            x: 404
-            y: 66
-            width: 388
-            height: 406
+            x: 402
+            y: 56
+            width: 394
+            height: 420
             styles: st_card
             scrollable: false
             widgets:

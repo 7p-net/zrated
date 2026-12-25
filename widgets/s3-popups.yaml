@@ -30,13 +30,14 @@ lvgl:
       - obj:
           id: dim_panel
           x: 556
-          y: 66
-          width: 236
-          height: 406
+          y: 56
+          width: 240
+          height: 420
           styles: st_card
           bg_opa: COVER
-          bg_color: ${c_bg}
+          bg_color: ${c_card}
           border_color: ${c_key_line}
+          border_width: 1
           scrollable: false
           hidden: true
           widgets:
@@ -127,13 +128,14 @@ lvgl:
       - obj:
           id: cov_panel
           x: 556
-          y: 66
-          width: 236
-          height: 406
+          y: 56
+          width: 240
+          height: 420
           styles: st_card
           bg_opa: COVER
-          bg_color: ${c_bg}
+          bg_color: ${c_card}
           border_color: ${c_key_line}
+          border_width: 1
           scrollable: false
           hidden: true
           widgets:
@@ -247,13 +249,14 @@ lvgl:
       - obj:
           id: fan_panel
           x: 556
-          y: 66
-          width: 236
-          height: 406
+          y: 56
+          width: 240
+          height: 420
           styles: st_card
           bg_opa: COVER
-          bg_color: ${c_bg}
+          bg_color: ${c_card}
           border_color: ${c_key_line}
+          border_width: 1
           scrollable: false
           hidden: true
           widgets:

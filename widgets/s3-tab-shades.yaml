@@ -14,10 +14,10 @@ lvgl:
       widgets:
         - obj:
             id: shades_card
-            x: 8
-            y: 66
-            width: 388
-            height: 406
+            x: 4
+            y: 56
+            width: 394
+            height: 420
             styles: st_card
             scrollable: false
             widgets:
@@ -87,10 +87,10 @@ lvgl:
                         text_color: ${c_soft}
         - obj:
             id: fans_card
-            x: 404
-            y: 66
-            width: 388
-            height: 406
+            x: 402
+            y: 56
+            width: 394
+            height: 420
             styles: st_card
             scrollable: false
             widgets:

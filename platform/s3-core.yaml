@@ -37,7 +37,7 @@ substitutions:
   c_bg: '0x000000'               # pages: pure black, as on the original 4.3" (crisp text)
   c_bg2: '0x000000'
   c_bar: '0x0E0F11'              # tab bar stays dark gray
-  c_card: '0x16181B'
+  c_card: '0x141518'             # cards: a touch of gray on the black page
   c_line: '0x24272B'
   c_key: '0x1C1F22'              # button face
   c_key_line: '0x2A2D31'         # button border
@@ -335,11 +335,11 @@ lvgl:
       pad_all: 0
       shadow_width: 0
       outline_width: 0
-    - id: st_card                 # outline only: pages stay black
+    - id: st_card                 # slightly gray card, no outline; a 4 px black gap sets it off
       bg_color: ${c_card}
-      bg_opa: 0%
+      bg_opa: COVER
       border_color: ${c_line}
-      border_width: 1
+      border_width: 0
       radius: 14
       pad_all: 0
       shadow_width: 0

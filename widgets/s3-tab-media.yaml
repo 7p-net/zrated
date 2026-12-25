@@ -18,10 +18,10 @@ lvgl:
     - id: !extend pg_media
       widgets:
         - obj:                          # full-size card frame (as on Lights / Shades)
-            x: 8
-            y: 66
-            width: 784
-            height: 406
+            x: 4
+            y: 56
+            width: 792
+            height: 420
             styles: st_card
             scrollable: false
             clickable: false
