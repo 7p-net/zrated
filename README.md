@@ -23,7 +23,7 @@ A house never copies a widget to change it. If a house needs something a widget 
 
 **Files.** Lowercase, hyphens only.
 
-**Panels** are `zrated-<house>-<room>-<type>`, type `w4` (Waveshare 4.3"), `c7` / `c10` (CrowPanel 7" / 10"): `zrated-beacon-office-w4`. The two CrowPanels still carry their older names (`zrated-office-7`, `zrated-office-10`) until they are renamed.
+**Panels** are `zrated-<house>-<room>-<type>`, type `w4` (Waveshare 4.3"), `c7` / `c10` (CrowPanel 7" / 10"): `zrated-beacon-office-w4`. The alpha 10" still carries its older name (`zrated-office-10`) until it is renamed.
 
 - `common/<function>.yaml`: no platform prefix, works on every board
 - `platform/`, `hw/`, `widgets/`: `<platform>-<kind>-<name>.yaml`
@@ -93,7 +93,7 @@ A panel without a speaker leaves out `common/speaker.yaml`. The 4.3" panels have
 
 | Device | House | Hardware | Status |
 |---|---|---|---|
-| `zrated-office-7` | beacon | CrowPanel 7", audio V1 | builds from this repo |
+| `zrated-beacon-office-c7` | beacon | CrowPanel 7", audio V1 | builds from this repo (was `zrated-office-7`) |
 | `zrated-office-10` | alpha | CrowPanel 10", audio V1 | builds from this repo (not yet flashed) |
 | `zrated-bedroom` (alpha) | alpha | Waveshare 4.3" | planned (S3 core) |
 | `zrated-beacon-office-w4` | beacon | Waveshare 4.3B | builds from this repo (was `zrated-office`) |

@@ -1,12 +1,12 @@
 # =============================================================================
-#  devices/zrated-office-7.yaml  -  house beacon, office, CrowPanel 7"
+#  devices/zrated-beacon-office-c7.yaml  -  house beacon, office, CrowPanel 7"
 #  What this panel is made of. The ESPHome file on the device includes only this
 #  file (from GitHub) plus its secrets. Order matters: platform first, the common
 #  functions in the order shown (it sets which pop-up draws on top), house last.
 # =============================================================================
 
 substitutions:
-  device_name: zrated-office-7
+  device_name: zrated-beacon-office-c7
   cfg_clock_24h: 'true'            # 24 h clock (tab bar and screensaver)
   cfg_location: Office
   # ---- look shared with the 4.3" panels: dark-gray cards, no outline,
@@ -24,9 +24,9 @@ substitutions:
   cfg_card_lights_h: '536'
   cfg_card_media_w: '316'
   cfg_card_media_h: '536'
-  friendly_name: zrated-office-7
+  friendly_name: zrated-beacon-office-c7
   # HA builds this from the friendly name; confirm it after the first connect
-  ent_self_media_player: media_player.z_rated_office_7_speaker
+  ent_self_media_player: media_player.zrated_beacon_office_c7_speaker
 
 packages:
   # ---- platform and hardware
