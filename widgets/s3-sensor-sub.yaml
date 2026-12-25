@@ -1,0 +1,40 @@
+# =============================================================================
+#  widgets/s3-sensor-sub.yaml  -  a second line under a Sensors-tab row
+#  "Humidity 48%": the label gray, the value white. Moves the row's name up
+#  so the two lines sit together.
+#  vars: key (the row's key), card, n (the row's n), label, entity, unit
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend pg_sensors
+      widgets:
+        - obj:
+            id: !extend ${card}
+            widgets:
+              - label:
+                  id: !extend sr_${key}_nm
+                  y: ${8 + n * 80 + 16}
+              - label:
+                  id: sr_${key}_sub
+                  x: 52
+                  y: ${8 + n * 80 + 42}
+                  width: 200
+                  long_mode: DOT
+                  recolor: true
+                  text: ${label}
+                  text_font: f_14
+                  text_color: ${c_soft}
+
+sensor:
+  - platform: homeassistant
+    id: sr_${key}_ss
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - lambda: |-
+            char b[48];
+            if (std::isnan(x)) snprintf(b, sizeof(b), "%s --", "${label}");
+            else snprintf(b, sizeof(b), "%s #%06X %.0f%s#", "${label}", (unsigned) ${c_text}, x, "${unit}");
+            lv_label_set_text(id(sr_${key}_sub), b);

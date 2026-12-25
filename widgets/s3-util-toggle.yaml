@@ -1,0 +1,58 @@
+# =============================================================================
+#  widgets/s3-util-toggle.yaml  -  a Utility row for anything on/off
+#  (a fan, a fan on a smart outlet, a switch). Icon and name on the left,
+#  one power key on the right; tap toggles. On: the row icon and the key's
+#  icon turn gold (75 %). No state text.
+#  vars: key, card, n, pitch, name, icon (see s3-util-row.yaml), entity
+# =============================================================================
+
+packages:
+  row: !include {file: s3-util-row.yaml, vars: {key: '${key}', card: '${card}', n: '${n}', pitch: '${pitch}', name: '${name}', icon: "${icon}"}}
+
+lvgl:
+  pages:
+    - id: !extend pg_utility
+      widgets:
+        - obj:
+            id: !extend ${card}
+            widgets:
+              - button:
+                  x: 316
+                  y: ${8 + n * pitch + (pitch - 54) // 2}
+                  width: 60
+                  height: 54
+                  styles: st_key
+                  radius: 12
+                  scrollable: false
+                  pressed:
+                    bg_color: ${c_press}
+                  checked:
+                    bg_color: ${c_key}
+                    border_color: ${c_key_line}
+                  on_click:
+                    - homeassistant.action:
+                        action: homeassistant.toggle
+                        data:
+                          entity_id: ${entity}
+                  widgets:
+                    - label:
+                        id: ur_${key}_key
+                        align: CENTER
+                        text: "\U000F0425"
+                        text_font: mdi_22
+                        text_color: ${c_soft}
+
+text_sensor:
+  - platform: homeassistant
+    id: ur_${key}_s
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - lambda: |-
+            bool on = x == "on";
+            lv_obj_set_style_text_color(id(ur_${key}_key), lv_color_hex(on ? ${c_gold} : ${c_soft}), 0);
+            lv_obj_set_style_text_opa(id(ur_${key}_key), on ? ${cfg_active_opa} : LV_OPA_COVER, 0);
+        - script.execute:
+            id: ur_${key}_paint
+            lit: !lambda 'return x == "on";'

@@ -31,7 +31,7 @@ A house never copies a widget to change it. If a house needs something a widget 
   - kind: `core`, `hw`, `audio`, `tab`, `card`, `data`, `bar`; on `s3` also `quick` (Home quick button), `light`, `shade`, `fan`, `scene`, `setting` (rows and buttons that add themselves to a tab)
   - sub-parts add a level: `p4-card-lights-row.yaml`, `p4-card-lights-cell-fan.yaml`
 - `houses/<house>/house.yaml` and `houses/<house>/layout-<platform>-<size>.yaml` (`layout-p4-7`, `layout-p4-10`, `layout-s3-4`). Only files under `houses/` may name a house.
-- `devices/<device_name>.yaml`: the file name equals the panel's ESPHome `device_name`.
+- `devices/<device_name>.yaml`: the file name equals the panel's ESPHome `device_name`. Names only have to be unique within a house, so house alpha's panels sit in `devices/alpha/` and `local/alpha/` (both houses have a `zrated-bedroom-w4`).
 
 **Substitution keys.**
 
@@ -94,8 +94,8 @@ A panel without a speaker leaves out `common/speaker.yaml`. The 4.3" panels have
 | Device | House | Hardware | Status |
 |---|---|---|---|
 | `zrated-office-c7` | beacon | CrowPanel 7", audio V1 | builds from this repo (was `zrated-office-7`) |
-| `zrated-office-c10` | alpha | CrowPanel 10", audio V1 | builds from this repo (was `montana-panel`, old repository) |
-| `zrated-bedroom-w4` (alpha) | alpha | Waveshare 4.3" | still on the old repository (was `zrated-bedroom`); S3 layout planned |
+| `zrated-office-c10` | alpha | CrowPanel 10", audio V1, battery | ready to flash: `devices/alpha/` (was `montana-panel`, old repository) |
+| `zrated-bedroom-w4` (alpha) | alpha | Waveshare 4.3B | ready to flash: `devices/alpha/` (was `zrated-bedroom`, old repository) |
 | `zrated-office-w4` | beacon | Waveshare 4.3B | builds from this repo (was `zrated-office`) |
 | `zrated-bedroom-w4` | beacon | Waveshare 4.3B | ready to flash (was `zrated-bedroom`, waveshare2.yaml) |
 | `zrated-living-w4` | beacon | Waveshare 4.3B | ready to flash (was `zrated-living`, waveshare3.yaml) |

@@ -1,0 +1,100 @@
+# =============================================================================
+#  widgets/s3-util-lock.yaml  -  a Utility row for a lock
+#  Icon and name on the left (icon gold while unlocked), lock / unlock as one
+#  rounded group on the right; the current state's key is white.
+#  vars: key, card, n, pitch, name, icon (see s3-util-row.yaml), entity (lock)
+# =============================================================================
+
+packages:
+  row: !include {file: s3-util-row.yaml, vars: {key: '${key}', card: '${card}', n: '${n}', pitch: '${pitch}', name: '${name}', icon: "${icon}"}}
+
+lvgl:
+  pages:
+    - id: !extend pg_utility
+      widgets:
+        - obj:
+            id: !extend ${card}
+            widgets:
+              - obj:
+                  x: 254
+                  y: ${8 + n * pitch + (pitch - 54) // 2}
+                  width: 122
+                  height: 54
+                  styles: st_plain
+                  bg_color: ${c_key}
+                  bg_opa: COVER
+                  border_color: ${c_key_line}
+                  border_width: 1
+                  radius: 12
+                  clip_corner: true
+                  scrollable: false
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_cross: CENTER
+                    flex_align_track: CENTER
+                    pad_column: 0
+                  widgets:
+                    - button:
+                        id: ur_${key}_lk
+                        width: 60
+                        height: 52
+                        styles: st_plain
+                        text_color: ${c_dim}
+                        border_side: [RIGHT]
+                        border_width: 1
+                        border_color: ${c_key_line}
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        checked:
+                          bg_opa: 0%
+                          text_color: ${c_text}
+                          text_opa: ${cfg_active_opa_pct}
+                        on_click:
+                          - homeassistant.action:
+                              action: lock.lock
+                              data:
+                                entity_id: ${entity}
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F033E"
+                              text_font: mdi_22
+                    - button:
+                        id: ur_${key}_ul
+                        width: 60
+                        height: 52
+                        styles: st_plain
+                        text_color: ${c_dim}
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        checked:
+                          bg_opa: 0%
+                          text_color: ${c_text}
+                          text_opa: ${cfg_active_opa_pct}
+                        on_click:
+                          - homeassistant.action:
+                              action: lock.unlock
+                              data:
+                                entity_id: ${entity}
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F0FC6"
+                              text_font: mdi_22
+
+text_sensor:
+  - platform: homeassistant
+    id: ur_${key}_s
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - lambda: |-
+            if (x == "locked") lv_obj_add_state(id(ur_${key}_lk), LV_STATE_CHECKED); else lv_obj_remove_state(id(ur_${key}_lk), LV_STATE_CHECKED);
+            if (x == "unlocked") lv_obj_add_state(id(ur_${key}_ul), LV_STATE_CHECKED); else lv_obj_remove_state(id(ur_${key}_ul), LV_STATE_CHECKED);
+        - script.execute:
+            id: ur_${key}_paint
+            lit: !lambda 'return x == "unlocked" || x == "open";'

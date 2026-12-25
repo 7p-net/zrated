@@ -1,0 +1,40 @@
+# =============================================================================
+#  devices/alpha/zrated-bedroom-w4.yaml  -  house alpha, bedroom, Waveshare 4.3"
+#  No speaker on the 4.3" panels: notification pop-up only, silent.
+# =============================================================================
+
+substitutions:
+  device_name: zrated-bedroom-w4
+  friendly_name: zrated-bedroom-w4
+  cfg_location: Bedroom
+  cfg_clock_24h: 'false'             # 12 h clock
+  # ---- screensaver sized for 800x480
+  cfg_sleep_clock_x: '-170'
+  cfg_gear_canvas: '240'
+  cfg_gear_clock_clear: '420'
+  cfg_gear_module_min: '11'
+  cfg_gear_module_max: '15'
+
+packages:
+  # ---- platform and hardware
+  platform: !include ../../platform/s3-core.yaml
+  hw: !include ../../hw/s3-hw-waveshare-4-3b.yaml
+  # ---- shared functions (common/)
+  screensaver: !include ../../common/screensaver.yaml
+  display_power: !include ../../common/display-power.yaml
+  boot: !include ../../common/boot.yaml
+  home_return: !include ../../common/home-return.yaml   # default 5 min; change it in Settings
+  # ---- this panel's screens, then the house's entity ids and theme (last: overrides defaults)
+  layout: !include ../../houses/alpha/layout-s3-4.yaml
+  # after layout so the alert draws above its pop-ups
+  alerts: !include ../../common/alerts.yaml
+  house: !include ../../houses/alpha/house.yaml
+
+  # ---- Home quick buttons: the only room-specific part of a 4.3" panel.
+  # Slots 0 1 / 2 3 fill the 2x2 block beside the clock. Kinds: light, cover,
+  # fan, media, action, lock (widgets/s3-quick-*.yaml). The lock button locks
+  # on a tap and unlocks only on a hold.
+  qk_0: !include {file: ../../widgets/s3-quick-light.yaml, vars: {slot: 0, entity: '${ent_bedroom_1}', name: Left, icon: "\U000F06B5"}}
+  qk_1: !include {file: ../../widgets/s3-quick-light.yaml, vars: {slot: 1, entity: '${ent_bedroom_2}', name: Right, icon: "\U000F06B5"}}
+  qk_2: !include {file: ../../widgets/s3-quick-light.yaml, vars: {slot: 2, entity: '${ent_bedroom_3}', name: Ceiling, icon: "\U000F0769"}}
+  qk_3: !include {file: ../../widgets/s3-quick-lock.yaml, vars: {slot: 3, entity: '${ent_front_door_lock}', name: Front door}}

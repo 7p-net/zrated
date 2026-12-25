@@ -1,0 +1,50 @@
+# =============================================================================
+#  widgets/s3-util-row.yaml  -  the left half of one Utility row
+#  A rule above it (not on the first row), the icon and the name. Included by
+#  s3-util-cover / -lock / -toggle.yaml, which add the control on the right.
+#  vars: key (unique id), card (util_l / util_r), n (row, 0 = top),
+#        pitch (row height, px), name, icon (mdi_22)
+#  Ids: ur_<key>_ico. The icon turns gold (75 %) when the thing is active.
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend pg_utility
+      widgets:
+        - obj:
+            id: !extend ${card}
+            widgets:
+              - obj:
+                  x: 14
+                  y: ${8 + n * pitch}
+                  width: 360
+                  height: 1
+                  styles: st_plain
+                  bg_color: ${c_line}
+                  bg_opa: COVER
+                  clickable: false
+                  hidden: ${n == 0}
+              - label:
+                  id: ur_${key}_ico
+                  x: 18
+                  y: ${8 + n * pitch + pitch // 2 - 11}
+                  text: "${icon}"
+                  text_font: mdi_22
+                  text_color: ${c_soft}
+              - label:
+                  x: 52
+                  y: ${8 + n * pitch + pitch // 2 - 11}
+                  width: 140
+                  long_mode: DOT
+                  text: ${name}
+                  text_font: f_18
+                  text_color: ${c_soft}
+
+script:
+  - id: ur_${key}_paint
+    parameters:
+      lit: bool
+    then:
+      - lambda: |-
+          lv_obj_set_style_text_color(id(ur_${key}_ico), lv_color_hex(lit ? ${c_gold} : ${c_soft}), 0);
+          lv_obj_set_style_text_opa(id(ur_${key}_ico), lit ? ${cfg_active_opa} : LV_OPA_COVER, 0);   // muted gold

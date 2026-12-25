@@ -1,0 +1,74 @@
+# =============================================================================
+#  houses/alpha/layout-s3-4.yaml  -  house alpha, 4.3" Waveshare screens
+#  Tabs (left to right): Home | Lights | Climate | Utility | Sensors,
+#  Settings behind the gear. Function-centric: the same on every alpha 4.3"
+#  panel. The only room-specific part, the Home quick buttons, is in each
+#  device file.
+# =============================================================================
+
+packages:
+  # ---- shared data (include once)
+  popups: !include ../../widgets/s3-popups.yaml
+  # ---- tabs, left to right (idx = position)
+  tab_home: !include ../../widgets/s3-tab-home.yaml
+  tab_lights: !include {file: ../../widgets/s3-tab-lights.yaml, vars: {idx: 1}}
+  tab_climate: !include {file: ../../widgets/s3-tab-climate.yaml, vars: {idx: 2}}
+  tab_utility: !include {file: ../../widgets/s3-tab-utility.yaml, vars: {idx: 3}}
+  tab_sensors: !include {file: ../../widgets/s3-tab-sensors.yaml, vars: {idx: 4}}
+  tab_settings: !include ../../widgets/s3-tab-settings.yaml
+
+  # ---- Lights: left column Bedroom, Kitchen, Office; right Living, Bathroom, Outdoor
+  lr_bedroom: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: bedroom, name: Bedroom, icon: "\U000F02E3", group: '${ent_bedroom_group}', col: 0, row: 0}}
+  lc_bedroom_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: bedroom, n: 1, entity: '${ent_bedroom_1}', name: Left, icon: "\U000F06B5", title: Bedroom left lamp}}
+  lc_bedroom_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: bedroom, n: 2, entity: '${ent_bedroom_2}', name: Right, icon: "\U000F06B5", title: Bedroom right lamp}}
+  lc_bedroom_3: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: bedroom, n: 3, entity: '${ent_bedroom_3}', name: Ceiling, icon: "\U000F0769", title: Bedroom ceiling}}
+  lr_kitchen: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: kitchen, name: Kitchen, icon: "\U000F0290", group: '${ent_kitchen_group}', col: 0, row: 1}}
+  lc_kitchen_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: kitchen, n: 1, entity: '${ent_kitchen_3}', name: Ceiling, icon: "\U000F179B", title: Kitchen ceiling}}
+  lr_office: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: office, name: Office, icon: "\U000F0F48", group: '${ent_office_group}', col: 0, row: 2}}
+  lc_office_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: office, n: 1, entity: '${ent_office_3}', name: Lamp, icon: "\U000F06B5", title: Office lamp}}
+  lr_living: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: living, name: Living, icon: "\U000F04B9", group: '${ent_living_group}', col: 1, row: 0}}
+  lc_living_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: living, n: 1, entity: '${ent_living_3}', name: Ceiling, icon: "\U000F0769", title: Living room ceiling}}
+  lr_bathroom: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: bathroom, name: Bath, icon: "\U000F1819", group: '${ent_bathroom_group}', col: 1, row: 1}}
+  lc_bathroom_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: bathroom, n: 1, entity: '${ent_bathroom_2}', name: Vanity, icon: "\U000F11E1", title: Vanity}}
+  lc_bathroom_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: bathroom, n: 2, entity: '${ent_bathroom_3}', name: Guest, icon: "\U000F179B", title: Guest bath}}
+  lr_outdoor: !include {file: ../../widgets/s3-light-row.yaml, vars: {room: outdoor, name: Outdoor, icon: "\U000F1054", group: '${ent_outdoor_group}', col: 1, row: 2}}
+  lc_outdoor_1: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: outdoor, n: 1, entity: '${ent_outdoor_1}', name: Backyard, icon: "\U000F12BA", title: Backyard}}
+  lc_outdoor_2: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: outdoor, n: 2, entity: '${ent_outdoor_2}', name: Patio, icon: "\U000F1054", title: Front patio}}
+  lc_outdoor_3: !include {file: ../../widgets/s3-light-cell.yaml, vars: {room: outdoor, n: 3, entity: '${ent_outdoor_3}', name: Garage, icon: "\U000F12D3", title: Garage}}
+
+  # ---- Utility: doors and vent left (96 px rows), fans right (72 px rows)
+  ut_door: !include {file: ../../widgets/s3-util-lock.yaml, vars: {key: door, card: util_l, n: 0, pitch: 96, name: Front door, icon: "\U000F081A", entity: '${ent_front_door_lock}'}}
+  ut_garage: !include {file: ../../widgets/s3-util-cover.yaml, vars: {key: garage, card: util_l, n: 1, pitch: 96, name: Garage door, icon: "\U000F06D9", entity: '${ent_garage_door}'}}
+  ut_vent: !include {file: ../../widgets/s3-util-cover.yaml, vars: {key: vent, card: util_l, n: 2, pitch: 96, name: Attic vent, icon: "\U000F146E", entity: '${ent_attic_vent}'}}
+  ut_fan_attic: !include {file: ../../widgets/s3-util-toggle.yaml, vars: {key: fan_attic, card: util_r, n: 0, pitch: 96, name: Attic fan, icon: "\U000F0210", entity: '${ent_fan_attic}'}}
+  ut_fan_attic_2: !include {file: ../../widgets/s3-util-toggle.yaml, vars: {key: fan_attic_2, card: util_r, n: 1, pitch: 96, name: Attic fan 2, icon: "\U000F0210", entity: '${ent_fan_attic_2}'}}
+  ut_fan_living: !include {file: ../../widgets/s3-util-toggle.yaml, vars: {key: fan_living, card: util_r, n: 2, pitch: 96, name: Living fan, icon: "\U000F0210", entity: '${ent_fan_living}'}}
+
+  # ---- Sensors: inside left, attic / garage / soil right
+  sr_hall: !include {file: ../../widgets/s3-sensor-row.yaml, vars: {key: hall, card: sens_l, n: 0, name: Hallway, icon: "\U000F0F54", entity: '${ent_temp_hallway}', unit: '°'}}
+  sr_bed: !include {file: ../../widgets/s3-sensor-row.yaml, vars: {key: bed, card: sens_l, n: 1, name: Bedroom, icon: "\U000F02E3", entity: '${ent_temp_bedroom}', unit: '°'}}
+  ss_bed: !include {file: ../../widgets/s3-sensor-sub.yaml, vars: {key: bed, card: sens_l, n: 1, label: Humidity, entity: '${ent_hum_bedroom}', unit: '%'}}
+  sr_office: !include {file: ../../widgets/s3-sensor-row.yaml, vars: {key: office, card: sens_l, n: 2, name: Office, icon: "\U000F0F48", entity: '${ent_temp_office}', unit: '°'}}
+  ss_office: !include {file: ../../widgets/s3-sensor-sub.yaml, vars: {key: office, card: sens_l, n: 2, label: Humidity, entity: '${ent_hum_office}', unit: '%'}}
+  sr_bath: !include {file: ../../widgets/s3-sensor-row.yaml, vars: {key: bath, card: sens_l, n: 3, name: Bath, icon: "\U000F1819", entity: '${ent_temp_bath}', unit: '°'}}
+  ss_bath: !include {file: ../../widgets/s3-sensor-sub.yaml, vars: {key: bath, card: sens_l, n: 3, label: Humidity, entity: '${ent_hum_bath}', unit: '%'}}
+  sr_sun: !include {file: ../../widgets/s3-sensor-row.yaml, vars: {key: sun, card: sens_l, n: 4, name: Sunroom, icon: "\U000F05A8", entity: '${ent_temp_sunroom}', unit: '°'}}
+  ss_sun: !include {file: ../../widgets/s3-sensor-sub.yaml, vars: {key: sun, card: sens_l, n: 4, label: Humidity, entity: '${ent_hum_sunroom}', unit: '%'}}
+  sr_attic: !include {file: ../../widgets/s3-sensor-row.yaml, vars: {key: attic, card: sens_r, n: 0, name: Attic, icon: "\U000F112B", entity: '${ent_temp_attic}', unit: '°'}}
+  ss_attic: !include {file: ../../widgets/s3-sensor-sub.yaml, vars: {key: attic, card: sens_r, n: 0, label: Humidity, entity: '${ent_hum_attic}', unit: '%'}}
+  sr_garage: !include {file: ../../widgets/s3-sensor-row.yaml, vars: {key: garage, card: sens_r, n: 1, name: Garage, icon: "\U000F06D9", entity: '${ent_temp_garage}', unit: '°'}}
+  ss_garage: !include {file: ../../widgets/s3-sensor-sub.yaml, vars: {key: garage, card: sens_r, n: 1, label: Humidity, entity: '${ent_hum_garage}', unit: '%'}}
+  sr_soil_c: !include {file: ../../widgets/s3-sensor-row.yaml, vars: {key: soil_c, card: sens_r, n: 2, name: Center bed, icon: "\U000F024A", entity: '${ent_soil_center_bed}', unit: '%'}}
+  ss_soil_c: !include {file: ../../widgets/s3-sensor-sub.yaml, vars: {key: soil_c, card: sens_r, n: 2, label: Sensor battery, entity: '${ent_soil_center_bed_battery}', unit: '%'}}
+  sr_soil_l: !include {file: ../../widgets/s3-sensor-row.yaml, vars: {key: soil_l, card: sens_r, n: 3, name: Left side, icon: "\U000F024A", entity: '${ent_soil_left_side}', unit: '%'}}
+  ss_soil_l: !include {file: ../../widgets/s3-sensor-sub.yaml, vars: {key: soil_l, card: sens_r, n: 3, label: Sensor battery, entity: '${ent_soil_left_side_battery}', unit: '%'}}
+  sr_soil_r: !include {file: ../../widgets/s3-sensor-row.yaml, vars: {key: soil_r, card: sens_r, n: 4, name: Right side palm, icon: "\U000F1055", entity: '${ent_soil_right_palm}', unit: '%'}}
+  ss_soil_r: !include {file: ../../widgets/s3-sensor-sub.yaml, vars: {key: soil_r, card: sens_r, n: 4, label: Sensor battery, entity: '${ent_soil_right_palm_battery}', unit: '%'}}
+
+  # ---- Settings > Display
+  set_0: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 0, number: n_bright, name: Brightness, unit: '%'}}
+  set_1: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 1, number: n_dimlvl, name: Dimmed level, unit: '%'}}
+  set_2: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 2, number: n_dim_to, name: Dim after, unit: min}}
+  set_3: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 3, number: n_off_to, name: Sleep screen after, unit: min}}
+  set_4: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 4, number: n_blank_to, name: Screen off after, unit: min}}
+  set_5: !include {file: ../../widgets/s3-setting-row.yaml, vars: {n: 5, number: n_home_to, name: Home screen, unit: min}}

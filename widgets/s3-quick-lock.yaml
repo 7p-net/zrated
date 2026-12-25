@@ -1,0 +1,38 @@
+# =============================================================================
+#  widgets/s3-quick-lock.yaml  -  Home quick button for a lock
+#  Tap locks; hold unlocks (so a stray tap never opens the door). The icon
+#  shows an open lock and turns gold while unlocked.
+#  vars: slot (0..3), entity (lock), name
+# =============================================================================
+
+packages:
+  face: !include {file: s3-quick.yaml, vars: {slot: '${slot}', name: '${name}', icon: "\U000F033E"}}
+
+lvgl:
+  pages:
+    - id: !extend pg_home
+      widgets:
+        - button:
+            id: !extend qk_${slot}
+            on_short_click:
+              - homeassistant.action:
+                  action: lock.lock
+                  data:
+                    entity_id: ${entity}
+            on_long_press:
+              - homeassistant.action:
+                  action: lock.unlock
+                  data:
+                    entity_id: ${entity}
+
+text_sensor:
+  - platform: homeassistant
+    id: qk_${slot}_s
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - lambda: 'lv_label_set_text(id(qk_${slot}_ico), x == "unlocked" || x == "open" ? "\U000F0FC6" : "\U000F033E");'
+        - script.execute:
+            id: qk_${slot}_paint
+            lit: !lambda 'return x == "unlocked" || x == "open";'

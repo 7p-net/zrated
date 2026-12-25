@@ -10,7 +10,7 @@ substitutions:
   cfg_tz: America/New_York
   # ---- theme: deep blue to teal, orange accent
   c_bg: '0x071B33'
-  c_bg2: '0x0B4A57'
+  c_bg2: '0x071B33'              # plain page background (no gradient), as on beacon
   c_bar: '0x06162A'
   c_card: '0x10304A'
   c_line: '0x24485F'
@@ -32,6 +32,14 @@ substitutions:
   c_track: '0x24485F'
   c_knob: '0xF2F6FA'
   c_tab_off: '0x9FB3C8'
+  # 4.3" (S3) names for the same palette
+  c_key: '0x1C4058'              # button face
+  c_key_line: '0x2E5470'         # button border
+  c_lit: '0x1C4058'              # no coloured fills: a lit button keeps its face
+  c_lit_line: '0x2E5470'
+  c_gold_sub: '0xFFB547'
+  c_ok: '0x5BD68A'
+  c_alert: '0xF28B95'            # settings gear when a link is down
   # ---- weather and climate (widgets/p4-card-weather, p4-card-thermostat)
   ent_weather: weather.forecast_home
   cfg_forecast_refresh: 30min
@@ -76,7 +84,24 @@ substitutions:
   ent_outdoor_1: light.backyard_lights
   ent_outdoor_2: light.front_patio_light
   ent_outdoor_3: light.garage_light
-  # ---- fans and access (widgets/p4-card-list-row-*)
+  # ---- 4.3" Climate tab (widgets/s3-tab-climate): four mode keys, alpha's readings
+  cfg_cl_modes: 4
+  cfg_cl_key: 66
+  cfg_cl_y0: 68
+  cfg_cl_pitch: 74
+  cfg_cl_fan_y: 380
+  cfg_cl_read1_label: Attic
+  cfg_cl_read2_label: Plenum
+  cfg_cl_read3_label: Hallway
+  cfg_cl_read3_fmt: '%.1f°'
+  ent_cl_read3: sensor.hallway_hallway_temperature
+  cfg_cl_read4_label: Runtime
+  cfg_cl_read4_suffix: ' h'
+  ent_cl_read4: sensor.hvac_daily_runtime
+  # ---- all-off buttons (4.3" Lights and Utility tabs)
+  ent_lights_all: light.bedroom_group, light.kitchen_group, light.office_group, light.living_group, light.bathroom_group, light.outdoor_group
+  ent_fans_all: fan.attic, fan.attic_fan2, fan.living_room_fan
+  ent_presence: sensor.zrated_no_presence    # no BLE presence tracker in this house
   ent_fan_attic: fan.attic
   ent_fan_attic_2: fan.attic_fan2
   ent_fan_living: fan.living_room_fan

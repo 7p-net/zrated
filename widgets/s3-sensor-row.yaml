@@ -1,0 +1,62 @@
+# =============================================================================
+#  widgets/s3-sensor-row.yaml  -  one reading on the Sensors tab
+#  Rows are 80 px: a rule above (not on the first), icon and name in gray on
+#  the left, the value large and white on the right.
+#  vars: key (unique id), card (sens_l / sens_r), n (row, 0 = top),
+#        name, icon (mdi_22), entity (numeric sensor), unit (e.g. '°', '%')
+# =============================================================================
+
+lvgl:
+  pages:
+    - id: !extend pg_sensors
+      widgets:
+        - obj:
+            id: !extend ${card}
+            widgets:
+              - obj:
+                  x: 14
+                  y: ${8 + n * 80}
+                  width: 360
+                  height: 1
+                  styles: st_plain
+                  bg_color: ${c_line}
+                  bg_opa: COVER
+                  clickable: false
+                  hidden: ${n == 0}
+              - label:
+                  x: 18
+                  y: ${8 + n * 80 + 29}
+                  text: "${icon}"
+                  text_font: mdi_22
+                  text_color: ${c_soft}
+              - label:
+                  id: sr_${key}_nm
+                  x: 52
+                  y: ${8 + n * 80 + 28}
+                  width: 200
+                  long_mode: DOT
+                  text: ${name}
+                  text_font: f_18
+                  text_color: ${c_soft}
+              - label:
+                  id: sr_${key}_v
+                  x: 236
+                  y: ${8 + n * 80 + 22}
+                  width: 140
+                  text_align: RIGHT
+                  text: '--'
+                  text_font: f_28
+                  text_color: ${c_text}
+
+sensor:
+  - platform: homeassistant
+    id: sr_${key}_s
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - lambda: |-
+            char b[16];
+            if (std::isnan(x)) snprintf(b, sizeof(b), "--");
+            else snprintf(b, sizeof(b), "%.0f%s", x, "${unit}");
+            lv_label_set_text(id(sr_${key}_v), b);

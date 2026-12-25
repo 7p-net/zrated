@@ -1,0 +1,32 @@
+# =============================================================================
+#  widgets/s3-tab-sensors.yaml  -  Sensors: readings in two full-height cards
+#  Rows come from s3-sensor-row.yaml (card: sens_l or sens_r), each with an
+#  optional second line from s3-sensor-sub.yaml. Read-only: nothing to tap.
+#  vars: idx (tab position)
+# =============================================================================
+
+packages:
+  tab: !include {file: s3-tab-page.yaml, vars: {tab: sensors, idx: '${idx}', page: pg_sensors, label: Sensors, icon: "\U000F0F54"}}
+
+lvgl:
+  pages:
+    - id: !extend pg_sensors
+      widgets:
+        - obj:
+            id: sens_l
+            x: 4
+            y: 56
+            width: 394
+            height: 420
+            styles: st_card
+            scrollable: false
+            clickable: false
+        - obj:
+            id: sens_r
+            x: 402
+            y: 56
+            width: 394
+            height: 420
+            styles: st_card
+            scrollable: false
+            clickable: false

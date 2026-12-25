@@ -1,0 +1,105 @@
+# =============================================================================
+#  widgets/s3-util-cover.yaml  -  a Utility row for a cover (garage door, vent)
+#  Icon and name on the left (icon gold while open), open / stop / close as
+#  one rounded group on the right. No state text.
+#  vars: key, card, n, pitch, name, icon (see s3-util-row.yaml), entity (cover)
+# =============================================================================
+
+packages:
+  row: !include {file: s3-util-row.yaml, vars: {key: '${key}', card: '${card}', n: '${n}', pitch: '${pitch}', name: '${name}', icon: "${icon}"}}
+
+lvgl:
+  pages:
+    - id: !extend pg_utility
+      widgets:
+        - obj:
+            id: !extend ${card}
+            widgets:
+              - obj:
+                  x: 194
+                  y: ${8 + n * pitch + (pitch - 54) // 2}
+                  width: 182
+                  height: 54
+                  styles: st_plain
+                  bg_color: ${c_key}
+                  bg_opa: COVER
+                  border_color: ${c_key_line}
+                  border_width: 1
+                  radius: 12
+                  clip_corner: true
+                  scrollable: false
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_cross: CENTER
+                    flex_align_track: CENTER
+                    pad_column: 0
+                  widgets:
+                    - button:
+                        width: 60
+                        height: 52
+                        styles: st_plain
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        on_click:
+                          - homeassistant.action:
+                              action: cover.open_cover
+                              data:
+                                entity_id: ${entity}
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F0143"
+                              text_font: mdi_22
+                              text_color: ${c_soft}
+                    - button:
+                        width: 60
+                        height: 52
+                        styles: st_plain
+                        border_side: [LEFT, RIGHT]
+                        border_width: 1
+                        border_color: ${c_key_line}
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        on_click:
+                          - homeassistant.action:
+                              action: cover.stop_cover
+                              data:
+                                entity_id: ${entity}
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F04DB"
+                              text_font: mdi_22
+                              text_color: ${c_soft}
+                    - button:
+                        width: 60
+                        height: 52
+                        styles: st_plain
+                        pressed:
+                          bg_color: ${c_press}
+                          bg_opa: COVER
+                        on_click:
+                          - homeassistant.action:
+                              action: cover.close_cover
+                              data:
+                                entity_id: ${entity}
+                        widgets:
+                          - label:
+                              align: CENTER
+                              text: "\U000F0140"
+                              text_font: mdi_22
+                              text_color: ${c_soft}
+
+text_sensor:
+  - platform: homeassistant
+    id: ur_${key}_s
+    entity_id: ${entity}
+    internal: true
+    on_value:
+      then:
+        - script.execute:
+            id: ur_${key}_paint
+            lit: !lambda 'return x == "open" || x == "opening";'

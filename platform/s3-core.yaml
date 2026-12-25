@@ -220,7 +220,8 @@ font:
              "\U000F0598", "\U000F0599", "\U000F059D", "\U000F067E", "\U000F0290", "\U000F04B9", "\U000F0A70", "\U000F0F48",
              "\U000F02E3", "\U000F1819", "\U000F0B8D", "\U000F179B", "\U000F0769", "\U000F181C", "\U000F08DD", "\U000F1798",
              "\U000F109E", "\U000F02C8", "\U000F1817", "\U000F1056", "\U000F0D38", "\U000F070D", "\U000F06A5", "\U000F0991",
-             "\U000F009E"]
+             "\U000F009E",
+             "\U000F05B7", "\U000F033E", "\U000F0FC6", "\U000F081A", "\U000F06D9", "\U000F146E", "\U000F0F54", "\U000F1239", "\U000F1054", "\U000F12BA", "\U000F12D3", "\U000F11E1", "\U000F112B", "\U000F05A8", "\U000F024A", "\U000F1055", "\U000F0E66", "\U000F1B17", "\U000F1352"]
   - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
     id: mdi_22                      # lights, room buttons, shade / fan rows, settings
     size: 22
@@ -233,7 +234,8 @@ font:
              "\U000F0598", "\U000F0599", "\U000F059D", "\U000F067E", "\U000F0290", "\U000F04B9", "\U000F0A70", "\U000F0F48",
              "\U000F02E3", "\U000F1819", "\U000F0B8D", "\U000F179B", "\U000F0769", "\U000F181C", "\U000F08DD", "\U000F1798",
              "\U000F109E", "\U000F02C8", "\U000F1817", "\U000F1056", "\U000F0D38", "\U000F070D", "\U000F06A5", "\U000F0991",
-             "\U000F009E"]
+             "\U000F009E",
+             "\U000F05B7", "\U000F033E", "\U000F0FC6", "\U000F081A", "\U000F06D9", "\U000F146E", "\U000F0F54", "\U000F1239", "\U000F1054", "\U000F12BA", "\U000F12D3", "\U000F11E1", "\U000F112B", "\U000F05A8", "\U000F024A", "\U000F1055", "\U000F0E66", "\U000F1B17", "\U000F1352"]
   - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
     id: mdi_26                      # weather, media transport
     size: 26
@@ -246,7 +248,8 @@ font:
              "\U000F0598", "\U000F0599", "\U000F059D", "\U000F067E", "\U000F0290", "\U000F04B9", "\U000F0A70", "\U000F0F48",
              "\U000F02E3", "\U000F1819", "\U000F0B8D", "\U000F179B", "\U000F0769", "\U000F181C", "\U000F08DD", "\U000F1798",
              "\U000F109E", "\U000F02C8", "\U000F1817", "\U000F1056", "\U000F0D38", "\U000F070D", "\U000F06A5", "\U000F0991",
-             "\U000F009E"]
+             "\U000F009E",
+             "\U000F05B7", "\U000F033E", "\U000F0FC6", "\U000F081A", "\U000F06D9", "\U000F146E", "\U000F0F54", "\U000F1239", "\U000F1054", "\U000F12BA", "\U000F12D3", "\U000F11E1", "\U000F112B", "\U000F05A8", "\U000F024A", "\U000F1055", "\U000F0E66", "\U000F1B17", "\U000F1352"]
   - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
     id: mdi_28                      # quick, scene, climate and popup keys
     size: 28
@@ -259,7 +262,8 @@ font:
              "\U000F0598", "\U000F0599", "\U000F059D", "\U000F067E", "\U000F0290", "\U000F04B9", "\U000F0A70", "\U000F0F48",
              "\U000F02E3", "\U000F1819", "\U000F0B8D", "\U000F179B", "\U000F0769", "\U000F181C", "\U000F08DD", "\U000F1798",
              "\U000F109E", "\U000F02C8", "\U000F1817", "\U000F1056", "\U000F0D38", "\U000F070D", "\U000F06A5", "\U000F0991",
-             "\U000F009E"]
+             "\U000F009E",
+             "\U000F05B7", "\U000F033E", "\U000F0FC6", "\U000F081A", "\U000F06D9", "\U000F146E", "\U000F0F54", "\U000F1239", "\U000F1054", "\U000F12BA", "\U000F12D3", "\U000F11E1", "\U000F112B", "\U000F05A8", "\U000F024A", "\U000F1055", "\U000F0E66", "\U000F1B17", "\U000F1352"]
   - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
     id: mdi_36                      # climate -/+
     size: 36
@@ -272,7 +276,8 @@ font:
              "\U000F0598", "\U000F0599", "\U000F059D", "\U000F067E", "\U000F0290", "\U000F04B9", "\U000F0A70", "\U000F0F48",
              "\U000F02E3", "\U000F1819", "\U000F0B8D", "\U000F179B", "\U000F0769", "\U000F181C", "\U000F08DD", "\U000F1798",
              "\U000F109E", "\U000F02C8", "\U000F1817", "\U000F1056", "\U000F0D38", "\U000F070D", "\U000F06A5", "\U000F0991",
-             "\U000F009E"]
+             "\U000F009E",
+             "\U000F05B7", "\U000F033E", "\U000F0FC6", "\U000F081A", "\U000F06D9", "\U000F146E", "\U000F0F54", "\U000F1239", "\U000F1054", "\U000F12BA", "\U000F12D3", "\U000F11E1", "\U000F112B", "\U000F05A8", "\U000F024A", "\U000F1055", "\U000F0E66", "\U000F1B17", "\U000F1352"]
   - file: https://raw.githubusercontent.com/Templarian/MaterialDesign-Webfont/master/fonts/materialdesignicons-webfont.ttf
     id: mdi_52                      # alert bell (common/alerts.yaml)
     size: 52

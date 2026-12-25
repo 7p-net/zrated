@@ -1,0 +1,71 @@
+# =============================================================================
+#  widgets/s3-tab-utility.yaml  -  Utility: doors and vents left, fans right
+#  Two full-height cards with no titles. Rows come from s3-util-cover.yaml,
+#  s3-util-lock.yaml and s3-util-toggle.yaml (card: util_l or util_r).
+#  All fans off sits where All off sits on Lights: rule above it, same size.
+#  vars: idx (tab position)
+#  Uses: ent_fans_all (fans and fan switches All fans off turns off)
+# =============================================================================
+
+packages:
+  tab: !include {file: s3-tab-page.yaml, vars: {tab: utility, idx: '${idx}', page: pg_utility, label: Utility, icon: "\U000F05B7"}}
+
+lvgl:
+  pages:
+    - id: !extend pg_utility
+      widgets:
+        - obj:
+            id: util_l
+            x: 4
+            y: 56
+            width: 394
+            height: 420
+            styles: st_card
+            scrollable: false
+        - obj:
+            id: util_r
+            x: 402
+            y: 56
+            width: 394
+            height: 420
+            styles: st_card
+            scrollable: false
+            widgets:
+              - obj:                    # rule under the last row, above All fans off
+                  x: 14
+                  y: 305
+                  width: 360
+                  height: 1
+                  styles: st_plain
+                  bg_color: ${c_line}
+                  bg_opa: COVER
+                  clickable: false
+              - button:                 # same size and place as All off on Lights
+                  x: 16
+                  y: 344
+                  width: 354
+                  height: 52
+                  styles: st_btn
+                  pressed:
+                    bg_color: ${c_press}
+                  on_click:
+                    - homeassistant.action:
+                        action: homeassistant.turn_off
+                        data:
+                          entity_id: ${ent_fans_all}
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_main: CENTER
+                    flex_align_cross: CENTER
+                    flex_align_track: CENTER
+                    pad_column: 8
+                  widgets:
+                    - label:
+                        text: "\U000F081D"
+                        text_font: mdi_20
+                        text_color: ${c_soft}
+                    - label:
+                        text: All fans off
+                        text_font: f_16
+                        text_color: ${c_soft}

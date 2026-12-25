@@ -1,0 +1,43 @@
+# =============================================================================
+#  devices/alpha/zrated-office-c10.yaml  -  house alpha, office, CrowPanel 10.1"
+#  Tabs: Home | Sensors | Plants | HVAC | Settings (gear).
+#  Same look as the beacon 7": filled cards with no outline and 4 px gaps,
+#  muted (75 %) active colour, back to Home after 5 min, battery on the
+#  Device card. House colours stay alpha's (houses/alpha/house.yaml).
+# =============================================================================
+
+substitutions:
+  device_name: zrated-office-c10
+  friendly_name: zrated-office-c10
+  cfg_location: Office
+  # HA builds this from the friendly name; confirm it after the first connect
+  ent_self_media_player: media_player.zrated_office_c10_speaker
+  cfg_amp_always_on: "true"        # this board plays sound with the amps always on
+  # ---- the beacon 7" look
+  cfg_card_border: '0'             # filled cards, no outline
+  cfg_active_opa: '191'            # active icons, selected items, arc at 75 %
+  cfg_active_opa_pct: 75%
+  cfg_card_weather_w: '322'        # card sizes for 4 px gaps (layout-p4-10.yaml places them)
+  cfg_card_weather_h: '236'
+  cfg_card_thermo_w: '322'
+  cfg_card_thermo_h: '296'
+  cfg_card_lights_w: '370'
+  cfg_card_lights_h: '536'
+
+packages:
+  # ---- platform and hardware
+  platform: !include ../../platform/p4-core.yaml
+  hw: !include ../../hw/p4-hw-crowpanel-10.yaml
+  audio: !include ../../hw/p4-audio-v1.yaml
+  battery: !include ../../hw/p4-battery.yaml    # STC8 battery; its Device-card row hides itself if the board has none
+  # ---- shared functions (common/)
+  popups: !include ../../common/popups.yaml
+  alerts: !include ../../common/alerts.yaml
+  speaker: !include ../../common/speaker.yaml
+  screensaver: !include ../../common/screensaver.yaml
+  display_power: !include ../../common/display-power.yaml
+  boot: !include ../../common/boot.yaml
+  home_return: !include ../../common/home-return.yaml   # default 5 min; change it in Settings
+  # ---- this panel's screens, then the house's entity ids and theme (last: overrides defaults)
+  layout: !include ../../houses/alpha/layout-p4-10.yaml
+  house: !include ../../houses/alpha/house.yaml

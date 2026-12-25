@@ -1,5 +1,5 @@
 # =============================================================================
-#  local/zrated-office-c10.yaml  -  the ESPHome dashboard file for the alpha
+#  local/alpha/zrated-office-c10.yaml  -  the ESPHome dashboard file for the alpha
 #  office 10" CrowPanel (was montana-panel, from the old montana repository)
 #  In ESPHome: create a new device file named zrated-office-c10.yaml, paste
 #  this in, install, then delete montana-panel.yaml.
@@ -14,7 +14,7 @@
 substitutions:
   # --- board revision (check the silkscreen on the back) ---
   #  V1.x : leave as is
-  #  V2.0 : uncomment, and switch the audio file in devices/zrated-office-c10.yaml
+  #  V2.0 : uncomment, and switch the audio file in devices/alpha/zrated-office-c10.yaml
   #         to hw/p4-audio-v2.yaml
   # p4_engineering_sample: "false"
   cfg_ha_url: http://10.0.4.82   # HA as the panel reaches it, by IP or DNS name (not .local)
@@ -25,7 +25,7 @@ packages:
     ref: main
     username: !secret github_user
     password: !secret github_token
-    files: [devices/zrated-office-c10.yaml]
+    files: [devices/alpha/zrated-office-c10.yaml]
     refresh: 300s        # "always" while testing a fresh push
 
 wifi:

@@ -6,8 +6,25 @@
 #  Gray throughout; the chosen mode is white.
 #  vars: idx (tab position)
 #  Uses: ent_climate, cfg_climate_min/max/step, ent_hvac_fan_switch (on = High),
-#        ent_outdoor_temp, ent_supply_temp, ent_hvac_current, ent_dehumidifier
+#        ent_outdoor_temp, ent_supply_temp, ent_cl_read3, ent_cl_read4
+#  A house file may override the substitutions below (key column, a fourth
+#  heat/cool mode key, and the four readings' labels).
 # =============================================================================
+
+substitutions:
+  cfg_cl_modes: 3                  # 4 adds a heat/cool (auto) key under heat
+  cfg_cl_key: 72                   # mode / fan key size
+  cfg_cl_y0: 98                    # first key's y, and the step between keys
+  cfg_cl_pitch: 84
+  cfg_cl_fan_y: 362                # fan key, after a gap
+  cfg_cl_read1_label: Outdoor      # ent_outdoor_temp
+  cfg_cl_read2_label: Supply       # ent_supply_temp
+  cfg_cl_read3_label: Current      # ent_cl_read3, a number
+  cfg_cl_read3_fmt: '%.1f A'
+  ent_cl_read3: ${ent_hvac_current}
+  cfg_cl_read4_label: Dehumidifier # ent_cl_read4, shown as its state text
+  cfg_cl_read4_suffix: ''
+  ent_cl_read4: ${ent_dehumidifier}
 
 packages:
   tab: !include {file: s3-tab-page.yaml, vars: {tab: climate, idx: '${idx}', page: pg_climate, label: Climate, icon: "\U000F050F"}}
@@ -33,9 +50,9 @@ lvgl:
         - button:
             id: cl_off
             x: 24
-            y: 98
-            width: 72
-            height: 72
+            y: ${cfg_cl_y0 + 0 * cfg_cl_pitch}
+            width: ${cfg_cl_key}
+            height: ${cfg_cl_key}
             styles: st_key
             scrollable: false
             text_color: ${c_dim}
@@ -61,9 +78,9 @@ lvgl:
         - button:
             id: cl_cool
             x: 24
-            y: 182
-            width: 72
-            height: 72
+            y: ${cfg_cl_y0 + 1 * cfg_cl_pitch}
+            width: ${cfg_cl_key}
+            height: ${cfg_cl_key}
             styles: st_key
             scrollable: false
             text_color: ${c_dim}
@@ -89,9 +106,9 @@ lvgl:
         - button:
             id: cl_heat
             x: 24
-            y: 266
-            width: 72
-            height: 72
+            y: ${cfg_cl_y0 + 2 * cfg_cl_pitch}
+            width: ${cfg_cl_key}
+            height: ${cfg_cl_key}
             styles: st_key
             scrollable: false
             text_color: ${c_dim}
@@ -114,13 +131,41 @@ lvgl:
                   align: CENTER
                   text: "\U000F0238"
                   text_font: mdi_28
+        - button:
+            id: cl_auto
+            x: 24
+            y: ${cfg_cl_y0 + 3 * cfg_cl_pitch}
+            width: ${cfg_cl_key}
+            height: ${cfg_cl_key}
+            hidden: ${cfg_cl_modes < 4}
+            styles: st_key
+            scrollable: false
+            text_color: ${c_dim}
+            pressed:
+              bg_color: ${c_press}
+            checked:
+              bg_color: ${c_key}
+              border_color: ${c_key_line}
+              text_color: ${c_text}
+              text_opa: ${cfg_active_opa_pct}
+            on_click:
+              - homeassistant.action:
+                  action: climate.set_hvac_mode
+                  data:
+                    entity_id: ${ent_climate}
+                    hvac_mode: heat_cool
+            widgets:
+              - label:
+                  align: CENTER
+                  text: "\U000F1B17"
+                  text_font: mdi_28
         # ---- fan key, last in the column (tap: low <-> high)
         - button:
             id: cl_fan
             x: 24
-            y: 362
-            width: 72
-            height: 72
+            y: ${cfg_cl_fan_y}
+            width: ${cfg_cl_key}
+            height: ${cfg_cl_key}
             styles: st_key
             scrollable: false
             text_color: ${c_soft}
@@ -274,9 +319,9 @@ script:
     then:
       - lambda: |-
           std::string m = id(cl_mode_s).state;
-          lv_obj_t *k[] = {id(cl_off), id(cl_heat), id(cl_cool)};
-          const char *km[] = {"off", "heat", "cool"};
-          for (int i = 0; i < 3; i++) {
+          lv_obj_t *k[] = {id(cl_off), id(cl_heat), id(cl_cool), id(cl_auto)};
+          const char *km[] = {"off", "heat", "cool", "heat_cool"};
+          for (int i = 0; i < 4; i++) {
             if (m == km[i]) lv_obj_add_state(k[i], LV_STATE_CHECKED); else lv_obj_remove_state(k[i], LV_STATE_CHECKED);
           }
           uint32_t col = m == "cool" ? ${c_cool} : m == "heat" ? ${c_heat} : ${c_dim};
@@ -306,10 +351,11 @@ script:
           };
           std::string d = id(cl_dehum).state;
           if (d.empty() || d == "unknown" || d == "unavailable") d = "--";
-          std::string s = "Outdoor " + num(id(cl_out).state, "%.1f\xC2\xB0") +
-                          "\nSupply " + num(id(cl_sup).state, "%.1f\xC2\xB0") +
-                          "\nCurrent " + num(id(cl_amps).state, "%.1f A") +
-                          "\nDehumidifier " + d;
+          else d += "${cfg_cl_read4_suffix}";
+          std::string s = "${cfg_cl_read1_label} " + num(id(cl_out).state, "%.1f\xC2\xB0") +
+                          "\n${cfg_cl_read2_label} " + num(id(cl_sup).state, "%.1f\xC2\xB0") +
+                          "\n${cfg_cl_read3_label} " + num(id(cl_amps).state, "${cfg_cl_read3_fmt}") +
+                          "\n${cfg_cl_read4_label} " + d;
           lv_label_set_text(id(cl_read), s.c_str());
 
 text_sensor:
@@ -338,7 +384,7 @@ text_sensor:
         - script.execute: cl_render
   - platform: homeassistant
     id: cl_dehum
-    entity_id: ${ent_dehumidifier}
+    entity_id: ${ent_cl_read4}
     internal: true
     on_value:
       then:
@@ -386,7 +432,7 @@ sensor:
         - script.execute: cl_read_render
   - platform: homeassistant
     id: cl_amps
-    entity_id: ${ent_hvac_current}
+    entity_id: ${ent_cl_read3}
     internal: true
     on_value:
       then:
