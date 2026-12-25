@@ -72,7 +72,9 @@ text_sensor:
             id: grp_${room}
             state:
               checked: !lambda 'return x == "on";'
-        - lambda: 'lv_obj_set_style_text_color(id(grp_${room}_ico), lv_color_hex(x == "on" ? ${c_gold} : ${c_dim}), 0);'
+        - lambda: |-
+            lv_obj_set_style_text_color(id(grp_${room}_ico), lv_color_hex(x == "on" ? ${c_gold} : ${c_dim}), 0);
+            lv_obj_set_style_text_opa(id(grp_${room}_ico), x == "on" ? ${cfg_active_opa} : LV_OPA_COVER, 0);
 sensor:
   - platform: homeassistant
     id: br_grp_${room}

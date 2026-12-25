@@ -41,7 +41,7 @@ substitutions:
   # ---- announcements (widgets/p4-tab-settings)
   ent_tts: tts.piper
   cfg_tts_test_message: This is a test announcement.
-  # ---- top bar (widgets/p4-bar-amps)
+  # ---- current draw (thermostat readings)
   ent_amps: sensor.current_amps_2
   # ---- printer (widgets/p4-tab-printer)
   cfg_printer_prefix: p1p_01s00d483100013

@@ -8,6 +8,22 @@
 substitutions:
   device_name: zrated-office-7
   cfg_clock_24h: 'true'            # 24 h clock (tab bar and screensaver)
+  cfg_location: Office
+  # ---- look shared with the 4.3" panels: dark-gray cards, no outline,
+  # 4 px black gaps, gray tab bar, muted state colours
+  c_card: '0x0E0F11'
+  c_bar: '0x0E0F11'
+  cfg_card_border: '0'
+  cfg_active_opa: '191'
+  cfg_active_opa_pct: 75%
+  cfg_card_weather_w: '322'
+  cfg_card_weather_h: '236'
+  cfg_card_thermo_w: '322'
+  cfg_card_thermo_h: '296'
+  cfg_card_lights_w: '370'
+  cfg_card_lights_h: '536'
+  cfg_card_media_w: '316'
+  cfg_card_media_h: '536'
   friendly_name: zrated-office-7
   # HA builds this from the friendly name; confirm it after the first connect
   ent_self_media_player: media_player.z_rated_office_7_speaker

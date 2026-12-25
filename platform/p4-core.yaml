@@ -54,6 +54,11 @@ substitutions:
   cfg_coil_drop_low: '14'       # widgets/p4-card-hvac-air: healthy drop across the coil (deg)
   cfg_coil_drop_high: '22'
   cfg_coil_drop_scale: '30'
+  cfg_card_border: '1'          # card outline width (0 = filled card, no outline)
+  cfg_active_opa: '255'         # opacity of state indicators, 0-255 (lambdas)
+  cfg_active_opa_pct: 100%      # the same as a percentage (styles)
+  ent_presence: sensor.zrated_no_presence   # Settings > Device > Presence (BLE room tracker)
+  cfg_location: Room            # Settings > Device > Location
   cfg_screen_w: '1024'
   cfg_screen_h: '600'
 
@@ -65,13 +70,21 @@ esphome:
     - priority: -100
       then:
         - lvgl.page.show: pg_home
+wifi:
+  on_connect:
+    - script.execute: conn_changed
+  on_disconnect:
+    - script.execute: conn_changed
 api:
   on_client_connected:
     - if:
         condition:
           lambda: return client_info.find("Home Assistant ") == 0;
         then:
-          - lvgl.widget.show: ico_ha
+          - globals.set:
+              id: ha_up
+              value: 'true'
+          - script.execute: conn_changed
           - delay: 5s
           - script.execute: on_ha_connected
   on_client_disconnected:
@@ -79,7 +92,10 @@ api:
         condition:
           lambda: return client_info.find("Home Assistant ") == 0;
         then:
-          - lvgl.widget.hide: ico_ha
+          - globals.set:
+              id: ha_up
+              value: 'false'
+          - script.execute: conn_changed
 time:
   - platform: homeassistant
     id: ha_time
@@ -116,6 +132,12 @@ font:
     bpp: 4
     glyphs: '0123456789:'
   # Text fonts. GF_Latin_Core covers accents, curly quotes and dashes.
+  - file: https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Bold.ttf
+    id: f_40_bold                # media title
+    size: 40
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
   - file: ${cfg_font_url}
     id: f_12
     size: 12
@@ -273,6 +295,7 @@ font:
     size: 20
     bpp: 4
     glyphs:
+      - "\U000F0709"
       - "\U000F009E"
       - "\U000F012A"
       - "\U000F0210"
@@ -384,7 +407,22 @@ font:
     glyphs:
       - "\U000F042B"
 
+globals:
+  - id: ha_up
+    type: bool
+    initial_value: 'false'
+
 script:
+  # gear: gold on Settings, gray elsewhere, red while Wi-Fi or Home Assistant is down
+  - id: conn_changed
+    mode: restart
+    then:
+      - lambda: |-
+          bool ok = id(ha_up) && wifi::global_wifi_component->is_connected();
+          bool on = lv_obj_has_state(id(btn_gear), LV_STATE_CHECKED);
+          lv_obj_t *g = lv_obj_get_child(id(btn_gear), 0);
+          lv_obj_set_style_text_color(g, lv_color_hex(!ok ? ${c_down} : on ? ${c_gold} : ${c_tab_off}), 0);
+          lv_obj_set_style_text_opa(g, ok && on ? ${cfg_active_opa} : LV_OPA_COVER, 0);
   - id: on_ha_connected
     then:
       - logger.log:
@@ -411,7 +449,7 @@ lvgl:
       bg_color: ${c_card}
       bg_opa: COVER
       border_color: ${c_line}
-      border_width: 1
+      border_width: ${cfg_card_border}
       radius: 14
       pad_all: 0
       shadow_width: 0
@@ -520,7 +558,7 @@ lvgl:
                 id: tab_bar
                 x: 152
                 y: 0
-                width: 734
+                width: 812
                 height: 56
                 styles: st_plain
                 scrollable: false
@@ -532,27 +570,24 @@ lvgl:
                   flex_align_track: CENTER
                   pad_column: 0
                 widgets: []
-            # status icons; widgets/p4-bar-*.yaml add to it
-            - obj:
-                id: status_bar
-                x: 886
+            # settings gear, right end; red when Wi-Fi or Home Assistant is down
+            - button:
+                id: btn_gear
+                x: 964
                 y: 0
-                width: 138
+                width: 60
                 height: 56
-                styles: st_plain
-                scrollable: false
-                layout:
-                  type: flex
-                  flex_flow: ROW
-                  flex_align_main: END
-                  flex_align_cross: CENTER
-                  flex_align_track: CENTER
-                  pad_column: 10
-                pad_right: 14
+                styles: st_tab
+                checked:
+                  bg_opa: 0%
+                  border_opa: 100%
+                pressed:
+                  bg_opa: 10%
+                on_click:
+                  - lvgl.page.show: pg_settings
                 widgets:
                   - label:
-                      id: ico_ha
-                      text: 󰌹
+                      align: CENTER
+                      text: "\U000F0493"
                       text_font: mdi_20
-                      text_color: ${c_soft}
-                      hidden: true
+                      text_color: ${c_tab_off}

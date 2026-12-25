@@ -5,6 +5,10 @@
 #  vars: x, y (top-left, px), page (default page id)
 # =============================================================================
 
+substitutions:
+  cfg_card_lights_w: '366'           # card size; a device file may override
+  cfg_card_lights_h: '528'
+
 lvgl:
   pages:
     - id: !extend ${page}
@@ -12,8 +16,8 @@ lvgl:
         - obj:
             x: ${x}
             y: ${y}
-            width: 366
-            height: 528
+            width: ${cfg_card_lights_w}
+            height: ${cfg_card_lights_h}
             id: lights_card
             styles: st_card
             scrollable: false

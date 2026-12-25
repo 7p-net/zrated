@@ -16,11 +16,10 @@ packages:
   tab_markets: !include ../../widgets/p4-tab-markets.yaml
   tab_settings: !include ../../widgets/p4-tab-settings.yaml
   # ---- home tab cards
-  card_weather: !include {file: ../../widgets/p4-card-weather.yaml, vars: {page: pg_home, x: 8, y: 64}}
-  card_thermostat: !include {file: ../../widgets/p4-card-thermostat.yaml, vars: {page: pg_home, x: 8, y: 304}}
-  card_lights: !include {file: ../../widgets/p4-card-lights.yaml, vars: {page: pg_home, x: 334, y: 64}}
-  card_media: !include {file: ../../widgets/p4-card-media.yaml, vars: {page: pg_home, x: 708, y: 64}}
-  bar_amps: !include ../../widgets/p4-bar-amps.yaml
+  card_weather: !include {file: ../../widgets/p4-card-weather.yaml, vars: {page: pg_home, x: 4, y: 60}}
+  card_thermostat: !include {file: ../../widgets/p4-card-thermostat.yaml, vars: {page: pg_home, x: 4, y: 300}}
+  card_lights: !include {file: ../../widgets/p4-card-lights.yaml, vars: {page: pg_home, x: 330, y: 60}}
+  card_media: !include {file: ../../widgets/p4-card-media.yaml, vars: {page: pg_home, x: 704, y: 60}}
   # Kitchen
   lights_kitchen: !include {file: ../../widgets/p4-card-lights-row.yaml, vars: {page: pg_home, row: 0, room: kitchen, name: Kitchen, icon: "\U000F0290", group: '${ent_kitchen_group}'}}
   lights_kitchen_0: !include {file: ../../widgets/p4-card-lights-cell-light.yaml, vars: {page: pg_home, row: 0, col: 0, room: kitchen, entity: '${ent_kitchen_1}', name: Ceiling, icon: "\U000F179B", title: Kitchen ceiling}}

@@ -4,6 +4,10 @@
 #  vars: x, y (top-left, px), page (default page id)
 # =============================================================================
 
+substitutions:
+  cfg_card_weather_w: '318'           # card size; a device file may override
+  cfg_card_weather_h: '232'
+
 lvgl:
   pages:
     - id: !extend ${page}
@@ -11,8 +15,8 @@ lvgl:
         - obj:
             x: ${x}
             y: ${y}
-            width: 318
-            height: 232
+            width: ${cfg_card_weather_w}
+            height: ${cfg_card_weather_h}
             styles: st_card
             scrollable: false
             widgets:

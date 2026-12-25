@@ -23,10 +23,10 @@ lvgl:
         - script.execute: markets_render
       widgets:
         - obj:
-            x: 8
-            y: 64
-            width: 600
-            height: 528
+            x: 4
+            y: 60
+            width: 604
+            height: 536
             styles: st_card
             scrollable: false
             widgets:
@@ -530,10 +530,10 @@ lvgl:
                         text_font: f_16
                         align: TOP_RIGHT
         - obj:
-            x: 616
-            y: 64
-            width: 400
-            height: 528
+            x: 612
+            y: 60
+            width: 408
+            height: 536
             styles: st_card
             scrollable: false
             widgets:

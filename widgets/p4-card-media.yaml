@@ -4,6 +4,10 @@
 #  vars: x, y (top-left, px), page (default page id)
 # =============================================================================
 
+substitutions:
+  cfg_card_media_w: '308'           # card size; a device file may override
+  cfg_card_media_h: '528'
+
 
 lvgl:
   pages:
@@ -12,8 +16,8 @@ lvgl:
         - obj:
             x: ${x}
             y: ${y}
-            width: 308
-            height: 528
+            width: ${cfg_card_media_w}
+            height: ${cfg_card_media_h}
             styles: st_card
             scrollable: false
             widgets:

@@ -3,6 +3,10 @@
 #  vars: x, y (top-left, px), page (default page id)
 # =============================================================================
 
+substitutions:
+  cfg_card_thermo_w: '318'           # card size; a device file may override
+  cfg_card_thermo_h: '288'
+
 lvgl:
   pages:
     - id: !extend ${page}
@@ -10,8 +14,8 @@ lvgl:
         - obj:
             x: ${x}
             y: ${y}
-            width: 318
-            height: 288
+            width: ${cfg_card_thermo_w}
+            height: ${cfg_card_thermo_h}
             styles: st_card
             scrollable: false
             widgets:
@@ -160,6 +164,7 @@ lvgl:
                   text_color: ${c_off}
                   checked:
                     text_color: ${c_text}
+                    text_opa: ${cfg_active_opa_pct}
                     bg_opa: 0%
                     border_width: 0
                   pressed:
@@ -187,6 +192,7 @@ lvgl:
                   text_color: ${c_off}
                   checked:
                     text_color: ${c_text}
+                    text_opa: ${cfg_active_opa_pct}
                     bg_opa: 0%
                     border_width: 0
                   pressed:
@@ -214,6 +220,7 @@ lvgl:
                   text_color: ${c_off}
                   checked:
                     text_color: ${c_text}
+                    text_opa: ${cfg_active_opa_pct}
                     bg_opa: 0%
                     border_width: 0
                   pressed:

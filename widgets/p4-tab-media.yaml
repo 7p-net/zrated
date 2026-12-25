@@ -1,6 +1,11 @@
 # =============================================================================
-#  widgets/p4-tab-media.yaml  -  Media: art, now playing, volume, stations
+#  widgets/p4-tab-media.yaml  -  Media: what the house speaker is playing
+#  Same design as the 4.3" Media tab: one card; album art left; station,
+#  title (bold, scrolls when long), artist, album right-justified in gold;
+#  transport and volume as two rounded groups; six stations along the bottom.
 #  Needs widgets/p4-data-media.yaml in the device file (include it once).
+#  Uses: ent_media_player, ent_media_volume, ent_script_volume_up/down,
+#        cfg_source_1..6_label / _name
 # =============================================================================
 
 packages:
@@ -20,156 +25,242 @@ lvgl:
       bg_grad_dir: VER
       scrollable: false
       widgets:
-        # Layout carried over from the 4.3" panel: art left, gold text right,
-        # volume / play / volume below the art, stations bottom right.
-        - image:
-            id: img_media_art
-            x: 64
-            y: 104
-            width: 256
-            height: 256
-            src: art_blank_big
+        - obj:                          # full-size card (no title)
+            x: 4
+            y: 60
+            width: 1016
+            height: 536
+            styles: st_card
+            scrollable: false
+            clickable: false
+        - obj:                          # album art, 360 px, clear space all round
+            x: 24
+            y: 80
+            width: 364
+            height: 364
+            styles: st_plain
+            radius: 8
+            clip_corner: true
+            scrollable: false
+            widgets:
+              - image:
+                  id: img_media_art
+                  align: CENTER
+                  src: art_blank_big
+        - label:
+            id: md_station
+            x: 412
+            y: 88
+            width: 584
+            text_align: RIGHT
+            long_mode: DOT
+            text: ''
+            text_font: f_20
+            text_color: ${c_gold}
         - label:
             id: md_title
-            x: 360
-            y: 122
-            width: 600
+            x: 412
+            y: 118
+            width: 584
             height: 52
-            text: --
-            text_font: f_44
-            text_color: ${c_gold}
             text_align: RIGHT
-            long_mode: DOT
-        - label:
-            id: md_album
-            x: 360
-            y: 230
-            width: 600
-            height: 32
-            text: ''
-            text_font: f_28
+            long_mode: SCROLL_CIRCULAR
+            text: Nothing playing
+            text_font: f_40_bold
             text_color: ${c_gold}
-            text_align: RIGHT
-            long_mode: DOT
         - label:
             id: md_artist
-            x: 360
-            y: 278
-            width: 600
-            height: 32
+            x: 412
+            y: 182
+            width: 584
+            height: 36
+            text_align: RIGHT
+            long_mode: DOT
             text: ''
             text_font: f_28
             text_color: ${c_gold}
+        - label:
+            id: md_album
+            x: 412
+            y: 222
+            width: 584
+            height: 36
             text_align: RIGHT
             long_mode: DOT
-        - button:
-            x: 64
-            y: 442
-            width: 76
-            height: 76
-            styles: st_btn
-            bg_color: '0x444444'
-            bg_grad_color: '0x444444'
-            border_width: 0
+            text: ''
+            text_font: f_28
+            text_color: ${c_gold}
+        # ---- transport: previous / play-pause / next
+        - obj:
+            x: 476
+            y: 368
+            width: 260
+            height: 72
+            styles: st_plain
+            bg_color: ${c_btn_top}
+            bg_opa: COVER
+            border_color: ${c_btn_border}
+            border_width: 1
+            radius: 12
+            clip_corner: true
             scrollable: false
-            pressed:
-              bg_color: '0x5A5A5A'
-              bg_grad_color: '0x5A5A5A'
-            checked:
-              bg_color: '0x333333'
-              bg_grad_color: '0x333333'
-              bg_opa: COVER
-              border_color: ${c_gold}
-              border_width: 2
-              text_color: ${c_text}
-            on_click:
-              - homeassistant.action:
-                  action: ${ent_script_volume_down}
+            layout:
+              type: flex
+              flex_flow: ROW
+              flex_align_cross: CENTER
+              flex_align_track: CENTER
+              pad_column: 0
             widgets:
-              - label:
-                  align: CENTER
-                  text: "\U000F075E"
-                  text_font: mdi_36
-        - button:
-            x: 154
-            y: 442
-            width: 76
-            height: 76
-            styles: st_btn
-            bg_color: '0x444444'
-            bg_grad_color: '0x444444'
-            border_width: 0
+            - button:
+                width: 86
+                height: 70
+                styles: st_plain
+                pressed:
+                  bg_color: ${c_press}
+                  bg_opa: COVER
+                on_click:
+                  - homeassistant.action:
+                      action: media_player.media_previous_track
+                      data:
+                        entity_id: ${ent_media_player}
+                widgets:
+                  - label:
+                      align: CENTER
+                      text: "\U000F04AE"
+                      text_font: mdi_36
+                      text_color: ${c_soft}
+            - button:
+                width: 86
+                height: 70
+                styles: st_plain
+                border_side: LEFT
+                border_width: 1
+                border_color: ${c_btn_border}
+                pressed:
+                  bg_color: ${c_press}
+                  bg_opa: COVER
+                on_click:
+                  - homeassistant.action:
+                      action: media_player.media_play_pause
+                      data:
+                        entity_id: ${ent_media_player}
+                widgets:
+                  - label:
+                      id: md_play
+                      align: CENTER
+                      text: "\U000F040A"
+                      text_font: mdi_36
+                      text_color: ${c_soft}
+            - button:
+                width: 86
+                height: 70
+                styles: st_plain
+                border_side: LEFT
+                border_width: 1
+                border_color: ${c_btn_border}
+                pressed:
+                  bg_color: ${c_press}
+                  bg_opa: COVER
+                on_click:
+                  - homeassistant.action:
+                      action: media_player.media_next_track
+                      data:
+                        entity_id: ${ent_media_player}
+                widgets:
+                  - label:
+                      align: CENTER
+                      text: "\U000F04AD"
+                      text_font: mdi_36
+                      text_color: ${c_soft}
+        # ---- volume: down / level / up, a gap to its left
+        - obj:
+            x: 736
+            y: 368
+            width: 260
+            height: 72
+            styles: st_plain
+            bg_color: ${c_btn_top}
+            bg_opa: COVER
+            border_color: ${c_btn_border}
+            border_width: 1
+            radius: 12
+            clip_corner: true
             scrollable: false
-            pressed:
-              bg_color: '0x5A5A5A'
-              bg_grad_color: '0x5A5A5A'
-            checked:
-              bg_color: '0x333333'
-              bg_grad_color: '0x333333'
-              bg_opa: COVER
-              border_color: ${c_gold}
-              border_width: 2
-              text_color: ${c_text}
-            on_click:
-              - homeassistant.action:
-                  action: media_player.media_play_pause
-                  data:
-                    entity_id: ${ent_media_player}
+            layout:
+              type: flex
+              flex_flow: ROW
+              flex_align_cross: CENTER
+              flex_align_track: CENTER
+              pad_column: 0
             widgets:
-              - label:
-                  id: md_play
-                  align: CENTER
-                  text: "\U000F040A"
-                  text_font: mdi_36
-        - button:
-            x: 244
-            y: 442
-            width: 76
-            height: 76
-            styles: st_btn
-            bg_color: '0x444444'
-            bg_grad_color: '0x444444'
-            border_width: 0
-            scrollable: false
-            pressed:
-              bg_color: '0x5A5A5A'
-              bg_grad_color: '0x5A5A5A'
-            checked:
-              bg_color: '0x333333'
-              bg_grad_color: '0x333333'
-              bg_opa: COVER
-              border_color: ${c_gold}
-              border_width: 2
-              text_color: ${c_text}
-            on_click:
-              - homeassistant.action:
-                  action: ${ent_script_volume_up}
-            widgets:
-              - label:
-                  align: CENTER
-                  text: "\U000F075D"
-                  text_font: mdi_36
+            - button:
+                width: 86
+                height: 70
+                styles: st_plain
+                pressed:
+                  bg_color: ${c_press}
+                  bg_opa: COVER
+                on_click:
+                  - homeassistant.action:
+                      action: ${ent_script_volume_down}
+                widgets:
+                  - label:
+                      align: CENTER
+                      text: "\U000F075E"
+                      text_font: mdi_36
+                      text_color: ${c_soft}
+            - obj:
+                width: 86
+                height: 70
+                styles: st_plain
+                border_side: LEFT
+                border_width: 1
+                border_color: ${c_btn_border}
+                clickable: false
+                widgets:
+                  - label:
+                      id: md_vol
+                      align: CENTER
+                      text: '--'
+                      text_font: f_20
+                      text_color: ${c_text}
+            - button:
+                width: 86
+                height: 70
+                styles: st_plain
+                border_side: LEFT
+                border_width: 1
+                border_color: ${c_btn_border}
+                pressed:
+                  bg_color: ${c_press}
+                  bg_opa: COVER
+                on_click:
+                  - homeassistant.action:
+                      action: ${ent_script_volume_up}
+                widgets:
+                  - label:
+                      align: CENTER
+                      text: "\U000F075D"
+                      text_font: mdi_36
+                      text_color: ${c_soft}
         - button:
             id: md_src0
-            x: 600
-            y: 441
-            width: 112
-            height: 48
+            x: 26
+            y: 516
+            width: 150
+            height: 64
             styles: st_btn
-            bg_color: '0x333333'
-            bg_grad_color: '0x333333'
-            border_width: 0
+            radius: 12
+            text_color: ${c_soft}
             scrollable: false
             pressed:
-              bg_color: '0x5A5A5A'
-              bg_grad_color: '0x5A5A5A'
-            checked:
-              bg_color: '0x333333'
-              bg_grad_color: '0x333333'
+              bg_color: ${c_press}
               bg_opa: COVER
-              border_color: ${c_gold}
-              border_width: 2
+            checked:
+              bg_color: ${c_btn_top}
               text_color: ${c_text}
+              text_opa: ${cfg_active_opa_pct}
+              border_color: ${c_soft}
             on_click:
               - homeassistant.action:
                   action: media_player.select_source
@@ -179,29 +270,29 @@ lvgl:
             widgets:
               - label:
                   align: CENTER
+                  width: 140
+                  text_align: CENTER
+                  long_mode: DOT
                   text: "${cfg_source_1_label}"
                   text_font: f_18
         - button:
             id: md_src1
-            x: 724
-            y: 441
-            width: 112
-            height: 48
+            x: 190
+            y: 516
+            width: 150
+            height: 64
             styles: st_btn
-            bg_color: '0x333333'
-            bg_grad_color: '0x333333'
-            border_width: 0
+            radius: 12
+            text_color: ${c_soft}
             scrollable: false
             pressed:
-              bg_color: '0x5A5A5A'
-              bg_grad_color: '0x5A5A5A'
-            checked:
-              bg_color: '0x333333'
-              bg_grad_color: '0x333333'
+              bg_color: ${c_press}
               bg_opa: COVER
-              border_color: ${c_gold}
-              border_width: 2
+            checked:
+              bg_color: ${c_btn_top}
               text_color: ${c_text}
+              text_opa: ${cfg_active_opa_pct}
+              border_color: ${c_soft}
             on_click:
               - homeassistant.action:
                   action: media_player.select_source
@@ -211,29 +302,29 @@ lvgl:
             widgets:
               - label:
                   align: CENTER
+                  width: 140
+                  text_align: CENTER
+                  long_mode: DOT
                   text: "${cfg_source_2_label}"
                   text_font: f_18
         - button:
             id: md_src2
-            x: 848
-            y: 441
-            width: 112
-            height: 48
+            x: 354
+            y: 516
+            width: 150
+            height: 64
             styles: st_btn
-            bg_color: '0x333333'
-            bg_grad_color: '0x333333'
-            border_width: 0
+            radius: 12
+            text_color: ${c_soft}
             scrollable: false
             pressed:
-              bg_color: '0x5A5A5A'
-              bg_grad_color: '0x5A5A5A'
-            checked:
-              bg_color: '0x333333'
-              bg_grad_color: '0x333333'
+              bg_color: ${c_press}
               bg_opa: COVER
-              border_color: ${c_gold}
-              border_width: 2
+            checked:
+              bg_color: ${c_btn_top}
               text_color: ${c_text}
+              text_opa: ${cfg_active_opa_pct}
+              border_color: ${c_soft}
             on_click:
               - homeassistant.action:
                   action: media_player.select_source
@@ -243,29 +334,29 @@ lvgl:
             widgets:
               - label:
                   align: CENTER
+                  width: 140
+                  text_align: CENTER
+                  long_mode: DOT
                   text: "${cfg_source_3_label}"
                   text_font: f_18
         - button:
             id: md_src3
-            x: 600
-            y: 501
-            width: 112
-            height: 48
+            x: 518
+            y: 516
+            width: 150
+            height: 64
             styles: st_btn
-            bg_color: '0x333333'
-            bg_grad_color: '0x333333'
-            border_width: 0
+            radius: 12
+            text_color: ${c_soft}
             scrollable: false
             pressed:
-              bg_color: '0x5A5A5A'
-              bg_grad_color: '0x5A5A5A'
-            checked:
-              bg_color: '0x333333'
-              bg_grad_color: '0x333333'
+              bg_color: ${c_press}
               bg_opa: COVER
-              border_color: ${c_gold}
-              border_width: 2
+            checked:
+              bg_color: ${c_btn_top}
               text_color: ${c_text}
+              text_opa: ${cfg_active_opa_pct}
+              border_color: ${c_soft}
             on_click:
               - homeassistant.action:
                   action: media_player.select_source
@@ -275,29 +366,29 @@ lvgl:
             widgets:
               - label:
                   align: CENTER
+                  width: 140
+                  text_align: CENTER
+                  long_mode: DOT
                   text: "${cfg_source_4_label}"
                   text_font: f_18
         - button:
             id: md_src4
-            x: 724
-            y: 501
-            width: 112
-            height: 48
+            x: 682
+            y: 516
+            width: 150
+            height: 64
             styles: st_btn
-            bg_color: '0x333333'
-            bg_grad_color: '0x333333'
-            border_width: 0
+            radius: 12
+            text_color: ${c_soft}
             scrollable: false
             pressed:
-              bg_color: '0x5A5A5A'
-              bg_grad_color: '0x5A5A5A'
-            checked:
-              bg_color: '0x333333'
-              bg_grad_color: '0x333333'
+              bg_color: ${c_press}
               bg_opa: COVER
-              border_color: ${c_gold}
-              border_width: 2
+            checked:
+              bg_color: ${c_btn_top}
               text_color: ${c_text}
+              text_opa: ${cfg_active_opa_pct}
+              border_color: ${c_soft}
             on_click:
               - homeassistant.action:
                   action: media_player.select_source
@@ -307,29 +398,29 @@ lvgl:
             widgets:
               - label:
                   align: CENTER
+                  width: 140
+                  text_align: CENTER
+                  long_mode: DOT
                   text: "${cfg_source_5_label}"
                   text_font: f_18
         - button:
             id: md_src5
-            x: 848
-            y: 501
-            width: 112
-            height: 48
+            x: 846
+            y: 516
+            width: 150
+            height: 64
             styles: st_btn
-            bg_color: '0x333333'
-            bg_grad_color: '0x333333'
-            border_width: 0
+            radius: 12
+            text_color: ${c_soft}
             scrollable: false
             pressed:
-              bg_color: '0x5A5A5A'
-              bg_grad_color: '0x5A5A5A'
-            checked:
-              bg_color: '0x333333'
-              bg_grad_color: '0x333333'
+              bg_color: ${c_press}
               bg_opa: COVER
-              border_color: ${c_gold}
-              border_width: 2
+            checked:
+              bg_color: ${c_btn_top}
               text_color: ${c_text}
+              text_opa: ${cfg_active_opa_pct}
+              border_color: ${c_soft}
             on_click:
               - homeassistant.action:
                   action: media_player.select_source
@@ -339,6 +430,9 @@ lvgl:
             widgets:
               - label:
                   align: CENTER
+                  width: 140
+                  text_align: CENTER
+                  long_mode: DOT
                   text: "${cfg_source_6_label}"
                   text_font: f_18
 
@@ -348,7 +442,7 @@ image:
     url: ${cfg_ha_url}/local/${cfg_media_art_file}
     format: BMP
     type: RGB565
-    resize: 256x256
+    resize: 360x360
     update_interval: never
     on_download_finished:
       - lvgl.image.update:
@@ -356,6 +450,20 @@ image:
           src: art_big
     on_error:
       - logger.log: Album art download failed
+
+sensor:
+  - platform: homeassistant
+    id: md_vol_s
+    entity_id: ${ent_media_volume}
+    attribute: volume_level
+    internal: true
+    on_value:
+      then:
+        - lambda: |-
+            char b[8];
+            if (std::isnan(x)) snprintf(b, sizeof(b), "--"); else snprintf(b, sizeof(b), "%d%%", (int) roundf(x * 100));
+            lv_label_set_text(id(md_vol), b);
+
 script:
   - id: !extend media_changed
     then:
@@ -385,10 +493,13 @@ script:
           std::string title = id(mp_title).state;
           const char *labels[] = {"${cfg_source_1_label}", "${cfg_source_2_label}", "${cfg_source_3_label}", "${cfg_source_4_label}", "${cfg_source_5_label}", "${cfg_source_6_label}"};
           bool channel = title.rfind("CH ", 0) == 0;
+          std::string station = (s == "unknown" || s == "unavailable" || s == "None") ? "" : s;
           for (int i = 0; i < 6; i++) {
             bool on = s == names[i] || (channel && title.find(labels[i]) != std::string::npos);
-            if (on) lv_obj_add_state(m[i], LV_STATE_CHECKED); else lv_obj_remove_state(m[i], LV_STATE_CHECKED);
+            if (on) { lv_obj_add_state(m[i], LV_STATE_CHECKED); station = names[i]; }
+            else lv_obj_remove_state(m[i], LV_STATE_CHECKED);
           }
+          lv_label_set_text(id(md_station), station.c_str());
   - id: !extend media_art_changed
     then:
       - online_image.set_url:

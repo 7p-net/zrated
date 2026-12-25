@@ -24,6 +24,7 @@ lvgl:
                     bg_opa: COVER
                   checked:
                     text_color: ${c_gold_hi}
+                    text_opa: ${cfg_active_opa_pct}
                     bg_color: ${c_gold}
                     bg_opa: 20%
                   on_short_click:
