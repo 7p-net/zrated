@@ -1,5 +1,5 @@
 # =============================================================================
-#  widgets/p4-card-lights-row.yaml  -  one room row of the lights card: rule + group button
+#  widgets/p4-card-lights-row.yaml  -  one room row of the lights card: rule + group button + divider
 #  vars: page, row (0 = top), room (short key), name, icon (MDI glyph, mdi_22), group (light entity)
 #  Tap toggles the group, hold opens the brightness pop-up.
 # =============================================================================
@@ -19,6 +19,14 @@ lvgl:
                   styles: st_rule
                   scrollable: false
                   hidden: ${row == 0}
+              - obj:                    # short vertical rule between the group button and its lights
+                  x: 159
+                  y: ${46 + row * 70}
+                  width: 1
+                  height: 40
+                  styles: st_rule
+                  clickable: false
+                  scrollable: false
               - button:
                   id: grp_${room}
                   x: 6

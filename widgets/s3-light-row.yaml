@@ -1,7 +1,7 @@
 # =============================================================================
 #  widgets/s3-light-row.yaml  -  one room row of the Lights card
 #  The room button (gold icon when any of its lights is on; tap toggles the
-#  room group, hold sets the group's brightness) then, after a small break, up to three lights from s3-light-cell.yaml.
+#  room group, hold sets the group's brightness), a short vertical rule, then up to three lights from s3-light-cell.yaml.
 #  vars: room (id-safe), name, icon (mdi_22), group (light group entity),
 #        col (0 left, 1 right), row (0..3)
 # =============================================================================
@@ -89,11 +89,19 @@ lvgl:
                               text_font: f_18
                               text_color: ${c_soft}
 
-                    - obj:                # break between the room button and its lights
+                    - obj:                # break between the room button and its lights: a short vertical rule
                         width: 10
-                        height: 10
+                        height: 52
                         styles: st_plain
                         clickable: false
+                        scrollable: false
+                        widgets:
+                          - obj:
+                              align: CENTER
+                              width: 1
+                              height: 52
+                              styles: st_rule
+                              clickable: false
 script:
   # light the room button when any of its cells (children 1.. of the row) is on
   - id: lg_${room}_count
