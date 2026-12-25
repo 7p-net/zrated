@@ -17,10 +17,10 @@ lvgl:
     - id: !extend pg_media
       widgets:
         - obj:
-            x: 24
+            x: 24                      # art 300 px, a 20-30 px clear border all round
             y: 72
-            width: 252
-            height: 252
+            width: 302
+            height: 302
             styles: st_card
             scrollable: false
             widgets:
@@ -30,9 +30,9 @@ lvgl:
                   src: art_blank
         - label:
             id: md_station
-            x: 296
+            x: 348
             y: 80
-            width: 480
+            width: 428
             text_align: RIGHT
             long_mode: DOT
             text: ''
@@ -40,9 +40,9 @@ lvgl:
             text_color: ${c_gold}
         - label:
             id: md_title
-            x: 296
+            x: 348
             y: 106
-            width: 480
+            width: 428
             height: 36
             text_align: RIGHT
             long_mode: DOT
@@ -51,9 +51,9 @@ lvgl:
             text_color: ${c_gold}
         - label:
             id: md_artist
-            x: 296
+            x: 348
             y: 150
-            width: 480
+            width: 428
             text_align: RIGHT
             long_mode: DOT
             text: ''
@@ -61,9 +61,9 @@ lvgl:
             text_color: ${c_gold}
         - label:
             id: md_album
-            x: 296
+            x: 348
             y: 180
-            width: 480
+            width: 428
             text_align: RIGHT
             long_mode: DOT
             text: ''
@@ -71,9 +71,9 @@ lvgl:
             text_color: ${c_gold}
         # ---- transport: previous / play-pause / next, one group
         - obj:
-            x: 324
+            x: 348
             y: 318
-            width: 218
+            width: 206
             height: 64
             styles: st_plain
             bg_color: ${c_key}
@@ -91,7 +91,7 @@ lvgl:
               pad_column: 0
             widgets:
             - button:
-                width: 72
+                width: 68
                 height: 62
                 styles: st_plain
                 pressed:
@@ -109,7 +109,7 @@ lvgl:
                       text_font: mdi_26
                       text_color: ${c_soft}
             - button:
-                width: 72
+                width: 68
                 height: 62
                 styles: st_plain
                 border_side: LEFT
@@ -131,7 +131,7 @@ lvgl:
                       text_font: mdi_26
                       text_color: ${c_soft}
             - button:
-                width: 72
+                width: 68
                 height: 62
                 styles: st_plain
                 border_side: LEFT
@@ -153,9 +153,9 @@ lvgl:
                       text_color: ${c_soft}
         # ---- volume: - level +, same size as transport, a gap to its left
         - obj:
-            x: 558
+            x: 570
             y: 318
-            width: 218
+            width: 206
             height: 64
             styles: st_plain
             bg_color: ${c_key}
@@ -173,7 +173,7 @@ lvgl:
               pad_column: 0
             widgets:
             - button:
-                width: 72
+                width: 68
                 height: 62
                 styles: st_plain
                 pressed:
@@ -189,7 +189,7 @@ lvgl:
                       text_font: mdi_26
                       text_color: ${c_soft}
             - obj:
-                width: 72
+                width: 68
                 height: 62
                 styles: st_plain
                 border_side: LEFT
@@ -203,7 +203,7 @@ lvgl:
                       text_font: f_18
                       text_color: ${c_text}
             - button:
-                width: 72
+                width: 68
                 height: 62
                 styles: st_plain
                 border_side: LEFT
@@ -408,7 +408,7 @@ image:
     url: ${cfg_ha_url}/local/${cfg_media_art_file}
     format: BMP
     type: RGB565
-    resize: 250x250
+    resize: 300x300
     update_interval: never
     on_download_finished:
       - lvgl.image.update:
