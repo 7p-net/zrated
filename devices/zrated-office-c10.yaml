@@ -1,15 +1,15 @@
 # =============================================================================
-#  devices/zrated-office-10.yaml  -  house alpha, office, CrowPanel 10.1"
+#  devices/zrated-office-c10.yaml  -  house alpha, office, CrowPanel 10.1"
 #  Tabs: Home | Sensors | Plants | HVAC | Settings.
 # =============================================================================
 
 substitutions:
   cfg_home_return_default: '0'     # back-to-Home off until set in Settings (keeps this panel's behaviour)
-  device_name: zrated-office-10
-  friendly_name: zrated-office-10
+  device_name: zrated-office-c10
+  friendly_name: zrated-office-c10
   # HA builds this from the friendly name; confirm it after the first connect
   cfg_amp_always_on: "true"     # this board played sound with the amps always on
-  ent_self_media_player: media_player.zrated_office_10_speaker
+  ent_self_media_player: media_player.zrated_office_c10_speaker
 
 packages:
   # ---- platform and hardware

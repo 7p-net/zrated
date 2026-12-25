@@ -6,7 +6,7 @@
 #  Chime file: substitution chime_file (core default).
 # =============================================================================
 substitutions:
-  cfg_amp_always_on: "false"    # "true" keeps the amps on (zrated-office-10); "false" = on only while playing
+  cfg_amp_always_on: "false"    # "true" keeps the amps on (zrated-office-c10); "false" = on only while playing
   amp_inverted: "true"
   amp_poll_interval: "50ms"     # how fast the amps follow the speaker
   audio_sample_rate: "48000"

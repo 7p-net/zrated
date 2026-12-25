@@ -23,7 +23,7 @@ A house never copies a widget to change it. If a house needs something a widget 
 
 **Files.** Lowercase, hyphens only.
 
-**Panels** are `zrated-<room>-<type>`, type `w4` (Waveshare 4.3"), `c7` / `c10` (CrowPanel 7" / 10"): `zrated-office-w4`. No house in the name: each house has its own Home Assistant, so a name only has to be unique within a house (the device file picks the house). The alpha 10" still carries its older name (`zrated-office-10`).
+**Panels** are `zrated-<room>-<type>`, type `w4` (Waveshare 4.3"), `c7` / `c10` (CrowPanel 7" / 10"): `zrated-office-w4`. No house in the name: each house has its own Home Assistant, so a name only has to be unique within a house (the device file picks the house).
 
 - `common/<function>.yaml`: no platform prefix, works on every board
 - `platform/`, `hw/`, `widgets/`: `<platform>-<kind>-<name>.yaml`
@@ -94,8 +94,8 @@ A panel without a speaker leaves out `common/speaker.yaml`. The 4.3" panels have
 | Device | House | Hardware | Status |
 |---|---|---|---|
 | `zrated-office-c7` | beacon | CrowPanel 7", audio V1 | builds from this repo (was `zrated-office-7`) |
-| `zrated-office-10` | alpha | CrowPanel 10", audio V1 | builds from this repo (not yet flashed) |
-| `zrated-bedroom` (alpha) | alpha | Waveshare 4.3" | planned (S3 core) |
+| `zrated-office-c10` | alpha | CrowPanel 10", audio V1 | builds from this repo (was `montana-panel`, old repository) |
+| `zrated-bedroom-w4` (alpha) | alpha | Waveshare 4.3" | still on the old repository (was `zrated-bedroom`); S3 layout planned |
 | `zrated-office-w4` | beacon | Waveshare 4.3B | builds from this repo (was `zrated-office`) |
 | `zrated-bedroom-w4` | beacon | Waveshare 4.3B | ready to flash (was `zrated-bedroom`, waveshare2.yaml) |
 | `zrated-living-w4` | beacon | Waveshare 4.3B | ready to flash (was `zrated-living`, waveshare3.yaml) |
@@ -127,8 +127,8 @@ Home Assistant address is kept out of this repo on purpose.
    Home Assistant then finds it as a new device. Add it with the API key,
    delete the old offline device, and update anything that
    pointed at the old names:
-   - the panel's own entities, now `*.zrated_office_10_*`
-     (e.g. `media_player.zrated_office_10_speaker`)
-   - the notification action, now `esphome.zrated_office_10_notification_show`
+   - the panel's own entities, now `*.zrated_office_c10_*`
+     (e.g. `media_player.zrated_office_c10_speaker`)
+   - the notification action, now `esphome.zrated_office_c10_notification_show`
 4. After a push to this repo, ESPHome can take up to 5 minutes (`refresh`)
    to see it. To pick it up at once, set `refresh: 0s` for one build.

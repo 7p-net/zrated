@@ -1,7 +1,7 @@
 # =============================================================================
 #  hw/p4-hw-crowpanel-10.yaml  -  Elecrow CrowPanel Advanced 10.1" ESP32-P4 (DHE04310D)
 #  1024x600 MIPI-DSI, GT911 touch, ESP32-C6 Wi-Fi over SDIO, PWM backlight.
-#  Values proven on zrated-office-10 (chip rev v1.3, board V1.x).
+#  Values proven on zrated-office-c10 (chip rev v1.3, board V1.x).
 #  Pair with hw/p4-audio-v1.yaml.
 # =============================================================================
 substitutions:
