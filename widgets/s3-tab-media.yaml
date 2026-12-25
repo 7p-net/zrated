@@ -17,7 +17,7 @@ lvgl:
   pages:
     - id: !extend pg_media
       widgets:
-        - obj:                          # full-size card frame (as on Lights / Shades)
+        - obj:                          # full-size card (no title)
             x: 4
             y: 56
             width: 792
@@ -25,13 +25,6 @@ lvgl:
             styles: st_card
             scrollable: false
             clickable: false
-            widgets:
-              - label:
-                  x: 18
-                  y: 14
-                  text: MEDIA
-                  text_font: f_14
-                  text_color: ${c_dim}
         - obj:
             x: 24                      # art 280 px inside the card, clear space all round
             y: 102

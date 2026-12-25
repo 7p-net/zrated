@@ -21,7 +21,7 @@ lvgl:
   pages:
     - id: !extend pg_climate
       widgets:
-        - obj:                          # full-size card frame (as on Lights / Shades)
+        - obj:                          # full-size card (no title)
             x: 4
             y: 56
             width: 792
@@ -29,13 +29,6 @@ lvgl:
             styles: st_card
             scrollable: false
             clickable: false
-            widgets:
-              - label:
-                  x: 18
-                  y: 14
-                  text: CLIMATE
-                  text_font: f_14
-                  text_color: ${c_dim}
         # ---- mode keys down the left edge; a gap, then the fan key
         - button:
             id: cl_off
