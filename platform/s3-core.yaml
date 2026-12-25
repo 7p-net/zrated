@@ -146,6 +146,12 @@ font:
     size: 64
     bpp: 4
     glyphs: '0123456789°.-'
+  - file: https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-Bold.ttf
+    id: f_28_bold                # media title
+    size: 28
+    bpp: 4
+    glyphsets: [GF_Latin_Core]
+    ignore_missing_glyphs: true
   - file: ${cfg_font_url}
     id: f_12
     size: 12

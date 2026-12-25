@@ -277,6 +277,9 @@ script:
           if (a.empty() || a == "unknown" || a == "unavailable" || a == "None") a = m;
           if (!a.empty()) a[0] = toupper(a[0]);
           lv_label_set_text(id(cl_action), a.c_str());
+          // cooling lights blue, heating orange, anything else gray (as on the legacy panel)
+          std::string act = id(cl_action_s).state;
+          lv_obj_set_style_text_color(id(cl_action), lv_color_hex(act == "cooling" ? ${c_cool} : act == "heating" ? ${c_heat} : ${c_soft}), 0);
           char b[24];
           float t = id(cl_cur).state;
           if (std::isnan(t)) lv_label_set_text(id(cl_inside), "Inside --");

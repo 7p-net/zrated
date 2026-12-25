@@ -48,7 +48,7 @@ lvgl:
             text_align: RIGHT
             long_mode: SCROLL_CIRCULAR
             text: Nothing playing
-            text_font: f_28
+            text_font: f_28_bold
             text_color: ${c_gold}
         - label:
             id: md_artist
