@@ -12,12 +12,27 @@ lvgl:
   pages:
     - id: !extend pg_scenes
       widgets:
+        - obj:                          # full-size card frame (as on Lights / Shades)
+            x: 8
+            y: 66
+            width: 784
+            height: 406
+            styles: st_card
+            scrollable: false
+            clickable: false
+            widgets:
+              - label:
+                  x: 18
+                  y: 14
+                  text: SCENES
+                  text_font: f_14
+                  text_color: ${c_dim}
         - obj:
             id: scenes_card             # sized for two buttons per row, centred
             x: ${(800 - (2 * cfg_qk_w + cfg_qk_gap + 32)) // 2}
-            y: 60
+            y: 96
             width: ${2 * cfg_qk_w + cfg_qk_gap + 32}
-            height: 412
+            height: 366
             styles: st_plain
             pad_all: 16
             layout:

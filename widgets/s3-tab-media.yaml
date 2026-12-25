@@ -17,11 +17,26 @@ lvgl:
   pages:
     - id: !extend pg_media
       widgets:
+        - obj:                          # full-size card frame (as on Lights / Shades)
+            x: 8
+            y: 66
+            width: 784
+            height: 406
+            styles: st_card
+            scrollable: false
+            clickable: false
+            widgets:
+              - label:
+                  x: 18
+                  y: 14
+                  text: MEDIA
+                  text_font: f_14
+                  text_color: ${c_dim}
         - obj:
-            x: 24                      # art 300 px, a 20-30 px clear border all round
-            y: 72
-            width: 302
-            height: 302
+            x: 24                      # art 280 px inside the card, clear space all round
+            y: 102
+            width: 282
+            height: 282
             styles: st_card
             scrollable: false
             widgets:
@@ -32,7 +47,7 @@ lvgl:
         - label:
             id: md_station
             x: 348
-            y: 80
+            y: 96
             width: 428
             text_align: RIGHT
             long_mode: DOT
@@ -42,7 +57,7 @@ lvgl:
         - label:
             id: md_title
             x: 348
-            y: 106
+            y: 120
             width: 428
             height: 36
             text_align: RIGHT
@@ -53,7 +68,7 @@ lvgl:
         - label:
             id: md_artist
             x: 348
-            y: 150
+            y: 166
             width: 428
             text_align: RIGHT
             long_mode: DOT
@@ -63,7 +78,7 @@ lvgl:
         - label:
             id: md_album
             x: 348
-            y: 180
+            y: 196
             width: 428
             text_align: RIGHT
             long_mode: DOT
@@ -73,7 +88,7 @@ lvgl:
         # ---- transport: previous / play-pause / next, one group
         - obj:
             x: 348
-            y: 318
+            y: 316
             width: 206
             height: 64
             styles: st_plain
@@ -155,7 +170,7 @@ lvgl:
         # ---- volume: - level +, same size as transport, a gap to its left
         - obj:
             x: 570
-            y: 318
+            y: 316
             width: 206
             height: 64
             styles: st_plain
@@ -225,9 +240,9 @@ lvgl:
         - button:
             id: md_src0
             x: 24
-            y: 404
+            y: 398
             width: 117
-            height: 60
+            height: 56
             styles: st_key
             scrollable: false
             pressed:
@@ -255,9 +270,9 @@ lvgl:
         - button:
             id: md_src1
             x: 151
-            y: 404
+            y: 398
             width: 117
-            height: 60
+            height: 56
             styles: st_key
             scrollable: false
             pressed:
@@ -285,9 +300,9 @@ lvgl:
         - button:
             id: md_src2
             x: 278
-            y: 404
+            y: 398
             width: 117
-            height: 60
+            height: 56
             styles: st_key
             scrollable: false
             pressed:
@@ -315,9 +330,9 @@ lvgl:
         - button:
             id: md_src3
             x: 405
-            y: 404
+            y: 398
             width: 117
-            height: 60
+            height: 56
             styles: st_key
             scrollable: false
             pressed:
@@ -345,9 +360,9 @@ lvgl:
         - button:
             id: md_src4
             x: 532
-            y: 404
+            y: 398
             width: 117
-            height: 60
+            height: 56
             styles: st_key
             scrollable: false
             pressed:
@@ -375,9 +390,9 @@ lvgl:
         - button:
             id: md_src5
             x: 659
-            y: 404
+            y: 398
             width: 117
-            height: 60
+            height: 56
             styles: st_key
             scrollable: false
             pressed:
@@ -409,7 +424,7 @@ image:
     url: ${cfg_ha_url}/local/${cfg_media_art_file}
     format: BMP
     type: RGB565
-    resize: 300x300
+    resize: 280x280
     update_interval: never
     on_download_finished:
       - lvgl.image.update:
