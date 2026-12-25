@@ -90,9 +90,9 @@ lvgl:
             text: ''
             text_font: f_28
             text_color: ${c_gold}
-        # ---- transport: previous / play-pause / next
+        # ---- transport: previous / play-pause / next (20 px gap before volume)
         - obj:
-            x: 476
+            x: 456
             y: 368
             width: 260
             height: 72
