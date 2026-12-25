@@ -23,9 +23,9 @@ lvgl:
         - obj:
             id: scenes_card             # sized for two buttons per row, centred
             x: ${(800 - (2 * cfg_qk_w + cfg_qk_gap + 32)) // 2}
-            y: 96
+            y: 56
             width: ${2 * cfg_qk_w + cfg_qk_gap + 32}
-            height: 366
+            height: 420
             styles: st_plain
             pad_all: 16
             layout:

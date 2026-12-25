@@ -26,10 +26,10 @@ lvgl:
             scrollable: false
             clickable: false
         - obj:
-            x: 24                      # art 280 px inside the card, clear space all round
-            y: 102
-            width: 282
-            height: 282
+            x: 20                      # art 300 px, 16-26 px clear space all round
+            y: 72
+            width: 302
+            height: 302
             styles: st_card
             scrollable: false
             widgets:
@@ -40,7 +40,7 @@ lvgl:
         - label:
             id: md_station
             x: 348
-            y: 96
+            y: 80
             width: 428
             text_align: RIGHT
             long_mode: DOT
@@ -50,7 +50,7 @@ lvgl:
         - label:
             id: md_title
             x: 348
-            y: 120
+            y: 104
             width: 428
             height: 36
             text_align: RIGHT
@@ -61,7 +61,7 @@ lvgl:
         - label:
             id: md_artist
             x: 348
-            y: 166
+            y: 150
             width: 428
             text_align: RIGHT
             long_mode: DOT
@@ -71,7 +71,7 @@ lvgl:
         - label:
             id: md_album
             x: 348
-            y: 196
+            y: 180
             width: 428
             text_align: RIGHT
             long_mode: DOT
@@ -417,7 +417,7 @@ image:
     url: ${cfg_ha_url}/local/${cfg_media_art_file}
     format: BMP
     type: RGB565
-    resize: 280x280
+    resize: 300x300
     update_interval: never
     on_download_finished:
       - lvgl.image.update:

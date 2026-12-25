@@ -33,7 +33,7 @@ lvgl:
         - button:
             id: cl_off
             x: 24
-            y: 104
+            y: 98
             width: 72
             height: 72
             styles: st_key
@@ -61,7 +61,7 @@ lvgl:
         - button:
             id: cl_cool
             x: 24
-            y: 188
+            y: 182
             width: 72
             height: 72
             styles: st_key
@@ -89,7 +89,7 @@ lvgl:
         - button:
             id: cl_heat
             x: 24
-            y: 272
+            y: 266
             width: 72
             height: 72
             styles: st_key
@@ -118,7 +118,7 @@ lvgl:
         - button:
             id: cl_fan
             x: 24
-            y: 368
+            y: 362
             width: 72
             height: 72
             styles: st_key
@@ -141,7 +141,7 @@ lvgl:
         - arc:
             id: cl_arc
             x: 210
-            y: 78
+            y: 76
             width: 380
             height: 380
             min_value: ${((cfg_climate_min | float) * 2) | int}
@@ -172,7 +172,7 @@ lvgl:
         - label:
             id: cl_action
             x: 210
-            y: 170
+            y: 168
             width: 380
             text_align: CENTER
             text: ''
@@ -181,7 +181,7 @@ lvgl:
         - label:
             id: cl_sp_lbl
             x: 210
-            y: 212
+            y: 210
             width: 380
             text_align: CENTER
             text: '--'
@@ -190,7 +190,7 @@ lvgl:
         - label:
             id: cl_inside
             x: 210
-            y: 332
+            y: 330
             width: 380
             text_align: CENTER
             text: Inside --
@@ -198,7 +198,7 @@ lvgl:
             text_color: ${c_soft}
         - button:
             x: 318
-            y: 380
+            y: 378
             width: 60
             height: 60
             styles: st_plain
@@ -219,7 +219,7 @@ lvgl:
                   text_color: ${c_soft}
         - button:
             x: 422
-            y: 380
+            y: 378
             width: 60
             height: 60
             styles: st_plain
@@ -242,7 +242,7 @@ lvgl:
         - label:
             id: cl_read
             x: 582
-            y: 338
+            y: 332
             width: 194
             text_align: RIGHT
             text: ''
