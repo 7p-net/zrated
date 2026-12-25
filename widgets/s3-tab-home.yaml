@@ -6,6 +6,9 @@
 #  Uses: ent_weather, cfg_forecast_refresh
 # =============================================================================
 
+substitutions:
+  cfg_home_split: 0      # 1: faint rule between the date and the weather, with more space (trial: office w4)
+
 packages:
   tab: !include {file: s3-tab-page.yaml, vars: {tab: home, idx: 0, page: pg_home, label: Home, icon: "\U000F02DC"}}
 
@@ -24,20 +27,30 @@ lvgl:
         - label:
             id: hm_clock
             x: 36
-            y: 116
+            y: ${116 - 16 * cfg_home_split}
             text: '--:--'
             text_font: f_home_clock
             text_color: ${c_text}
         - label:
             id: hm_date
             x: 42
-            y: 246
+            y: ${246 - 16 * cfg_home_split}
             text: ''
             text_font: f_24
             text_color: ${c_soft}
+        - obj:                          # faint rule between the time block and the weather
+            x: 42
+            y: 286
+            width: 340
+            height: 1
+            styles: st_plain
+            bg_color: ${c_line}
+            bg_opa: 70%
+            clickable: false
+            hidden: ${cfg_home_split == 0}
         - obj:
             x: 42
-            y: 292
+            y: ${292 + 20 * cfg_home_split}
             width: 380
             height: 52
             styles: st_plain
@@ -67,7 +80,7 @@ lvgl:
         - label:
             id: hm_wx_hilo
             x: 42
-            y: 352
+            y: ${352 + 20 * cfg_home_split}
             text: ''
             text_font: f_20
             text_color: ${c_dim}

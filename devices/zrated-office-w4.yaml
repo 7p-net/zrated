@@ -4,6 +4,7 @@
 # =============================================================================
 
 substitutions:
+  cfg_home_split: 1                 # trial: rule + spacing between time and weather on Home
   device_name: zrated-office-w4
   friendly_name: zrated-office-w4
   cfg_location: Office
