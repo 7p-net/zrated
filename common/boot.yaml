@@ -5,6 +5,7 @@
 
 substitutions:
   cfg_logo_file: custom/logo.bmp
+  cfg_logo_bg: '0x0D0D0D'          # boot screen colour: the logo's own background, so its edges don't show
 
 esphome:
   on_boot:
@@ -29,7 +30,7 @@ lvgl:
           width: ${cfg_screen_w}
           height: ${cfg_screen_h}
           styles: st_plain
-          bg_color: '0x000000'
+          bg_color: ${cfg_logo_bg}
           bg_opa: COVER
           scrollable: false
           widgets:
