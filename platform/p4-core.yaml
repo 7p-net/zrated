@@ -389,9 +389,16 @@ globals:
   - id: ha_up
     type: bool
     initial_value: 'false'
+  - id: notif_pending             # an HA notification waits: gear green (common/alerts.yaml sets it)
+    type: bool
+    initial_value: 'false'
 
 script:
-  # gear: gold on Settings, gray elsewhere, red while Wi-Fi or Home Assistant is down
+  - id: gear_hold                # long press on the gear; common/alerts.yaml adds to it
+    then:
+      - logger.log: Gear held
+  # gear: gold on Settings, gray elsewhere, green while an HA notification waits,
+  # red while Wi-Fi or Home Assistant is down
   - id: conn_changed
     mode: restart
     then:
@@ -399,8 +406,9 @@ script:
           bool ok = id(ha_up) && wifi::global_wifi_component->is_connected();
           bool on = lv_obj_has_state(id(btn_gear), LV_STATE_CHECKED);
           lv_obj_t *g = lv_obj_get_child(id(btn_gear), 0);
-          lv_obj_set_style_text_color(g, lv_color_hex(!ok ? ${c_down} : on ? ${c_gold} : ${c_tab_off}), 0);
-          lv_obj_set_style_text_opa(g, ok && on ? ${cfg_active_opa} : LV_OPA_COVER, 0);
+          bool n = id(notif_pending);   // red (link down) > green (notification waiting) > gold (on Settings) > gray
+          lv_obj_set_style_text_color(g, lv_color_hex(!ok ? ${c_down} : n ? ${c_ok} : on ? ${c_gold} : ${c_tab_off}), 0);
+          lv_obj_set_style_text_opa(g, ok && (n || on) ? ${cfg_active_opa} : LV_OPA_COVER, 0);
   - id: on_ha_connected
     then:
       - logger.log:
@@ -561,8 +569,10 @@ lvgl:
                   border_opa: 100%
                 pressed:
                   bg_opa: 10%
-                on_click:
+                on_short_click:
                   - lvgl.page.show: pg_settings
+                on_long_press:
+                  - script.execute: gear_hold    # common/alerts.yaml: show and clear a waiting notification
                 widgets:
                   - label:
                       align: CENTER

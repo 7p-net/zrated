@@ -89,6 +89,9 @@ globals:
   - id: ha_up
     type: bool
     initial_value: 'false'
+  - id: notif_pending             # an HA notification waits: gear green (common/alerts.yaml sets it)
+    type: bool
+    initial_value: 'false'
 
 button:
   - platform: restart
@@ -256,6 +259,9 @@ font:
     glyphs: ["\U000F009E"]
 
 script:
+  - id: gear_hold                # long press on the gear; common/alerts.yaml adds to it
+    then:
+      - logger.log: Gear held
   # ---- events: other files add actions with  - id: !extend <name> ----
   - id: on_ha_connected
     then:
@@ -272,10 +278,11 @@ script:
     then:
       - lambda: |-
           bool ok = id(ha_up) && wifi::global_wifi_component->is_connected();
-          lv_obj_set_style_text_color(lv_obj_get_child(id(btn_gear), 0),
-              lv_color_hex(ok ? (lv_obj_has_state(id(btn_gear), LV_STATE_CHECKED) ? ${c_gold} : ${c_tab_off}) : ${c_alert}), 0);
-          lv_obj_set_style_text_opa(lv_obj_get_child(id(btn_gear), 0),
-              ok && lv_obj_has_state(id(btn_gear), LV_STATE_CHECKED) ? ${cfg_active_opa} : LV_OPA_COVER, 0);
+          bool on = lv_obj_has_state(id(btn_gear), LV_STATE_CHECKED);
+          bool n = id(notif_pending);   // red (link down) > green (notification waiting) > gold (on Settings) > gray
+          lv_obj_t *g = lv_obj_get_child(id(btn_gear), 0);
+          lv_obj_set_style_text_color(g, lv_color_hex(!ok ? ${c_alert} : n ? ${c_ok} : on ? ${c_gold} : ${c_tab_off}), 0);
+          lv_obj_set_style_text_opa(g, ok && (n || on) ? ${cfg_active_opa} : LV_OPA_COVER, 0);
   # highlight the tab of the page now showing (-1: Settings, the gear)
   - id: tab_highlight
     parameters:
@@ -400,8 +407,10 @@ lvgl:
                   bg_opa: 0%
                 pressed:
                   bg_opa: 0%
-                on_click:
+                on_short_click:
                   - lvgl.page.show: pg_settings
+                on_long_press:
+                  - script.execute: gear_hold    # common/alerts.yaml: show and clear a waiting notification
                 widgets:
                   - label:
                       align: CENTER
