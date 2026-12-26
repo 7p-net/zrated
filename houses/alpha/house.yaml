@@ -1,45 +1,16 @@
 # =============================================================================
 #  houses/alpha/house.yaml  -  house alpha
 #  Every Home Assistant entity id, setting and theme colour for house alpha's panels.
-#  Keys: ent_* = entity ids, cfg_* = settings, c_* = theme colours (see README).
+#  Keys: ent_* = entity ids, cfg_* = settings. Colours: the theme in packages below.
 #  Included LAST in each device file so these values override the core defaults.
 # =============================================================================
+
+packages:
+  theme: !include ../../themes/blue.yaml     # colour scheme: any file in themes/
 
 substitutions:
   # ---- connection and region
   cfg_tz: America/New_York
-  # ---- theme: deep blue to teal, orange accent
-  c_bg: '0x071B33'
-  c_bg2: '0x071B33'              # plain page background (no gradient), as on beacon
-  c_bar: '0x06162A'
-  c_card: '0x10304A'
-  c_line: '0x24485F'
-  c_btn_top: '0x1C4058'
-  c_btn_bot: '0x16344A'
-  c_btn_border: '0x2E5470'
-  c_gold: '0xFF9500'
-  c_gold_hi: '0xFFB547'
-  c_text: '0xF2F6FA'
-  c_soft: '0xC9D6E2'
-  c_dim: '0x9FB3C8'
-  c_off: '0x5F7389'
-  c_up: '0x5BD68A'
-  c_down: '0xF28B95'
-  c_cool: '0x9CCFFF'
-  c_heat: '0xFF9500'
-  c_warn: '0xFFB547'
-  c_press: '0x2B5573'           # pressed button: a step lighter than c_btn_top
-  c_track: '0x24485F'
-  c_knob: '0xF2F6FA'
-  c_tab_off: '0x9FB3C8'
-  # 4.3" (S3) names for the same palette
-  c_key: '0x1C4058'              # button face
-  c_key_line: '0x2E5470'         # button border
-  c_lit: '0x1C4058'              # no coloured fills: a lit button keeps its face
-  c_lit_line: '0x2E5470'
-  c_gold_sub: '0xFFB547'
-  c_ok: '0x5BD68A'
-  c_alert: '0xF28B95'            # settings gear when a link is down
   # ---- weather and climate (widgets/p4-card-weather, p4-card-thermostat)
   ent_weather: weather.forecast_home
   cfg_forecast_refresh: 30min

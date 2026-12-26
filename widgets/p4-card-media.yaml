@@ -5,8 +5,8 @@
 # =============================================================================
 
 substitutions:
-  cfg_card_media_w: '308'           # card size; a device file may override
-  cfg_card_media_h: '528'
+  cfg_card_media_w: '316'           # card size (4 px gaps on 1024x600)
+  cfg_card_media_h: '536'
 
 
 lvgl:

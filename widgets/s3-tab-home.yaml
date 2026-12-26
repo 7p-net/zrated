@@ -78,6 +78,7 @@ lvgl:
             x: 42
             y: 372
             text: ''
+            recolor: true
             text_font: f_20
             text_color: ${c_dim}
 
@@ -159,10 +160,11 @@ script:
                       for (JsonObjectConst d : days) {
                         float h = d["temperature"] | NAN;
                         float l = d["templow"] | NAN;
-                        char b[40];
+                        char b[64];   // labels gray, values white (recolor)
+                        const unsigned w = ${c_text};
                         if (std::isnan(h)) b[0] = 0;
-                        else if (std::isnan(l)) snprintf(b, sizeof(b), "High %.0f\xC2\xB0", h);
-                        else snprintf(b, sizeof(b), "High %.0f\xC2\xB0  \xC2\xB7  Low %.0f\xC2\xB0", h, l);
+                        else if (std::isnan(l)) snprintf(b, sizeof(b), "High #%06X %.0f\xC2\xB0#", w, h);
+                        else snprintf(b, sizeof(b), "High #%06X %.0f\xC2\xB0#   Low #%06X %.0f\xC2\xB0#", w, h, w, l);
                         lv_label_set_text(id(hm_wx_hilo), b);
                         break;
                       }

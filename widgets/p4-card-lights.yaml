@@ -6,8 +6,8 @@
 # =============================================================================
 
 substitutions:
-  cfg_card_lights_w: '366'           # card size; a device file may override
-  cfg_card_lights_h: '528'
+  cfg_card_lights_w: '370'           # card size (4 px gaps on 1024x600)
+  cfg_card_lights_h: '536'
 
 lvgl:
   pages:

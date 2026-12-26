@@ -1,9 +1,7 @@
 # =============================================================================
 #  devices/alpha/zrated-office-c10.yaml  -  house alpha, office, CrowPanel 10.1"
 #  Tabs: Home | Sensors | Plants | HVAC | Settings (gear).
-#  Same look as the beacon 7": filled cards with no outline and 4 px gaps,
-#  muted (75 %) active colour, back to Home after 5 min, battery on the
-#  Device card. House colours stay alpha's (houses/alpha/house.yaml).
+#  Colours and card style come from the house's theme (houses/alpha/house.yaml).
 # =============================================================================
 
 substitutions:
@@ -13,16 +11,6 @@ substitutions:
   # HA builds this from the friendly name; confirm it after the first connect
   ent_self_media_player: media_player.zrated_office_c10_speaker
   cfg_amp_always_on: "true"        # this board plays sound with the amps always on
-  # ---- the beacon 7" look
-  cfg_card_border: '0'             # filled cards, no outline
-  cfg_active_opa: '191'            # active icons, selected items, arc at 75 %
-  cfg_active_opa_pct: 75%
-  cfg_card_weather_w: '322'        # card sizes for 4 px gaps (layout-p4-10.yaml places them)
-  cfg_card_weather_h: '236'
-  cfg_card_thermo_w: '322'
-  cfg_card_thermo_h: '296'
-  cfg_card_lights_w: '370'
-  cfg_card_lights_h: '536'
 
 packages:
   # ---- platform and hardware

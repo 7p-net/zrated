@@ -1,9 +1,12 @@
 # =============================================================================
 #  houses/beacon/house.yaml  -  house beacon
 #  Every Home Assistant entity id and house setting used by house beacon's panels.
-#  Keys: ent_* = entity ids, cfg_* = settings, c_* = theme colours (see README).
+#  Keys: ent_* = entity ids, cfg_* = settings. Colours: the theme in packages below.
 #  Included LAST in each device file so these values override the core defaults.
 # =============================================================================
+
+packages:
+  theme: !include ../../themes/blue.yaml     # colour scheme: any file in themes/
 
 substitutions:
   # ---- connection and region

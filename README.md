@@ -7,10 +7,11 @@ One repository for every Z-Rated wall panel in every house. Anything that does s
 | Folder | Holds | Rule |
 |---|---|---|
 | `common/` | Behaviour shared by every panel, on any board: `screensaver`, `display-power` (brightness, dimming, screen off, wake), `alerts` (notification pop-up), `popups` (light, fan, shade), `speaker` (chime and volumes), `boot` (logo) | written once; no house values, no board details |
-| `platform/` | One base per chip family: `p4-core` (1024x600 CrowPanels), `s3-core` (800x480 Waveshare, tabs across the top, Settings behind the gear). Top bar or header, fonts, styles, default colours, page plumbing | provides the font, style and colour names `common/` and `widgets/` use |
+| `platform/` | One base per chip family: `p4-core` (1024x600 CrowPanels), `s3-core` (800x480 Waveshare, tabs across the top, Settings behind the gear). Top bar or header, fonts, styles, page plumbing; loads `themes/graphite` as the default | provides the font and style names `common/` and `widgets/` use |
+| `themes/` | One colour scheme each (`blue`, `graphite`): every `c_*` colour plus card outline and active opacity, same keys in every file | the only place a colour is defined |
 | `hw/` | One board each: display, touch, backlight, Wi-Fi chip, audio | hardware only |
 | `widgets/` | Reusable screen pieces with their own logic: cards (weather, thermostat, lights rows and cells, list rows, HVAC), whole tabs (Media, Printer, Markets, Plants, Settings), shared data files (`*-data-*`) | placed by `vars:` (page, x, y ...), never by editing the file |
-| `houses/<house>/` | `house.yaml`: every entity id, address, time zone, theme colour. `layout-<platform>-<size>.yaml`: which tabs a panel shows and where each widget sits | placement and names only, no lambdas or scripts |
+| `houses/<house>/` | `house.yaml`: every entity id, address, time zone, and which theme it uses. `layout-<platform>-<size>.yaml`: which tabs a panel shows and where each widget sits | placement and names only, no lambdas or scripts |
 | `devices/` | One manifest per panel: platform, hardware, the common functions it calls, its layout, its house | a list of includes |
 | `local/` | One file per panel to paste into the ESPHome dashboard: the GitHub hook, secrets, the Home Assistant address | copied, never included |
 | `sounds/` | Notification chime | |

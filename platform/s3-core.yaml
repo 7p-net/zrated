@@ -32,38 +32,9 @@ substitutions:
   cfg_qk_gap: 12
   cfg_qk_x: 420
   cfg_qk_y: 162
-  # ---- theme (house files override any of these)
-  c_bg: '0x000000'               # pages: pure black, as on the original 4.3" (crisp text)
-  c_bg2: '0x000000'
-  c_bar: '0x0E0F11'              # tab bar stays dark gray
-  c_card: '0x0E0F11'             # cards: the original dark gray (same as the tab bar) on black
-  c_line: '0x24272B'
-  c_key: '0x1C1F22'              # button face
-  c_key_line: '0x2A2D31'         # button border
-  c_text: '0xECEDEE'
-  c_soft: '0xB5B9BE'
-  c_dim: '0x8B9096'
-  c_gold: '0xF0B43C'             # accent: active tab, lit icon, primary button
-  c_gold_hi: '0xF3DDA8'          # text on a lit button
-  c_gold_sub: '0xD9B66A'         # state text on a lit button
-  # opacity of anything showing state (gold icons, selected options, active tab,
-  # thermostat arc): takes the glare off. Keep the two equal.
-  cfg_active_opa: '191'          # 0-255 (lambdas): 191 = 75 %
-  cfg_active_opa_pct: 75%        # the same as a percentage (styles)
-  c_lit: '0x2A2314'              # face of a lit button
-  c_lit_line: '0x5A4518'         # border of a lit button
-  c_cool: '0x6CB8FF'
-  c_heat: '0xFF9F5A'
-  c_ok: '0x4CC38A'
-  c_alert: '0xFF6B6B'            # settings gear when a link is down
-  c_press: '0x2A2E33'
-  c_track: '0x22252A'
-  c_knob: '0xECEDEE'
-  c_tab_off: '0x8B9096'
-  # names common/ uses for its buttons
-  c_btn_top: '0x1C1F22'
-  c_btn_bot: '0x1C1F22'
-  c_btn_border: '0x2A2D31'
+
+packages:
+  theme: !include ../themes/graphite.yaml   # default theme; a house picks its own in house.yaml
 
 esphome:
   name: ${device_name}

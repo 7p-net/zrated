@@ -90,7 +90,7 @@ lvgl:
                         height: 6
                         styles: st_plain
                         scrollable: false
-                        bg_color: '0x333333'
+                        bg_color: ${c_track}
                         bg_opa: COVER
                         radius: 3
                     - obj:
@@ -187,7 +187,7 @@ lvgl:
                         height: 6
                         styles: st_plain
                         scrollable: false
-                        bg_color: '0x333333'
+                        bg_color: ${c_track}
                         bg_opa: COVER
                         radius: 3
                     - obj:
@@ -284,7 +284,7 @@ lvgl:
                         height: 6
                         styles: st_plain
                         scrollable: false
-                        bg_color: '0x333333'
+                        bg_color: ${c_track}
                         bg_opa: COVER
                         radius: 3
                     - obj:
@@ -381,7 +381,7 @@ lvgl:
                         height: 6
                         styles: st_plain
                         scrollable: false
-                        bg_color: '0x333333'
+                        bg_color: ${c_track}
                         bg_opa: COVER
                         radius: 3
                     - obj:
@@ -478,7 +478,7 @@ lvgl:
                         height: 6
                         styles: st_plain
                         scrollable: false
-                        bg_color: '0x333333'
+                        bg_color: ${c_track}
                         bg_opa: COVER
                         radius: 3
                     - obj:
@@ -578,7 +578,7 @@ lvgl:
                           - 0, 0
                           - 1, 0
                         line_width: 1
-                        line_color: '0x666666'
+                        line_color: ${c_dim}
                         line_dash_width: 4
                         line_dash_gap: 5
                         hidden: true

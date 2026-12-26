@@ -51,7 +51,7 @@ lvgl:
                   height: 341
                   styles: st_plain
                   scrollable: false
-                  bg_color: '0x262626'
+                  bg_color: ${c_key}
                   bg_opa: COVER
                   radius: 10
                   widgets:
@@ -59,7 +59,7 @@ lvgl:
                         id: pr_ph
                         text: 󰐫
                         text_font: mdi_88
-                        text_color: '0x666666'
+                        text_color: ${c_dim}
                         align: CENTER
                     - image:
                         id: img_cam
@@ -92,7 +92,7 @@ lvgl:
                   min_value: 0
                   max_value: 100
                   value: 0
-                  bg_color: '0x333333'
+                  bg_color: ${c_track}
                   bg_opa: COVER
                   indicator:
                     bg_color: ${c_gold}

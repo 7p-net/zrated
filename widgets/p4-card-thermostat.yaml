@@ -4,8 +4,8 @@
 # =============================================================================
 
 substitutions:
-  cfg_card_thermo_w: '318'           # card size; a device file may override
-  cfg_card_thermo_h: '288'
+  cfg_card_thermo_w: '322'           # card size (4 px gaps on 1024x600)
+  cfg_card_thermo_h: '296'
 
 lvgl:
   pages:

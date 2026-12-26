@@ -293,6 +293,7 @@ lvgl:
             text: ''
             text_font: f_18
             text_color: ${c_soft}
+            recolor: true                # values white
             text_line_space: 4
 
 script:
@@ -352,10 +353,12 @@ script:
           std::string d = id(cl_dehum).state;
           if (d.empty() || d == "unknown" || d == "unavailable") d = "--";
           else d += "${cfg_cl_read4_suffix}";
-          std::string s = "${cfg_cl_read1_label} " + num(id(cl_out).state, "%.1f\xC2\xB0") +
-                          "\n${cfg_cl_read2_label} " + num(id(cl_sup).state, "%.1f\xC2\xB0") +
-                          "\n${cfg_cl_read3_label} " + num(id(cl_amps).state, "${cfg_cl_read3_fmt}") +
-                          "\n${cfg_cl_read4_label} " + d;
+          const unsigned w = ${c_text};   // labels gray, values white (recolor)
+          auto v = [w](const std::string &t) { char c[48]; snprintf(c, sizeof(c), "#%06X %s#", w, t.c_str()); return std::string(c); };
+          std::string s = "${cfg_cl_read1_label}: " + v(num(id(cl_out).state, "%.1f\xC2\xB0")) +
+                          "\n${cfg_cl_read2_label}: " + v(num(id(cl_sup).state, "%.1f\xC2\xB0")) +
+                          "\n${cfg_cl_read3_label}: " + v(num(id(cl_amps).state, "${cfg_cl_read3_fmt}")) +
+                          "\n${cfg_cl_read4_label}: " + v(d);
           lv_label_set_text(id(cl_read), s.c_str());
 
 text_sensor:

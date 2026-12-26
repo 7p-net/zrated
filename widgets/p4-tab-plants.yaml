@@ -112,7 +112,7 @@ lvgl:
                 y: 10
                 text: "\U000F0079"
                 text_font: pl_mdi_20
-                text_color: 0x3DD68C
+                text_color: ${c_up}
                 hidden: false
             - label:
                 id: p01_prob
@@ -120,7 +120,7 @@ lvgl:
                 y: 38
                 text: "\U000F05D6"
                 text_font: pl_mdi_20
-                text_color: 0xF28B95
+                text_color: ${c_down}
                 hidden: true
             - obj:
                 x: 9
@@ -134,7 +134,7 @@ lvgl:
                 y: 82
                 text: "\U000F058C"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p01_mbar
                 x: 26
@@ -144,17 +144,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p01_mval
@@ -162,13 +162,13 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
             - label:
                 x: 128
                 y: 82
                 text: "\U000F050F"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p01_tbar
                 x: 146
@@ -178,17 +178,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p01_tval
@@ -196,7 +196,7 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
         - obj:
             x: 12
             y: 203
@@ -258,7 +258,7 @@ lvgl:
                 y: 10
                 text: "\U000F0079"
                 text_font: pl_mdi_20
-                text_color: 0x3DD68C
+                text_color: ${c_up}
                 hidden: false
             - label:
                 id: p02_prob
@@ -266,7 +266,7 @@ lvgl:
                 y: 38
                 text: "\U000F05D6"
                 text_font: pl_mdi_20
-                text_color: 0xF28B95
+                text_color: ${c_down}
                 hidden: true
             - obj:
                 x: 9
@@ -280,7 +280,7 @@ lvgl:
                 y: 82
                 text: "\U000F058C"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p02_mbar
                 x: 26
@@ -290,17 +290,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p02_mval
@@ -308,13 +308,13 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
             - label:
                 x: 128
                 y: 82
                 text: "\U000F050F"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p02_tbar
                 x: 146
@@ -324,17 +324,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p02_tval
@@ -342,7 +342,7 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
         - obj:
             x: 12
             y: 324
@@ -404,7 +404,7 @@ lvgl:
                 y: 10
                 text: "\U000F0079"
                 text_font: pl_mdi_20
-                text_color: 0x3DD68C
+                text_color: ${c_up}
                 hidden: true
             - label:
                 id: p03_prob
@@ -412,7 +412,7 @@ lvgl:
                 y: 38
                 text: "\U000F05D6"
                 text_font: pl_mdi_20
-                text_color: 0xF28B95
+                text_color: ${c_down}
                 hidden: true
             - obj:
                 x: 9
@@ -426,7 +426,7 @@ lvgl:
                 y: 82
                 text: "\U000F058C"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p03_mbar
                 x: 26
@@ -436,17 +436,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p03_mval
@@ -454,13 +454,13 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
             - label:
                 x: 128
                 y: 82
                 text: "\U000F050F"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p03_tbar
                 x: 146
@@ -470,17 +470,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p03_tval
@@ -488,7 +488,7 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
         - obj:
             x: 12
             y: 445
@@ -550,7 +550,7 @@ lvgl:
                 y: 10
                 text: "\U000F0079"
                 text_font: pl_mdi_20
-                text_color: 0x3DD68C
+                text_color: ${c_up}
                 hidden: true
             - label:
                 id: p04_prob
@@ -558,7 +558,7 @@ lvgl:
                 y: 38
                 text: "\U000F05D6"
                 text_font: pl_mdi_20
-                text_color: 0xF28B95
+                text_color: ${c_down}
                 hidden: true
             - obj:
                 x: 9
@@ -572,7 +572,7 @@ lvgl:
                 y: 82
                 text: "\U000F058C"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p04_mbar
                 x: 26
@@ -582,17 +582,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p04_mval
@@ -600,13 +600,13 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
             - label:
                 x: 128
                 y: 82
                 text: "\U000F050F"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p04_tbar
                 x: 146
@@ -616,17 +616,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p04_tval
@@ -634,7 +634,7 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
         - obj:
             x: 265
             y: 82
@@ -696,7 +696,7 @@ lvgl:
                 y: 10
                 text: "\U000F0079"
                 text_font: pl_mdi_20
-                text_color: 0x3DD68C
+                text_color: ${c_up}
                 hidden: false
             - label:
                 id: p05_prob
@@ -704,7 +704,7 @@ lvgl:
                 y: 38
                 text: "\U000F05D6"
                 text_font: pl_mdi_20
-                text_color: 0xF28B95
+                text_color: ${c_down}
                 hidden: true
             - obj:
                 x: 9
@@ -718,7 +718,7 @@ lvgl:
                 y: 82
                 text: "\U000F058C"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p05_mbar
                 x: 26
@@ -728,17 +728,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p05_mval
@@ -746,13 +746,13 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
             - label:
                 x: 128
                 y: 82
                 text: "\U000F050F"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p05_tbar
                 x: 146
@@ -762,17 +762,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p05_tval
@@ -780,7 +780,7 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
         - obj:
             x: 265
             y: 203
@@ -842,7 +842,7 @@ lvgl:
                 y: 10
                 text: "\U000F0079"
                 text_font: pl_mdi_20
-                text_color: 0x3DD68C
+                text_color: ${c_up}
                 hidden: true
             - label:
                 id: p06_prob
@@ -850,7 +850,7 @@ lvgl:
                 y: 38
                 text: "\U000F05D6"
                 text_font: pl_mdi_20
-                text_color: 0xF28B95
+                text_color: ${c_down}
                 hidden: true
             - obj:
                 x: 9
@@ -864,7 +864,7 @@ lvgl:
                 y: 82
                 text: "\U000F058C"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p06_mbar
                 x: 26
@@ -874,17 +874,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p06_mval
@@ -892,13 +892,13 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
             - label:
                 x: 128
                 y: 82
                 text: "\U000F050F"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p06_tbar
                 x: 146
@@ -908,17 +908,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p06_tval
@@ -926,7 +926,7 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
         - obj:
             x: 265
             y: 324
@@ -988,7 +988,7 @@ lvgl:
                 y: 10
                 text: "\U000F0079"
                 text_font: pl_mdi_20
-                text_color: 0x3DD68C
+                text_color: ${c_up}
                 hidden: true
             - label:
                 id: p07_prob
@@ -996,7 +996,7 @@ lvgl:
                 y: 38
                 text: "\U000F05D6"
                 text_font: pl_mdi_20
-                text_color: 0xF28B95
+                text_color: ${c_down}
                 hidden: true
             - obj:
                 x: 9
@@ -1010,7 +1010,7 @@ lvgl:
                 y: 82
                 text: "\U000F058C"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p07_mbar
                 x: 26
@@ -1020,17 +1020,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p07_mval
@@ -1038,13 +1038,13 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
             - label:
                 x: 128
                 y: 82
                 text: "\U000F050F"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p07_tbar
                 x: 146
@@ -1054,17 +1054,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p07_tval
@@ -1072,7 +1072,7 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
         - obj:
             x: 265
             y: 445
@@ -1134,7 +1134,7 @@ lvgl:
                 y: 10
                 text: "\U000F0079"
                 text_font: pl_mdi_20
-                text_color: 0x3DD68C
+                text_color: ${c_up}
                 hidden: false
             - label:
                 id: p08_prob
@@ -1142,7 +1142,7 @@ lvgl:
                 y: 38
                 text: "\U000F05D6"
                 text_font: pl_mdi_20
-                text_color: 0xF28B95
+                text_color: ${c_down}
                 hidden: true
             - obj:
                 x: 9
@@ -1156,7 +1156,7 @@ lvgl:
                 y: 82
                 text: "\U000F058C"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p08_mbar
                 x: 26
@@ -1166,17 +1166,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p08_mval
@@ -1184,13 +1184,13 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
             - label:
                 x: 128
                 y: 82
                 text: "\U000F050F"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p08_tbar
                 x: 146
@@ -1200,17 +1200,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p08_tval
@@ -1218,7 +1218,7 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
         - obj:
             x: 518
             y: 82
@@ -1280,7 +1280,7 @@ lvgl:
                 y: 10
                 text: "\U000F0079"
                 text_font: pl_mdi_20
-                text_color: 0x3DD68C
+                text_color: ${c_up}
                 hidden: true
             - label:
                 id: p09_prob
@@ -1288,7 +1288,7 @@ lvgl:
                 y: 38
                 text: "\U000F05D6"
                 text_font: pl_mdi_20
-                text_color: 0xF28B95
+                text_color: ${c_down}
                 hidden: true
             - obj:
                 x: 9
@@ -1302,7 +1302,7 @@ lvgl:
                 y: 82
                 text: "\U000F058C"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p09_mbar
                 x: 26
@@ -1312,17 +1312,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p09_mval
@@ -1330,13 +1330,13 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
             - label:
                 x: 128
                 y: 82
                 text: "\U000F050F"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p09_tbar
                 x: 146
@@ -1346,17 +1346,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p09_tval
@@ -1364,7 +1364,7 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
         - obj:
             x: 518
             y: 203
@@ -1426,7 +1426,7 @@ lvgl:
                 y: 10
                 text: "\U000F0079"
                 text_font: pl_mdi_20
-                text_color: 0x3DD68C
+                text_color: ${c_up}
                 hidden: true
             - label:
                 id: p10_prob
@@ -1434,7 +1434,7 @@ lvgl:
                 y: 38
                 text: "\U000F05D6"
                 text_font: pl_mdi_20
-                text_color: 0xF28B95
+                text_color: ${c_down}
                 hidden: true
             - obj:
                 x: 9
@@ -1448,7 +1448,7 @@ lvgl:
                 y: 82
                 text: "\U000F058C"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p10_mbar
                 x: 26
@@ -1458,17 +1458,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p10_mval
@@ -1476,13 +1476,13 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
             - label:
                 x: 128
                 y: 82
                 text: "\U000F050F"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p10_tbar
                 x: 146
@@ -1492,17 +1492,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p10_tval
@@ -1510,7 +1510,7 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
         - obj:
             x: 518
             y: 324
@@ -1572,7 +1572,7 @@ lvgl:
                 y: 10
                 text: "\U000F0079"
                 text_font: pl_mdi_20
-                text_color: 0x3DD68C
+                text_color: ${c_up}
                 hidden: true
             - label:
                 id: p11_prob
@@ -1580,7 +1580,7 @@ lvgl:
                 y: 38
                 text: "\U000F05D6"
                 text_font: pl_mdi_20
-                text_color: 0xF28B95
+                text_color: ${c_down}
                 hidden: true
             - obj:
                 x: 9
@@ -1594,7 +1594,7 @@ lvgl:
                 y: 82
                 text: "\U000F058C"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p11_mbar
                 x: 26
@@ -1604,17 +1604,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p11_mval
@@ -1622,13 +1622,13 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
             - label:
                 x: 128
                 y: 82
                 text: "\U000F050F"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p11_tbar
                 x: 146
@@ -1638,17 +1638,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p11_tval
@@ -1656,7 +1656,7 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
         - obj:
             x: 771
             y: 82
@@ -1718,7 +1718,7 @@ lvgl:
                 y: 10
                 text: "\U000F0079"
                 text_font: pl_mdi_20
-                text_color: 0x3DD68C
+                text_color: ${c_up}
                 hidden: false
             - label:
                 id: p12_prob
@@ -1726,7 +1726,7 @@ lvgl:
                 y: 38
                 text: "\U000F05D6"
                 text_font: pl_mdi_20
-                text_color: 0xF28B95
+                text_color: ${c_down}
                 hidden: true
             - obj:
                 x: 9
@@ -1740,7 +1740,7 @@ lvgl:
                 y: 82
                 text: "\U000F058C"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p12_mbar
                 x: 26
@@ -1750,17 +1750,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p12_mval
@@ -1768,13 +1768,13 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
             - label:
                 x: 128
                 y: 82
                 text: "\U000F050F"
                 text_font: pl_mdi_16
-                text_color: 0xD5E0EA
+                text_color: ${c_soft}
             - bar:
                 id: p12_tbar
                 x: 146
@@ -1784,17 +1784,17 @@ lvgl:
                 min_value: 0
                 max_value: 100
                 value: 0
-                bg_color: 0x000000
+                bg_color: ${c_track}
                 bg_opa: 45%
                 radius: 3
                 border_width: 2
                 border_side:
                 - LEFT
                 - RIGHT
-                border_color: 0x3DD68C
+                border_color: ${c_up}
                 border_opa: 100%
                 indicator:
-                  bg_color: 0x3DD68C
+                  bg_color: ${c_up}
                   radius: 2
             - label:
                 id: p12_tval
@@ -1802,7 +1802,7 @@ lvgl:
                 y: 82
                 text: --
                 text_font: montserrat_12
-                text_color: 0xE6EEF5
+                text_color: ${c_text}
 
 font:
   - file: https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-SemiBold.ttf
@@ -1905,7 +1905,7 @@ script:
             if (pct < 3) pct = 3;
             if (pct > 100) pct = 100;
           }
-          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          uint32_t c = ok ? ${c_up} : ${c_down};
           lv_bar_set_value(bar, pct, LV_ANIM_OFF);
           lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
           lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
@@ -1930,7 +1930,7 @@ script:
             if (pct < 3) pct = 3;
             if (pct > 100) pct = 100;
           }
-          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          uint32_t c = ok ? ${c_up} : ${c_down};
           lv_bar_set_value(bar, pct, LV_ANIM_OFF);
           lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
           lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
@@ -1955,7 +1955,7 @@ script:
             if (pct < 3) pct = 3;
             if (pct > 100) pct = 100;
           }
-          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          uint32_t c = ok ? ${c_up} : ${c_down};
           lv_bar_set_value(bar, pct, LV_ANIM_OFF);
           lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
           lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
@@ -1980,7 +1980,7 @@ script:
             if (pct < 3) pct = 3;
             if (pct > 100) pct = 100;
           }
-          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          uint32_t c = ok ? ${c_up} : ${c_down};
           lv_bar_set_value(bar, pct, LV_ANIM_OFF);
           lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
           lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
@@ -2005,7 +2005,7 @@ script:
             if (pct < 3) pct = 3;
             if (pct > 100) pct = 100;
           }
-          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          uint32_t c = ok ? ${c_up} : ${c_down};
           lv_bar_set_value(bar, pct, LV_ANIM_OFF);
           lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
           lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
@@ -2030,7 +2030,7 @@ script:
             if (pct < 3) pct = 3;
             if (pct > 100) pct = 100;
           }
-          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          uint32_t c = ok ? ${c_up} : ${c_down};
           lv_bar_set_value(bar, pct, LV_ANIM_OFF);
           lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
           lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
@@ -2055,7 +2055,7 @@ script:
             if (pct < 3) pct = 3;
             if (pct > 100) pct = 100;
           }
-          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          uint32_t c = ok ? ${c_up} : ${c_down};
           lv_bar_set_value(bar, pct, LV_ANIM_OFF);
           lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
           lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
@@ -2080,7 +2080,7 @@ script:
             if (pct < 3) pct = 3;
             if (pct > 100) pct = 100;
           }
-          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          uint32_t c = ok ? ${c_up} : ${c_down};
           lv_bar_set_value(bar, pct, LV_ANIM_OFF);
           lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
           lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
@@ -2105,7 +2105,7 @@ script:
             if (pct < 3) pct = 3;
             if (pct > 100) pct = 100;
           }
-          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          uint32_t c = ok ? ${c_up} : ${c_down};
           lv_bar_set_value(bar, pct, LV_ANIM_OFF);
           lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
           lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
@@ -2130,7 +2130,7 @@ script:
             if (pct < 3) pct = 3;
             if (pct > 100) pct = 100;
           }
-          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          uint32_t c = ok ? ${c_up} : ${c_down};
           lv_bar_set_value(bar, pct, LV_ANIM_OFF);
           lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
           lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
@@ -2155,7 +2155,7 @@ script:
             if (pct < 3) pct = 3;
             if (pct > 100) pct = 100;
           }
-          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          uint32_t c = ok ? ${c_up} : ${c_down};
           lv_bar_set_value(bar, pct, LV_ANIM_OFF);
           lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
           lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
@@ -2180,7 +2180,7 @@ script:
             if (pct < 3) pct = 3;
             if (pct > 100) pct = 100;
           }
-          uint32_t c = ok ? 0x3DD68C : 0xF28B95;
+          uint32_t c = ok ? ${c_up} : ${c_down};
           lv_bar_set_value(bar, pct, LV_ANIM_OFF);
           lv_obj_set_style_bg_color(bar, lv_color_hex(c), LV_PART_INDICATOR);
           lv_obj_set_style_border_color(bar, lv_color_hex(c), LV_PART_MAIN);
@@ -2231,9 +2231,9 @@ sensor:
     on_value:
     - lambda: |-
         const char *gl = "\xF3\xB0\x81\xB9";
-        uint32_t c = 0x3DD68C;
-        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = 0xFF7A7A; }
-        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = 0xFFB547; }
+        uint32_t c = ${c_up};
+        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = ${c_down}; }
+        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = ${c_warn}; }
         lv_label_set_text(id(p01_batt), gl);
         lv_obj_set_style_text_color(id(p01_batt), lv_color_hex(c), 0);
   - platform: homeassistant
@@ -2279,9 +2279,9 @@ sensor:
     on_value:
     - lambda: |-
         const char *gl = "\xF3\xB0\x81\xB9";
-        uint32_t c = 0x3DD68C;
-        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = 0xFF7A7A; }
-        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = 0xFFB547; }
+        uint32_t c = ${c_up};
+        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = ${c_down}; }
+        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = ${c_warn}; }
         lv_label_set_text(id(p02_batt), gl);
         lv_obj_set_style_text_color(id(p02_batt), lv_color_hex(c), 0);
   - platform: homeassistant
@@ -2399,9 +2399,9 @@ sensor:
     on_value:
     - lambda: |-
         const char *gl = "\xF3\xB0\x81\xB9";
-        uint32_t c = 0x3DD68C;
-        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = 0xFF7A7A; }
-        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = 0xFFB547; }
+        uint32_t c = ${c_up};
+        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = ${c_down}; }
+        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = ${c_warn}; }
         lv_label_set_text(id(p05_batt), gl);
         lv_obj_set_style_text_color(id(p05_batt), lv_color_hex(c), 0);
   - platform: homeassistant
@@ -2519,9 +2519,9 @@ sensor:
     on_value:
     - lambda: |-
         const char *gl = "\xF3\xB0\x81\xB9";
-        uint32_t c = 0x3DD68C;
-        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = 0xFF7A7A; }
-        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = 0xFFB547; }
+        uint32_t c = ${c_up};
+        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = ${c_down}; }
+        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = ${c_warn}; }
         lv_label_set_text(id(p08_batt), gl);
         lv_obj_set_style_text_color(id(p08_batt), lv_color_hex(c), 0);
   - platform: homeassistant
@@ -2675,9 +2675,9 @@ sensor:
     on_value:
     - lambda: |-
         const char *gl = "\xF3\xB0\x81\xB9";
-        uint32_t c = 0x3DD68C;
-        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = 0xFF7A7A; }
-        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = 0xFFB547; }
+        uint32_t c = ${c_up};
+        if (x < 10) { gl = "\xF3\xB0\x82\x83"; c = ${c_down}; }
+        else if (x < 25) { gl = "\xF3\xB1\x8A\xA1"; c = ${c_warn}; }
         lv_label_set_text(id(p12_batt), gl);
         lv_obj_set_style_text_color(id(p12_batt), lv_color_hex(c), 0);
 text_sensor:
