@@ -3,7 +3,8 @@
 #  The four quick buttons beside the clock come from widgets/s3-quick-*.yaml
 #  (the only room-specific part of a panel). The time is hidden in the tab bar
 #  while Home shows (platform/s3-core.yaml, tab_highlight).
-#  Uses: ent_weather, cfg_forecast_refresh
+#  Bottom row: a gold note and the song title while the house player plays.
+#  Uses: ent_weather, cfg_forecast_refresh, ent_media_player
 # =============================================================================
 
 packages:
@@ -81,6 +82,35 @@ lvgl:
             recolor: true
             text_font: f_20
             text_color: ${c_dim}
+        - obj:                          # now playing: last row, left-aligned with the text above; only while playing
+            id: hm_np
+            x: 42
+            y: 424
+            width: 738
+            height: 32
+            hidden: true
+            styles: st_plain
+            clickable: false
+            scrollable: false
+            layout:
+              type: flex
+              flex_flow: ROW
+              flex_align_cross: CENTER
+              flex_align_track: CENTER
+              pad_column: 10
+            widgets:
+              - label:
+                  text: "\U000F075A"
+                  text_font: mdi_22
+                  text_color: ${c_gold}
+                  text_opa: ${cfg_active_opa_pct}
+              - label:
+                  id: hm_np_title
+                  flex_grow: 1
+                  long_mode: DOT
+                  text: ''
+                  text_font: f_20
+                  text_color: ${c_text}
 
 interval:
   - interval: 1s
@@ -106,6 +136,14 @@ interval:
       - script.execute: hm_fetch_forecast
 
 script:
+  - id: hm_np_update               # show the title only while the player is playing
+    then:
+      - lambda: |-
+          const std::string &st = id(hm_np_state).state;
+          const std::string &t = id(hm_np_t).state;
+          bool show = st == "playing" && !t.empty() && t != "unknown" && t != "unavailable";
+          if (show) lv_label_set_text(id(hm_np_title), t.c_str());
+          lv_obj_set_hidden(id(hm_np), !show);
   - id: !extend on_ha_connected
     then:
       - script.execute: hm_fetch_forecast
@@ -176,6 +214,19 @@ script:
                         - error.c_str()
 
 text_sensor:
+  - platform: homeassistant
+    id: hm_np_state
+    entity_id: ${ent_media_player}
+    internal: true
+    on_value:
+      - script.execute: hm_np_update
+  - platform: homeassistant
+    id: hm_np_t
+    entity_id: ${ent_media_player}
+    attribute: media_title
+    internal: true
+    on_value:
+      - script.execute: hm_np_update
   - platform: homeassistant
     id: hm_wx_state
     entity_id: ${ent_weather}
