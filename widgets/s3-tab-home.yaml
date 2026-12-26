@@ -24,20 +24,20 @@ lvgl:
         - label:
             id: hm_clock
             x: 36
-            y: 100
+            y: 84
             text: '--:--'
             text_font: f_home_clock
             text_color: ${c_text}
         - label:
             id: hm_date
             x: 42
-            y: 230
+            y: 214
             text: ''
             text_font: f_24
             text_color: ${c_soft}
-        - obj:                          # faint rule between the time block and the weather
+        - obj:                          # faint rule between time and weather, level with the gap between the quick-button rows
             x: 42
-            y: 286
+            y: ${cfg_qk_y + cfg_qk_h + cfg_qk_gap // 2}
             width: 340
             height: 1
             styles: st_plain
@@ -46,7 +46,7 @@ lvgl:
             clickable: false
         - obj:
             x: 42
-            y: 312
+            y: 288
             width: 380
             height: 52
             styles: st_plain
@@ -76,7 +76,7 @@ lvgl:
         - label:
             id: hm_wx_hilo
             x: 42
-            y: 372
+            y: 348
             text: ''
             recolor: true
             text_font: f_20
