@@ -2,6 +2,9 @@
 #  hw/s3-encoder-volume.yaml  -  rotary encoder on the 4.3B's SD header
 #  Turn: house speaker volume up / down (ent_script_volume_up / _down).
 #  Push: play / pause (ent_media_player).
+#  While turning, the player's volume shows bottom right ("22"), right-aligned
+#  on the Home screen's last row, opposite the now-playing title; it fades
+#  out cfg_vol_overlay_ms after the last click.
 #  Wiring (carried over from the original 4.3" panel): A = GPIO11, B = GPIO12,
 #  push button on CH422G IO4 (active low). Included by hw/s3-hw-waveshare-4-3b.yaml,
 #  so every 4.3" panel has it. A house without these scripts or a player keeps
@@ -12,6 +15,7 @@ substitutions:
   ent_script_volume_up: script.volume_up
   ent_script_volume_down: script.volume_down
   ent_media_player: media_player.none
+  cfg_vol_overlay_ms: 2500ms
 
 sensor:
   - platform: rotary_encoder
@@ -32,15 +36,29 @@ sensor:
     publish_initial_value: false
     internal: true
     on_clockwise:
+      - script.execute: vol_overlay_show
       - homeassistant.action:
           action: script.turn_on
           data:
             entity_id: ${ent_script_volume_up}
     on_anticlockwise:
+      - script.execute: vol_overlay_show
       - homeassistant.action:
           action: script.turn_on
           data:
             entity_id: ${ent_script_volume_down}
+
+  - platform: homeassistant          # the player's volume, 0..1, for the overlay
+    id: vol_level
+    entity_id: ${ent_media_player}
+    attribute: volume_level
+    internal: true
+    on_value:
+      - lambda: |-
+          if (std::isnan(x)) return;
+          char b[8];
+          snprintf(b, sizeof(b), "%d", (int) lroundf(x * 100.0f));
+          lv_label_set_text(id(vol_overlay_val), b);
 
 binary_sensor:
   - platform: gpio
@@ -59,3 +77,35 @@ binary_sensor:
           action: media_player.media_play_pause
           data:
             entity_id: ${ent_media_player}
+
+script:
+  - id: vol_overlay_show             # show the volume, hide it a moment after the last click
+    mode: restart
+    then:
+      - lambda: 'lv_obj_set_hidden(id(vol_overlay), false);'
+      - delay: ${cfg_vol_overlay_ms}
+      - lambda: 'lv_obj_set_hidden(id(vol_overlay), true);'
+
+lvgl:
+  top_layer:
+    widgets:
+      - obj:                         # bottom right, level with the now-playing row; card-coloured so it reads over any tab
+          id: vol_overlay
+          x: 680
+          y: 424
+          width: 100
+          height: 32
+          hidden: true
+          clickable: false
+          scrollable: false
+          styles: st_plain
+          bg_color: ${c_card}
+          bg_opa: COVER
+          radius: 8
+          widgets:
+            - label:
+                id: vol_overlay_val
+                align: RIGHT_MID
+                text: '--'
+                text_font: f_20
+                text_color: ${c_text}
