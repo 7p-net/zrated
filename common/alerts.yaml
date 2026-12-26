@@ -59,7 +59,7 @@ script:
       title: string
       message: string
     then:
-      - lambda: lv_label_set_text(id(al_title), title.c_str()); lv_label_set_text(id(al_msg), message.c_str()); lv_obj_set_flag(id(ov_alert), LV_OBJ_FLAG_HIDDEN, false);
+      - lambda: lv_label_set_text(id(al_title), title.c_str()); lv_label_set_text(id(al_msg), message.c_str()); lv_obj_set_hidden(id(ov_alert), false);
       - script.execute: wake
       - script.execute: play_chime
 

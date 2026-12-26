@@ -717,10 +717,10 @@ script:
             lv_label_set_text(lol[i], std::isnan(lo) ? "" : money(lo).c_str());
             lv_label_set_text(hil[i], std::isnan(hi) ? "" : money(hi).c_str());
             if (!std::isnan(price) && hi > lo) {
-              lv_obj_set_flag(mark[i], LV_OBJ_FLAG_HIDDEN, false);
+              lv_obj_set_hidden(mark[i], false);
               lv_obj_set_x(mark[i], 210 + (int) ((price - lo) / (hi - lo) * 162.0f));
             } else {
-              lv_obj_set_flag(mark[i], LV_OBJ_FLAG_HIDDEN, true);
+              lv_obj_set_hidden(mark[i], true);
             }
             if (i != id(mk_sel)) continue;
 
@@ -744,8 +744,8 @@ script:
             int count = (int) v.size();
             if (count > 128) count = 128;
             if (count < 2) {
-              lv_obj_set_flag(id(md_line)->obj, LV_OBJ_FLAG_HIDDEN, true);
-              lv_obj_set_flag(id(md_prevline)->obj, LV_OBJ_FLAG_HIDDEN, true);
+              lv_obj_set_hidden(id(md_line)->obj, true);
+              lv_obj_set_hidden(id(md_prevline)->obj, true);
               continue;
             }
             float a = lo, z = hi;
@@ -758,14 +758,14 @@ script:
             }
             lv_line_set_points(id(md_line)->obj, pts, count);
             lv_obj_set_style_line_color(id(md_line)->obj, lv_color_hex(col), 0);
-            lv_obj_set_flag(id(md_line)->obj, LV_OBJ_FLAG_HIDDEN, false);
+            lv_obj_set_hidden(id(md_line)->obj, false);
             if (!std::isnan(prev)) {
               ref[0].x = 0; ref[1].x = 368;
               ref[0].y = ref[1].y = ypos(prev);
               lv_line_set_points(id(md_prevline)->obj, ref, 2);
-              lv_obj_set_flag(id(md_prevline)->obj, LV_OBJ_FLAG_HIDDEN, false);
+              lv_obj_set_hidden(id(md_prevline)->obj, false);
             } else {
-              lv_obj_set_flag(id(md_prevline)->obj, LV_OBJ_FLAG_HIDDEN, true);
+              lv_obj_set_hidden(id(md_prevline)->obj, true);
             }
           }
 text_sensor:

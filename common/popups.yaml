@@ -32,7 +32,7 @@ script:
           char b[16];
           snprintf(b, sizeof(b), "%d%%", pct);
           lv_label_set_text(id(lp_pct), b);
-          lv_obj_set_flag(id(ov_light), LV_OBJ_FLAG_HIDDEN, false);
+          lv_obj_set_hidden(id(ov_light), false);
   - id: open_fan_popup
     mode: single
     parameters:
@@ -48,7 +48,7 @@ script:
           id(pop_fan_pct) = std::isnan(fan_pct) ? 0 : (int) fan_pct;
           lv_label_set_text(id(fp_title), title.c_str());
           lv_slider_set_value(id(fp_slider), pct, LV_ANIM_OFF);
-          lv_obj_set_flag(id(ov_fan), LV_OBJ_FLAG_HIDDEN, false);
+          lv_obj_set_hidden(id(ov_fan), false);
       - script.execute: fan_popup_paint
   - id: fan_popup_paint
     mode: restart
@@ -69,7 +69,7 @@ script:
       - lambda: |-
           id(pop_cover) = entity;
           lv_label_set_text(id(sp_title), title.c_str());
-          lv_obj_set_flag(id(ov_shade), LV_OBJ_FLAG_HIDDEN, false);
+          lv_obj_set_hidden(id(ov_shade), false);
   - id: fan_popup_update
     mode: queued
     parameters:
