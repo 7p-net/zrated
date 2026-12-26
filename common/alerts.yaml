@@ -5,10 +5,12 @@
 #  Shows the pop-up, wakes the screen, then runs play_chime, which the
 #  panel's sound file fills in (common/speaker.yaml or common/piezo.yaml).
 #  HA persistent notifications: esphome.<device>_ha_notify(notification_id,
-#  title, message) shows the pop-up and turns the gear green until it is
-#  cleared. A long press on the green gear shows it again and dismisses it in
-#  HA; esphome.<device>_ha_notify_clear(notification_id) clears the gear when
-#  it is dismissed anywhere else (an HA automation calls both).
+#  title, message) only turns the gear green (no pop-up, no sound, screen left
+#  as it is). A long press on the green gear opens the pop-up; its Dismiss
+#  button closes it and dismisses the notification in HA (tapping outside
+#  just closes it). esphome.<device>_ha_notify_clear(notification_id) turns
+#  the gear back and closes the pop-up when the notification is dismissed
+#  anywhere else (an HA automation calls both).
 # =============================================================================
 
 globals:
@@ -18,6 +20,9 @@ globals:
     type: std::string
   - id: notif_text
     type: std::string
+  - id: notif_showing              # the pop-up shows the waiting HA notification
+    type: bool
+    initial_value: 'false'
 
 api:
   actions:
@@ -41,11 +46,11 @@ api:
             id(notif_title) = title.empty() ? std::string("Notification") : title.str();
             id(notif_text) = message.str();
             id(notif_pending) = true;
+            if (id(notif_showing)) {     // pop-up open on an older one: show the new one
+              lv_label_set_text(id(al_title), id(notif_title).c_str());
+              lv_label_set_text(id(al_msg), id(notif_text).c_str());
+            }
         - script.execute: conn_changed
-        - script.execute:
-            id: show_alert
-            title: !lambda 'return id(notif_title);'
-            message: !lambda 'return id(notif_text);'
     - action: ha_notify_clear
       variables:
         notification_id: string
@@ -54,7 +59,9 @@ api:
             condition:
               lambda: 'return notification_id.empty() || notification_id.str() == id(notif_id);'
             then:
-              - lambda: 'id(notif_pending) = false;'
+              - lambda: |-
+                  id(notif_pending) = false;
+                  if (id(notif_showing)) { lv_obj_set_hidden(id(ov_alert), true); id(notif_showing) = false; }
               - script.execute: conn_changed
 
 text:
@@ -87,7 +94,7 @@ button:
       - script.execute: play_chime
 
 script:
-  # long press on the gear: if a notification waits, show it and dismiss it in HA
+  # long press on the gear: if a notification waits, open it (Dismiss clears it)
   - id: !extend gear_hold
     then:
       - if:
@@ -97,7 +104,16 @@ script:
             - lambda: |-
                 lv_label_set_text(id(al_title), id(notif_title).c_str());
                 lv_label_set_text(id(al_msg), id(notif_text).c_str());
+                id(notif_showing) = true;
                 lv_obj_set_hidden(id(ov_alert), false);
+  # the pop-up's Dismiss: close it; for an HA notification, also dismiss it in HA
+  - id: alert_dismiss
+    then:
+      - lvgl.widget.hide: ov_alert
+      - if:
+          condition:
+            lambda: 'return id(notif_showing);'
+          then:
             - if:
                 condition:
                   lambda: 'return !id(notif_id).empty();'
@@ -106,7 +122,9 @@ script:
                       action: persistent_notification.dismiss
                       data:
                         notification_id: !lambda 'return id(notif_id);'
-            - lambda: 'id(notif_pending) = false;'
+            - lambda: |-
+                id(notif_showing) = false;
+                id(notif_pending) = false;
             - script.execute: conn_changed
   # filled in by the panel's sound file (common/speaker.yaml, common/piezo.yaml)
   - id: play_chime
@@ -119,7 +137,7 @@ script:
       title: string
       message: string
     then:
-      - lambda: lv_label_set_text(id(al_title), title.c_str()); lv_label_set_text(id(al_msg), message.c_str()); lv_obj_set_hidden(id(ov_alert), false);
+      - lambda: id(notif_showing) = false; lv_label_set_text(id(al_title), title.c_str()); lv_label_set_text(id(al_msg), message.c_str()); lv_obj_set_hidden(id(ov_alert), false);
       - script.execute: wake
       - script.execute: play_chime
 
@@ -137,8 +155,9 @@ lvgl:
           bg_opa: 75%
           scrollable: false
           hidden: true
-          on_click:
+          on_click:                  # tap outside: close, keep the notification
             - lvgl.widget.hide: ov_alert
+            - lambda: 'id(notif_showing) = false;'
           widgets:
             - obj:
                 align: CENTER          # fits 800x480 and 1024x600
@@ -194,7 +213,7 @@ lvgl:
                         border_width: 2
                         text_color: ${c_text}
                       on_click:
-                        - lvgl.widget.hide: ov_alert
+                        - script.execute: alert_dismiss
                       widgets:
                         - label:
                             align: CENTER
