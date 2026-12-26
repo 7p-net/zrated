@@ -44,13 +44,13 @@ lvgl:
                           bg_opa: COVER
                         on_click:
                           - homeassistant.action:
-                              action: cover.open_cover
+                              action: cover.close_cover
                               data:
                                 entity_id: ${entity}
                         widgets:
                           - label:
                               align: CENTER
-                              text: "\U000F0143"
+                              text: "\U000F0140"
                               text_font: mdi_22
                               text_color: ${c_soft}
                     - button:
@@ -83,13 +83,13 @@ lvgl:
                           bg_opa: COVER
                         on_click:
                           - homeassistant.action:
-                              action: cover.close_cover
+                              action: cover.open_cover
                               data:
                                 entity_id: ${entity}
                         widgets:
                           - label:
                               align: CENTER
-                              text: "\U000F0140"
+                              text: "\U000F0143"
                               text_font: mdi_22
                               text_color: ${c_soft}
 

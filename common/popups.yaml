@@ -440,7 +440,7 @@ lvgl:
                             text: 󰅖
                             text_font: mdi_26
                   - button:
-                      x: 20
+                      x: 332
                       y: 70
                       width: 148
                       height: 110
@@ -514,7 +514,7 @@ lvgl:
                             text: Stop
                             text_font: f_16
                   - button:
-                      x: 332
+                      x: 20
                       y: 70
                       width: 148
                       height: 110

@@ -28,7 +28,7 @@ lvgl:
                   text_font: f_14
                   text_color: ${c_dim}
               - button:
-                  x: 16
+                  x: 198
                   y: 344
                   width: 172
                   height: 52
@@ -57,7 +57,7 @@ lvgl:
                         text_font: f_16
                         text_color: ${c_soft}
               - button:
-                  x: 198
+                  x: 16
                   y: 344
                   width: 172
                   height: 52
