@@ -5,10 +5,10 @@
 #  Shows the pop-up, wakes the screen, then runs play_chime, which the
 #  panel's sound file fills in (common/speaker.yaml or common/piezo.yaml).
 #  HA persistent notifications: esphome.<device>_ha_notify(notification_id,
-#  title, message) only turns the gear green (no pop-up, no sound, screen left
-#  as it is). A long press on the green gear opens the pop-up; its Dismiss
-#  button closes it and dismisses the notification in HA (tapping outside
-#  just closes it). esphome.<device>_ha_notify_clear(notification_id) turns
+#  title, message) pops it up at once (wakes the screen, plays the chime) and
+#  turns the gear green. Dismiss closes it and dismisses the notification in
+#  HA, which clears it on every panel; tapping outside just closes it, and a
+#  long press on the green gear opens it again. esphome.<device>_ha_notify_clear(notification_id) turns
 #  the gear back and closes the pop-up when the notification is dismissed
 #  anywhere else (an HA automation calls both).
 # =============================================================================
@@ -46,11 +46,13 @@ api:
             id(notif_title) = title.empty() ? std::string("Notification") : title.str();
             id(notif_text) = message.str();
             id(notif_pending) = true;
-            if (id(notif_showing)) {     // pop-up open on an older one: show the new one
-              lv_label_set_text(id(al_title), id(notif_title).c_str());
-              lv_label_set_text(id(al_msg), id(notif_text).c_str());
-            }
+            lv_label_set_text(id(al_title), id(notif_title).c_str());
+            lv_label_set_text(id(al_msg), id(notif_text).c_str());
+            id(notif_showing) = true;
+            lv_obj_set_hidden(id(ov_alert), false);
         - script.execute: conn_changed
+        - script.execute: wake
+        - script.execute: play_chime
     - action: ha_notify_clear
       variables:
         notification_id: string
