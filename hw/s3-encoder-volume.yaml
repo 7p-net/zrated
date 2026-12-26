@@ -4,7 +4,8 @@
 #  Push: play / pause (ent_media_player).
 #  While turning, the player's volume shows bottom right ("22"), right-aligned
 #  on the Home screen's last row, opposite the now-playing title; it fades
-#  out cfg_vol_overlay_ms after the last click.
+#  out cfg_vol_overlay_ms after the last click. A push shows "Playing" or
+#  "Paused" in the same place.
 #  Wiring (carried over from the original 4.3" panel): A = GPIO11, B = GPIO12,
 #  push button on CH422G IO4 (active low). Included by hw/s3-hw-waveshare-4-3b.yaml,
 #  so every 4.3" panel has it. A house without these scripts or a player keeps
@@ -16,6 +17,11 @@ substitutions:
   ent_script_volume_down: script.volume_down
   ent_media_player: media_player.none
   cfg_vol_overlay_ms: 2500ms
+
+globals:
+  - id: vol_overlay_mode           # 0: volume number, 1: Playing / Paused
+    type: int
+    initial_value: '0'
 
 sensor:
   - platform: rotary_encoder
@@ -36,12 +42,14 @@ sensor:
     publish_initial_value: false
     internal: true
     on_clockwise:
+      - lambda: 'id(vol_overlay_mode) = 0; id(vol_overlay_paint).execute();'
       - script.execute: vol_overlay_show
       - homeassistant.action:
           action: script.turn_on
           data:
             entity_id: ${ent_script_volume_up}
     on_anticlockwise:
+      - lambda: 'id(vol_overlay_mode) = 0; id(vol_overlay_paint).execute();'
       - script.execute: vol_overlay_show
       - homeassistant.action:
           action: script.turn_on
@@ -54,11 +62,7 @@ sensor:
     attribute: volume_level
     internal: true
     on_value:
-      - lambda: |-
-          if (std::isnan(x)) return;
-          char b[8];
-          snprintf(b, sizeof(b), "%d", (int) lroundf(x * 100.0f));
-          lv_label_set_text(id(vol_overlay_val), b);
+      - script.execute: vol_overlay_paint
 
 binary_sensor:
   - platform: gpio
@@ -73,12 +77,39 @@ binary_sensor:
       - delayed_on: 20ms
       - delayed_off: 20ms
     on_press:
+      - lambda: |-
+          // show what the push will do at once; the player's reply then confirms it
+          id(vol_overlay_mode) = 1;
+          lv_label_set_text(id(vol_overlay_val), id(enc_play_state).state == "playing" ? "Paused" : "Playing");
+      - script.execute: vol_overlay_show
       - homeassistant.action:
           action: media_player.media_play_pause
           data:
             entity_id: ${ent_media_player}
 
+text_sensor:
+  - platform: homeassistant          # the player's state, for Playing / Paused after a push
+    id: enc_play_state
+    entity_id: ${ent_media_player}
+    internal: true
+    on_value:
+      - script.execute: vol_overlay_paint
+
 script:
+  - id: vol_overlay_paint            # write the overlay for its current mode
+    then:
+      - lambda: |-
+          if (id(vol_overlay_mode) == 0) {
+            float v = id(vol_level).state;
+            if (std::isnan(v)) { lv_label_set_text(id(vol_overlay_val), "--"); return; }
+            char b[8];
+            snprintf(b, sizeof(b), "%d", (int) lroundf(v * 100.0f));
+            lv_label_set_text(id(vol_overlay_val), b);
+          } else {
+            const std::string &st = id(enc_play_state).state;
+            if (st == "playing") lv_label_set_text(id(vol_overlay_val), "Playing");
+            else if (st == "paused" || st == "idle" || st == "on") lv_label_set_text(id(vol_overlay_val), "Paused");
+          }
   - id: vol_overlay_show             # show the volume, hide it a moment after the last click
     mode: restart
     then:
@@ -91,9 +122,9 @@ lvgl:
     widgets:
       - obj:                         # bottom right, level with the now-playing row; card-coloured so it reads over any tab
           id: vol_overlay
-          x: 680
+          x: 640
           y: 424
-          width: 100
+          width: 140
           height: 32
           hidden: true
           clickable: false
