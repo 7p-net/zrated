@@ -3,8 +3,15 @@
 #  Turn: house speaker volume up / down (ent_script_volume_up / _down).
 #  Push: play / pause (ent_media_player).
 #  Wiring (carried over from the original 4.3" panel): A = GPIO11, B = GPIO12,
-#  push button on CH422G IO4 (active low). Only on panels that have one fitted.
+#  push button on CH422G IO4 (active low). Included by hw/s3-hw-waveshare-4-3b.yaml,
+#  so every 4.3" panel has it. A house without these scripts or a player keeps
+#  the defaults below; turning the knob then does nothing useful.
 # =============================================================================
+
+substitutions:
+  ent_script_volume_up: script.volume_up
+  ent_script_volume_down: script.volume_down
+  ent_media_player: media_player.none
 
 sensor:
   - platform: rotary_encoder

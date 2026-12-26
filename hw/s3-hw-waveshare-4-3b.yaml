@@ -3,7 +3,8 @@
 #  800x480 RGB panel, GT911 touch, CH422G IO expander (display reset/enable,
 #  touch reset), backlight PWM on GPIO44 (inverted). 8 MB flash, octal PSRAM.
 #  Values carried over from zrated-scene-controller, which runs on these boards.
-#  The optional encoder and piezo on the SD header are not used.
+#  Includes the volume encoder on the SD header (hw/s3-encoder-volume.yaml) on
+#  every 4.3" panel; a panel without a knob fitted simply never sees it turn.
 # =============================================================================
 
 substitutions:
@@ -19,6 +20,9 @@ esp32:
       CONFIG_ESP32S3_DATA_CACHE_64KB: "y"
       CONFIG_SPIRAM_FETCH_INSTRUCTIONS: "y"
       CONFIG_SPIRAM_RODATA: "y"
+
+packages:
+  encoder: !include s3-encoder-volume.yaml     # every 4.3" panel has the volume encoder
 
 psram:
   mode: octal

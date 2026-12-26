@@ -19,7 +19,6 @@ packages:
   # ---- platform and hardware
   platform: !include ../platform/s3-core.yaml
   hw: !include ../hw/s3-hw-waveshare-4-3b.yaml
-  # encoder: !include ../hw/s3-encoder-volume.yaml   # only if a volume knob is fitted
   # ---- shared functions (common/)
   screensaver: !include ../common/screensaver.yaml
   display_power: !include ../common/display-power.yaml
