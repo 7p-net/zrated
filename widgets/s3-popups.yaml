@@ -89,7 +89,7 @@ lvgl:
                 x: 82
                 y: 104
                 width: 72
-                height: 220
+                height: 292                # to the panel's bottom margin (no Turn off button: tap the light to toggle)
                 min_value: 1
                 max_value: 100
                 value: 50
@@ -116,26 +116,6 @@ lvgl:
                       data:
                         entity_id: !lambda 'return id(pop_entity);'
                         brightness_pct: !lambda 'return (int) lv_slider_get_value(id(dim_slider));'
-            - button:
-                x: 16
-                y: 344
-                width: 204
-                height: 52
-                styles: st_btn
-                pressed:
-                  bg_color: ${c_press}
-                on_click:
-                  - homeassistant.action:
-                      action: light.turn_off
-                      data:
-                        entity_id: !lambda 'return id(pop_entity);'
-                  - script.execute: pop_close
-                widgets:
-                  - label:
-                      align: CENTER
-                      text: Turn off
-                      text_font: f_16
-                      text_color: ${c_soft}
       - obj:
           id: cov_panel
           x: 556
