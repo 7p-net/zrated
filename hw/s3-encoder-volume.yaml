@@ -132,6 +132,7 @@ script:
             char b[8];
             snprintf(b, sizeof(b), "%d", p);
             lv_label_set_text(id(vol_overlay_val), b);
+            lv_obj_set_style_base_dir(id(vol_line), LV_BASE_DIR_RTL, 0);   // 0 at the right: the line grows leftward from under the number
             lv_bar_set_value(id(vol_line), p, LV_ANIM_OFF);
           } else {
             const std::string &st = id(enc_play_state).state;
