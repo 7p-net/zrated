@@ -13,13 +13,13 @@ substitutions:
   c_card: '0x10304A'             # cards
   c_line: '0x24485F'             # rules and dividers
   # ---- buttons
-  c_key: '0x1C4058'              # button face
+  c_key: '0x26506E'              # button face, top of its gradient
   c_key_line: '0x2E5470'         # button border
-  c_btn_top: '0x1C4058'          # the same, by the names common/ uses
-  c_btn_bot: '0x16344A'
+  c_btn_top: '0x26506E'          # the same, by the names common/ uses
+  c_btn_bot: '0x173550'          # button face, bottom of its gradient
   c_btn_border: '0x2E5470'
-  c_press: '0x2B5573'            # pressed: a step lighter than the face
-  c_lit: '0x1C4058'              # a lit button keeps its face (no coloured fills)
+  c_press: '0x33627F'            # pressed: a step lighter than the face
+  c_lit: '0x26506E'              # a lit button keeps its face (no coloured fills)
   c_lit_line: '0x2E5470'
   # ---- text: values and the selected option white, names gray
   c_text: '0xF2F6FA'             # values, selected option

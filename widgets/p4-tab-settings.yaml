@@ -91,6 +91,8 @@ lvgl:
                   height: 52
                   styles: st_plain
                   bg_color: ${c_btn_top}
+                  bg_grad_color: ${c_btn_bot}
+                  bg_grad_dir: VER
                   bg_opa: COVER
                   border_color: ${c_btn_border}
                   border_width: 1
@@ -169,6 +171,8 @@ lvgl:
                   height: 52
                   styles: st_plain
                   bg_color: ${c_btn_top}
+                  bg_grad_color: ${c_btn_bot}
+                  bg_grad_dir: VER
                   bg_opa: COVER
                   border_color: ${c_btn_border}
                   border_width: 1
@@ -247,6 +251,8 @@ lvgl:
                   height: 52
                   styles: st_plain
                   bg_color: ${c_btn_top}
+                  bg_grad_color: ${c_btn_bot}
+                  bg_grad_dir: VER
                   bg_opa: COVER
                   border_color: ${c_btn_border}
                   border_width: 1
@@ -325,6 +331,8 @@ lvgl:
                   height: 52
                   styles: st_plain
                   bg_color: ${c_btn_top}
+                  bg_grad_color: ${c_btn_bot}
+                  bg_grad_dir: VER
                   bg_opa: COVER
                   border_color: ${c_btn_border}
                   border_width: 1
@@ -403,6 +411,8 @@ lvgl:
                   height: 52
                   styles: st_plain
                   bg_color: ${c_btn_top}
+                  bg_grad_color: ${c_btn_bot}
+                  bg_grad_dir: VER
                   bg_opa: COVER
                   border_color: ${c_btn_border}
                   border_width: 1
@@ -481,6 +491,8 @@ lvgl:
                   height: 52
                   styles: st_plain
                   bg_color: ${c_btn_top}
+                  bg_grad_color: ${c_btn_bot}
+                  bg_grad_dir: VER
                   bg_opa: COVER
                   border_color: ${c_btn_border}
                   border_width: 1
@@ -575,6 +587,8 @@ lvgl:
                   height: 48
                   styles: st_plain
                   bg_color: ${c_btn_top}
+                  bg_grad_color: ${c_btn_bot}
+                  bg_grad_dir: VER
                   bg_opa: COVER
                   border_color: ${c_btn_border}
                   border_width: 1
@@ -653,6 +667,8 @@ lvgl:
                   height: 48
                   styles: st_plain
                   bg_color: ${c_btn_top}
+                  bg_grad_color: ${c_btn_bot}
+                  bg_grad_dir: VER
                   bg_opa: COVER
                   border_color: ${c_btn_border}
                   border_width: 1

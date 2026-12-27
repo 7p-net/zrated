@@ -31,6 +31,8 @@ lvgl:
                   height: 60
                   styles: st_plain
                   bg_color: ${c_key}
+                  bg_grad_color: ${c_btn_bot}
+                  bg_grad_dir: VER
                   bg_opa: COVER
                   border_color: ${c_key_line}
                   border_width: 1
