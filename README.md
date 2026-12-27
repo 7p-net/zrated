@@ -130,6 +130,18 @@ Home Assistant address is kept out of this repo on purpose.
    pointed at the old names:
    - the panel's own entities, now `*.zrated_office_c10_*`
      (e.g. `media_player.zrated_office_c10_speaker`)
-   - the notification action, now `esphome.zrated_office_c10_notification_show`
+   - the panel in the HA notification automation
+     (`esphome.zrated_office_c10_ha_notify` / `_ha_notify_clear`)
 4. After a push to this repo, ESPHome can take up to 5 minutes (`refresh`)
-   to see it. To pick it up at once, set `refresh: 0s` for one build.
+   to see it. Use `refresh: 0s` so every install fetches the latest code.
+
+## Notifications
+
+Messages reach the panels only as Home Assistant persistent notifications.
+The HA automation "Display - Panels show HA notifications" sends each one to
+every panel (`esphome.<panel>_ha_notify`) and clears it on every panel when it
+is dismissed (`esphome.<panel>_ha_notify_clear`). A panel's gear turns green
+while one waits. An id starting with `*` (for example `*hvac`, `*leak`) is an
+alert: it also pops up at once, wakes the screen and plays the chime; any
+other id waits for a long press on the green gear. Dismiss on any panel
+dismisses it in HA, which clears it everywhere.
