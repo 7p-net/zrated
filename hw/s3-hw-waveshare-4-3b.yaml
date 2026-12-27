@@ -4,7 +4,8 @@
 #  touch reset), backlight PWM on GPIO44 (inverted). 8 MB flash, octal PSRAM.
 #  Values carried over from zrated-scene-controller, which runs on these boards.
 #  Includes the volume encoder on the SD header (hw/s3-encoder-volume.yaml) on
-#  every 4.3" panel; a panel without a knob fitted simply never sees it turn.
+#  every 4.3" panel, and the piezo chime (hw/s3-piezo.yaml); a panel without
+#  a knob or piezo fitted simply never sees it turn or stays silent.
 # =============================================================================
 
 substitutions:
@@ -23,6 +24,7 @@ esp32:
 
 packages:
   encoder: !include s3-encoder-volume.yaml     # every 4.3" panel has the volume encoder
+  piezo: !include s3-piezo.yaml                # and the piezo chime (SD pin 7, GPIO13)
 
 psram:
   mode: octal

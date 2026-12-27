@@ -1,0 +1,36 @@
+# =============================================================================
+#  hw/s3-piezo.yaml  -  passive piezo on the 4.3B's SD header
+#  Plays the notification chime (common/alerts.yaml play_chime) as an RTTTL
+#  tune. Wiring (carried over from the original 4.3" panel): piezo + on SD
+#  pin 7 = GPIO13, piezo - on SD pin 6 (GND). GPIO13 needs real PWM, which is
+#  why the encoder's push button sits on the CH422G instead. Included by
+#  hw/s3-hw-waveshare-4-3b.yaml, so every 4.3" panel has it; a panel without
+#  a piezo fitted simply stays silent.
+# =============================================================================
+
+substitutions:
+  cfg_piezo_pin: GPIO13
+  cfg_piezo_chime: "chime:d=8,o=6,b=160:c,e,g,4c7,p,g,4c7"    # RTTTL
+
+output:
+  - platform: ledc
+    id: piezo_out
+    pin: ${cfg_piezo_pin}
+
+rtttl:
+  id: piezo_player
+  output: piezo_out
+
+script:
+  - id: !extend play_chime
+    then:
+      - if:
+          condition:
+            rtttl.is_playing:
+              id: piezo_player
+          then:
+            - rtttl.stop:
+                id: piezo_player
+      - rtttl.play:
+          id: piezo_player
+          rtttl: ${cfg_piezo_chime}

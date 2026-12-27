@@ -2,7 +2,7 @@
 #  common/alerts.yaml  -  HA notifications on the panel
 #  Messages reach a panel only as Home Assistant persistent notifications.
 #  play_chime is filled in by the panel's sound file (common/speaker.yaml or
-#  common/piezo.yaml); the Test Notification Chime button plays it.
+#  hw/s3-piezo.yaml); the Test Notification Chime button plays it.
 #  HA persistent notifications: esphome.<device>_ha_notify(notification_id,
 #  title, message) turns the gear green. An id starting with * (e.g. *hvac,
 #  *leak) is an alert: it also pops up at once, wakes the screen and plays
@@ -105,7 +105,7 @@ script:
                 id(notif_showing) = false;
                 id(notif_pending) = false;
             - script.execute: conn_changed
-  # filled in by the panel's sound file (common/speaker.yaml, common/piezo.yaml)
+  # filled in by the panel's sound file (common/speaker.yaml, hw/s3-piezo.yaml)
   - id: play_chime
     mode: restart
     then:
