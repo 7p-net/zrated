@@ -6,11 +6,22 @@
 #  15 s without a touch. Include once, from the layout, before the tabs.
 #  Scripts: open_dim(entity, title, pct), open_cover(entity, title),
 #           open_fan(entity, title, level 0 off .. 3 high), pop_close
+#  The volume knob drives an open pop-up (knob_target): brightness 5 % a
+#  click, fan one speed a click, shade clockwise open / counter-clockwise
+#  close. A push closes the brightness and fan pop-ups and stops a shade.
+#  Light and fan changes are sent once the knob rests for cfg_knob_settle.
 # =============================================================================
+
+substitutions:
+  cfg_knob_settle: 300ms          # pause before a knob change is sent to HA
+  cfg_knob_step: '5'              # brightness % per knob click
 
 globals:
   - id: pop_entity
     type: std::string
+  - id: fan_level                 # the fan pop-up's speed: 0 off .. 3 high
+    type: int
+    initial_value: '0'
 
 lvgl:
   top_layer:
@@ -430,6 +441,7 @@ lvgl:
 script:
   - id: pop_close
     then:
+      - lambda: 'id(knob_target) = 0;'
       - lvgl.widget.hide: [pop_scrim, dim_panel, cov_panel, fan_panel]
   - id: open_dim
     parameters:
@@ -445,6 +457,7 @@ script:
           char b[8];
           snprintf(b, sizeof(b), "%d%%", pct);
           lv_label_set_text(id(dim_pct), b);
+          id(knob_target) = 1;
       - lvgl.widget.show: [pop_scrim, dim_panel]
   - id: open_cover
     parameters:
@@ -454,6 +467,7 @@ script:
       - lambda: |-
           id(pop_entity) = entity;
           lv_label_set_text(id(cov_title), title.c_str());
+          id(knob_target) = 2;
       - lvgl.widget.show: [pop_scrim, cov_panel]
   - id: open_fan
     parameters:
@@ -468,4 +482,90 @@ script:
           for (int i = 0; i < 4; i++) {
             if (i == level) lv_obj_add_state(b[i], LV_STATE_CHECKED); else lv_obj_remove_state(b[i], LV_STATE_CHECKED);
           }
+          id(fan_level) = level < 0 ? 0 : level > 3 ? 3 : level;
+          id(knob_target) = 3;
       - lvgl.widget.show: [pop_scrim, fan_panel]
+  # ---- the volume knob on an open pop-up
+  - id: !extend knob_turn
+    then:
+      - lambda: 'lv_display_trigger_activity(NULL);'   # a click counts as a touch: keeps the pop-up and the screen awake
+      - if:
+          condition:
+            lambda: 'return id(knob_target) == 1;'
+          then:
+            - lambda: |-
+                int v = (int) lv_slider_get_value(id(dim_slider)) + dir * ${cfg_knob_step};
+                v = v < 1 ? 1 : v > 100 ? 100 : v;
+                lv_slider_set_value(id(dim_slider), v, LV_ANIM_OFF);
+                char b[8];
+                snprintf(b, sizeof(b), "%d%%", v);
+                lv_label_set_text(id(dim_pct), b);
+            - script.execute: knob_send_dim
+      - if:
+          condition:
+            lambda: 'return id(knob_target) == 2;'
+          then:
+            - if:
+                condition:
+                  lambda: 'return dir > 0;'
+                then:
+                  - homeassistant.action:
+                      action: cover.open_cover
+                      data:
+                        entity_id: !lambda 'return id(pop_entity);'
+                else:
+                  - homeassistant.action:
+                      action: cover.close_cover
+                      data:
+                        entity_id: !lambda 'return id(pop_entity);'
+      - if:
+          condition:
+            lambda: 'return id(knob_target) == 3;'
+          then:
+            - lambda: |-
+                int l = id(fan_level) + dir;
+                id(fan_level) = l < 0 ? 0 : l > 3 ? 3 : l;
+                lv_obj_t *b[] = {id(fan_off), id(fan_lo), id(fan_med), id(fan_hi)};
+                for (int i = 0; i < 4; i++) {
+                  if (i == id(fan_level)) lv_obj_add_state(b[i], LV_STATE_CHECKED); else lv_obj_remove_state(b[i], LV_STATE_CHECKED);
+                }
+            - script.execute: knob_send_fan
+  - id: !extend knob_push
+    then:
+      - if:
+          condition:
+            lambda: 'return id(knob_target) == 2;'
+          then:
+            - homeassistant.action:
+                action: cover.stop_cover
+                data:
+                  entity_id: !lambda 'return id(pop_entity);'
+          else:
+            - script.execute: pop_close
+  - id: knob_send_dim             # send the brightness once the knob rests
+    mode: restart
+    then:
+      - delay: ${cfg_knob_settle}
+      - homeassistant.action:
+          action: light.turn_on
+          data:
+            entity_id: !lambda 'return id(pop_entity);'
+            brightness_pct: !lambda 'return (int) lv_slider_get_value(id(dim_slider));'
+  - id: knob_send_fan             # send the fan speed once the knob rests
+    mode: restart
+    then:
+      - delay: ${cfg_knob_settle}
+      - if:
+          condition:
+            lambda: 'return id(fan_level) == 0;'
+          then:
+            - homeassistant.action:
+                action: fan.turn_off
+                data:
+                  entity_id: !lambda 'return id(pop_entity);'
+          else:
+            - homeassistant.action:
+                action: fan.set_percentage
+                data:
+                  entity_id: !lambda 'return id(pop_entity);'
+                  percentage: !lambda 'return id(fan_level) == 1 ? 33 : id(fan_level) == 2 ? 66 : 100;'

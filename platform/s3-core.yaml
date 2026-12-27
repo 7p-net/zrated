@@ -92,6 +92,9 @@ globals:
   - id: notif_pending             # an HA notification waits: gear green (common/alerts.yaml sets it)
     type: bool
     initial_value: 'false'
+  - id: knob_target               # what the volume knob drives: 0 volume, otherwise an open pop-up (widgets/s3-popups.yaml)
+    type: int
+    initial_value: '0'
 
 button:
   - platform: restart
@@ -259,6 +262,14 @@ font:
     glyphs: ["\U000F009E"]
 
 script:
+  - id: knob_turn                 # the knob turned while knob_target != 0; widgets/s3-popups.yaml adds to it
+    parameters:
+      dir: int                    # +1 clockwise, -1 counter-clockwise
+    then:
+      - logger.log: Knob turned
+  - id: knob_push                 # the knob pushed while knob_target != 0
+    then:
+      - logger.log: Knob pushed
   - id: gear_hold                # long press on the gear; common/alerts.yaml adds to it
     then:
       - logger.log: Gear held

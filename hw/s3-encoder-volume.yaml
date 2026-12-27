@@ -2,6 +2,8 @@
 #  hw/s3-encoder-volume.yaml  -  rotary encoder on the 4.3B's SD header
 #  Turn: house speaker volume up / down (ent_script_volume_up / _down).
 #  Push: play / pause (ent_media_player).
+#  While a pop-up is open (light brightness, fan speed, shade) the knob drives
+#  it instead: see widgets/s3-popups.yaml.
 #  While turning, the player's volume shows bottom right ("22"), right-aligned
 #  on the Home screen's last row, opposite the now-playing title, and a thin
 #  gold line along the bottom of the card grows with it; both go
@@ -43,19 +45,35 @@ sensor:
     publish_initial_value: false
     internal: true
     on_clockwise:
-      - lambda: 'id(vol_overlay_mode) = 0; id(vol_overlay_paint).execute();'
-      - script.execute: vol_overlay_show
-      - homeassistant.action:
-          action: script.turn_on
-          data:
-            entity_id: ${ent_script_volume_up}
+      - if:
+          condition:
+            lambda: 'return id(knob_target) != 0;'     # a pop-up is open: the knob drives it
+          then:
+            - script.execute:
+                id: knob_turn
+                dir: 1
+          else:
+            - lambda: 'id(vol_overlay_mode) = 0; id(vol_overlay_paint).execute();'
+            - script.execute: vol_overlay_show
+            - homeassistant.action:
+                action: script.turn_on
+                data:
+                  entity_id: ${ent_script_volume_up}
     on_anticlockwise:
-      - lambda: 'id(vol_overlay_mode) = 0; id(vol_overlay_paint).execute();'
-      - script.execute: vol_overlay_show
-      - homeassistant.action:
-          action: script.turn_on
-          data:
-            entity_id: ${ent_script_volume_down}
+      - if:
+          condition:
+            lambda: 'return id(knob_target) != 0;'     # a pop-up is open: the knob drives it
+          then:
+            - script.execute:
+                id: knob_turn
+                dir: -1
+          else:
+            - lambda: 'id(vol_overlay_mode) = 0; id(vol_overlay_paint).execute();'
+            - script.execute: vol_overlay_show
+            - homeassistant.action:
+                action: script.turn_on
+                data:
+                  entity_id: ${ent_script_volume_down}
 
   - platform: homeassistant          # the player's volume, 0..1, for the overlay
     id: vol_level
@@ -78,16 +96,22 @@ binary_sensor:
       - delayed_on: 20ms
       - delayed_off: 20ms
     on_press:
-      - lambda: |-
-          // show what the push will do at once; the player's reply then confirms it
-          id(vol_overlay_mode) = 1;
-          lv_obj_set_hidden(id(vol_line), true);
-          lv_label_set_text(id(vol_overlay_val), id(enc_play_state).state == "playing" ? "Paused" : "Playing");
-      - script.execute: vol_overlay_show
-      - homeassistant.action:
-          action: media_player.media_play_pause
-          data:
-            entity_id: ${ent_media_player}
+      - if:
+          condition:
+            lambda: 'return id(knob_target) != 0;'     # a pop-up is open: the push is for it
+          then:
+            - script.execute: knob_push
+          else:
+            - lambda: |-
+                // show what the push will do at once; the player's reply then confirms it
+                id(vol_overlay_mode) = 1;
+                lv_obj_set_hidden(id(vol_line), true);
+                lv_label_set_text(id(vol_overlay_val), id(enc_play_state).state == "playing" ? "Paused" : "Playing");
+            - script.execute: vol_overlay_show
+            - homeassistant.action:
+                action: media_player.media_play_pause
+                data:
+                  entity_id: ${ent_media_player}
 
 text_sensor:
   - platform: homeassistant          # the player's state, for Playing / Paused after a push
