@@ -3,9 +3,10 @@
 #  Turn: house speaker volume up / down (ent_script_volume_up / _down).
 #  Push: play / pause (ent_media_player).
 #  While turning, the player's volume shows bottom right ("22"), right-aligned
-#  on the Home screen's last row, opposite the now-playing title; it fades
-#  out cfg_vol_overlay_ms after the last click. A push shows "Playing" or
-#  "Paused" in the same place.
+#  on the Home screen's last row, opposite the now-playing title, and a thin
+#  gold line along the bottom of the card grows with it; both go
+#  cfg_vol_overlay_ms after the last click. A push shows "Playing" or
+#  "Paused" in the number's place, without the line.
 #  Wiring (carried over from the original 4.3" panel): A = GPIO11, B = GPIO12,
 #  push button on CH422G IO4 (active low). Included by hw/s3-hw-waveshare-4-3b.yaml,
 #  so every 4.3" panel has it. A house without these scripts or a player keeps
@@ -80,6 +81,7 @@ binary_sensor:
       - lambda: |-
           // show what the push will do at once; the player's reply then confirms it
           id(vol_overlay_mode) = 1;
+          lv_obj_set_hidden(id(vol_line), true);
           lv_label_set_text(id(vol_overlay_val), id(enc_play_state).state == "playing" ? "Paused" : "Playing");
       - script.execute: vol_overlay_show
       - homeassistant.action:
@@ -102,9 +104,11 @@ script:
           if (id(vol_overlay_mode) == 0) {
             float v = id(vol_level).state;
             if (std::isnan(v)) { lv_label_set_text(id(vol_overlay_val), "--"); return; }
+            int p = (int) lroundf(v * 100.0f);
             char b[8];
-            snprintf(b, sizeof(b), "%d", (int) lroundf(v * 100.0f));
+            snprintf(b, sizeof(b), "%d", p);
             lv_label_set_text(id(vol_overlay_val), b);
+            lv_bar_set_value(id(vol_line), p, LV_ANIM_OFF);
           } else {
             const std::string &st = id(enc_play_state).state;
             if (st == "playing") lv_label_set_text(id(vol_overlay_val), "Playing");
@@ -113,13 +117,35 @@ script:
   - id: vol_overlay_show             # show the volume, hide it a moment after the last click
     mode: restart
     then:
-      - lambda: 'lv_obj_set_hidden(id(vol_overlay), false);'
+      - lambda: |-
+          lv_obj_set_hidden(id(vol_overlay), false);
+          lv_obj_set_hidden(id(vol_line), id(vol_overlay_mode) != 0);   // the line only for volume
       - delay: ${cfg_vol_overlay_ms}
-      - lambda: 'lv_obj_set_hidden(id(vol_overlay), true);'
+      - lambda: |-
+          lv_obj_set_hidden(id(vol_overlay), true);
+          lv_obj_set_hidden(id(vol_line), true);
 
 lvgl:
   top_layer:
     widgets:
+      - bar:                         # thin gold line along the bottom of the cards, kept clear of their rounded corners
+          id: vol_line
+          x: 18
+          y: 470
+          width: 764
+          height: 4
+          min_value: 0
+          max_value: 100
+          value: 0
+          hidden: true
+          clickable: false
+          radius: 2
+          bg_color: ${c_line}
+          bg_opa: COVER
+          indicator:
+            bg_color: ${c_gold}
+            bg_opa: ${cfg_active_opa_pct}
+            radius: 2
       - obj:                         # bottom right, level with the now-playing row; card-coloured so it reads over any tab
           id: vol_overlay
           x: 640
