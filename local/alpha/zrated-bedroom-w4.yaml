@@ -1,6 +1,6 @@
 # =============================================================================
 #  local/alpha/zrated-bedroom-w4.yaml  -  the ESPHome dashboard file for the
-#  alpha bedroom 4.3" Waveshare panel (was zrated-bedroom, old montana repository)
+#  alpha bedroom 4.3" Waveshare panel (was zrated-bedroom)
 #  In ESPHome: create a new device file named zrated-bedroom-w4.yaml (or paste
 #  over it if it already has that name), install, then delete the old file.
 #  Everything else comes from github.com/7p-net/zrated; only secrets and the

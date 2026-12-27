@@ -1,8 +1,8 @@
 # =============================================================================
 #  local/alpha/zrated-office-c10.yaml  -  the ESPHome dashboard file for the alpha
-#  office 10" CrowPanel (was montana-panel, from the old montana repository)
+#  office 10" CrowPanel
 #  In ESPHome: create a new device file named zrated-office-c10.yaml, paste
-#  this in, install, then delete montana-panel.yaml.
+#  this in, install, then delete the panel's old file.
 #  Everything else comes from github.com/7p-net/zrated; only secrets and the
 #  Home Assistant address live here.
 #  secrets.yaml needs: wifi_ssid, wifi_password, api_key,
@@ -33,7 +33,7 @@ wifi:
   password: !secret wifi_password
   # First install after the rename only: reach the panel at its old name,
   # then delete this line.
-  use_address: montana-panel.local
+  use_address: <current-device-name>.local   # the name the panel runs under now
 
 api:
   encryption:
