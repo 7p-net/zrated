@@ -480,12 +480,30 @@ script:
           int mins = (int) roundf(n(id(pr_n_left).state) * 60.0f);   // sensor reports hours
           snprintf(b, sizeof(b), "%dh %02dm", mins / 60, mins % 60);
           lv_label_set_text(id(pr_left), b);
-          // end_time arrives as an ISO timestamp, for example 2026-12-10 12:34:00-05:00
+          // end_time arrives from HA as an ISO timestamp in UTC (2026-12-29T21:31:00+00:00):
+          // turn it into seconds, then into the panel's local time. If it can't be read, use now + remaining.
           std::string e = id(pr_s_end).state;
-          int hh = -1, mm = 0;
-          if (e.size() >= 16) { hh = atoi(e.substr(11, 2).c_str()); mm = atoi(e.substr(14, 2).c_str()); }
-          if (hh < 0) snprintf(b, sizeof(b), "--");
-          else snprintf(b, sizeof(b), "%d:%02d %s", hh % 12 == 0 ? 12 : hh % 12, mm, hh < 12 ? "AM" : "PM");
+          time_t end = 0;
+          int Y, Mo, D, h, mi, sec = 0;
+          if (e.size() >= 16 && sscanf(e.c_str(), "%d-%d-%d%*c%d:%d:%d", &Y, &Mo, &D, &h, &mi, &sec) >= 5) {
+            int off = 0;                                   // the timestamp's own UTC offset, in seconds
+            size_t z = e.find_first_of("+-", 19);
+            if (z != std::string::npos && e.size() >= z + 6)
+              off = (e[z] == '-' ? -1 : 1) * (atoi(e.substr(z + 1, 2).c_str()) * 3600 + atoi(e.substr(z + 4, 2).c_str()) * 60);
+            int y = Y - (Mo <= 2);                         // days since 1970-01-01 (civil calendar)
+            int era = (y >= 0 ? y : y - 399) / 400, yoe = y - era * 400;
+            int doy = (153 * (Mo + (Mo > 2 ? -3 : 9)) + 2) / 5 + D - 1;
+            long days = (long) era * 146097 + yoe * 365 + yoe / 4 - yoe / 100 + doy - 719468;
+            end = (time_t) (days * 86400L + h * 3600 + mi * 60 + sec - off);
+          }
+          auto now = id(ha_time).now();
+          if (end <= 0 && now.is_valid() && mins > 0) end = now.timestamp + mins * 60;
+          if (end <= 0) snprintf(b, sizeof(b), "--");
+          else {
+            ESPTime t = ESPTime::from_epoch_local(end);
+            int hh = t.hour, mm = t.minute;
+            snprintf(b, sizeof(b), "%d:%02d %s", hh % 12 == 0 ? 12 : hh % 12, mm, hh < 12 ? "AM" : "PM");
+          }
           lv_label_set_text(id(pr_end), b);
           lv_label_set_text(id(pr_stage), pretty(id(pr_s_stage).state).c_str());
           snprintf(b, sizeof(b), "%.0f / %.0f\xC2\xB0", n(id(pr_n_noz).state), n(id(pr_n_nozt).state));
