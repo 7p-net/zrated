@@ -1,0 +1,32 @@
+# =============================================================================
+#  devices/zrated-bedroom-c7.yaml  -  house beacon, bedroom, CrowPanel 7"
+#  What this panel is made of. The ESPHome file on the device includes only this
+#  file (from GitHub) plus its secrets. Order matters: platform first, the common
+#  functions in the order shown (it sets which pop-up draws on top), house last.
+# =============================================================================
+
+substitutions:
+  device_name: zrated-bedroom-c7
+  cfg_clock_24h: 'true'            # 24 h clock (tab bar and screensaver)
+  cfg_location: Bedroom
+  friendly_name: zrated-bedroom-c7
+  # HA builds this from the friendly name; confirm it after the first connect
+  ent_self_media_player: media_player.zrated_bedroom_c7_speaker
+
+packages:
+  # ---- platform and hardware
+  platform: !include ../platform/p4-core.yaml
+  hw: !include ../hw/p4-hw-crowpanel-7.yaml
+  audio: !include ../hw/p4-audio-v1.yaml
+  battery: !include ../hw/p4-battery.yaml    # STC8 battery; its Device-card row hides itself if the board has none
+  # ---- shared functions (common/)
+  popups: !include ../common/popups.yaml
+  alerts: !include ../common/alerts.yaml
+  speaker: !include ../common/speaker.yaml
+  screensaver: !include ../common/screensaver.yaml
+  display_power: !include ../common/display-power.yaml
+  boot: !include ../common/boot.yaml
+  home_return: !include ../common/home-return.yaml
+  # ---- this panel's screens, then the house's entity ids and theme (last: overrides defaults)
+  layout: !include ../houses/beacon/layout-p4-7.yaml
+  house: !include ../houses/beacon/house.yaml

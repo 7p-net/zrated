@@ -15,6 +15,7 @@ Internal reference for the Z-Rated wall panels: ESPHome + LVGL touch panels that
 | `zrated-living-w4` | beacon | Waveshare 4.3B | builds from this repo |
 | `zrated-test-w4` | beacon | Waveshare 4.3B | builds from this repo; the panel to try changes on first |
 | `zrated-office-c7` | beacon | CrowPanel 7", audio V1, battery | builds from this repo (HA still lists its pre-rename build until reinstalled) |
+| `zrated-bedroom-c7` | beacon | CrowPanel 7", audio V1, battery | new panel; first install over USB |
 | `zrated-office-c10` | alpha | CrowPanel 10", audio V1, battery | ready to flash from `devices/alpha/` (renamed; first install needs `use_address`) |
 | `zrated-bedroom-w4` | alpha | Waveshare 4.3B | ready to flash from `devices/alpha/` (renamed from `zrated-bedroom`) |
 
