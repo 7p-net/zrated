@@ -21,7 +21,7 @@ packages:
     username: !secret github_user
     password: !secret github_token
     files: [devices/alpha/zrated-bedroom-w4.yaml]
-    refresh: 300s        # "always" while testing a fresh push
+    refresh: 0s          # always build the latest push (the Update button relies on it)
 
 wifi:
   ssid: !secret wifi_ssid

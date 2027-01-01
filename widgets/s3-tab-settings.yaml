@@ -229,7 +229,7 @@ lvgl:
               - button:
                   x: 16
                   y: 344
-                  width: 354
+                  width: 171
                   height: 52
                   styles: st_btn
                   pressed:
@@ -250,6 +250,35 @@ lvgl:
                         text_color: ${c_soft}
                     - label:
                         text: Restart
+                        text_font: f_16
+                        text_color: ${c_soft}
+              - button:
+                  x: 199
+                  y: 344
+                  width: 171
+                  height: 52
+                  styles: st_btn
+                  pressed:
+                    bg_color: ${c_press}
+                  on_short_click:
+                    - script.execute: fw_update_hint
+                  on_long_press:
+                    - script.execute: fw_update
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_main: CENTER
+                    flex_align_cross: CENTER
+                    flex_align_track: CENTER
+                    pad_column: 8
+                  widgets:
+                    - label:
+                        text: "\U000F06B0"
+                        text_font: mdi_20
+                        text_color: ${c_soft}
+                    - label:
+                        id: set_upd_lbl
+                        text: Update
                         text_font: f_16
                         text_color: ${c_soft}
 

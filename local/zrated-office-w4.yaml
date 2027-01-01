@@ -15,7 +15,7 @@ packages:
     url: https://github.com/7p-net/zrated
     ref: main
     files: [devices/zrated-office-w4.yaml]
-    refresh: 300s        # "always" while testing a fresh push
+    refresh: 0s          # always build the latest push (the Update button relies on it)
 
 wifi:
   ssid: !secret wifi_ssid

@@ -38,6 +38,7 @@ substitutions:
 
 packages:
   theme: !include ../themes/graphite.yaml   # default theme; a house picks its own in house.yaml
+  fw_update: !include ../common/fw-update.yaml   # Settings: hold Update to rebuild and install this panel
 
 esphome:
   name: ${device_name}
@@ -273,6 +274,7 @@ font:
     bpp: 4
     glyphs:
       - "\U000F040A"
+      - "\U000F06B0"           # update
       - "\U000F0709"
       - "\U000F009E"
       - "\U000F012A"

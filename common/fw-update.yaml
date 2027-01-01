@@ -1,0 +1,42 @@
+# =============================================================================
+#  common/fw-update.yaml  -  Update button (Settings, Device card)
+#  Hold Update: Home Assistant asks the ESPHome Device Builder to compile this
+#  panel's config from the latest code and install it over the air. The panel
+#  restarts on the new firmware when the job is done (a few minutes).
+#  A short tap only shows "Hold to update", so a brush can't start a build.
+#
+#  HA side (once, in configuration.yaml; see README "Update button"):
+#    rest_command.zrated_install  POSTs the Device Builder's "install" tool.
+#  cfg_builder_file: this panel's file name in the Device Builder. Defaults to
+#  <device_name>.yaml; a panel whose file is named otherwise sets it in its
+#  local file.
+#  Loaded by platform/s3-core.yaml and platform/p4-core.yaml: every panel has it.
+#  The settings screens draw the button (label id set_upd_lbl).
+# =============================================================================
+
+substitutions:
+  cfg_builder_file: ${device_name}.yaml
+  cfg_update_msg_ms: 2500ms        # how long "Hold to update" shows
+
+script:
+  - id: fw_update_hint
+    mode: restart
+    then:
+      - lambda: 'lv_label_set_text(id(set_upd_lbl), "Hold to update");'
+      - delay: ${cfg_update_msg_ms}
+      - lambda: 'lv_label_set_text(id(set_upd_lbl), "Update");'
+  - id: fw_update
+    mode: single
+    then:
+      - script.stop: fw_update_hint
+      - logger.log:
+          format: "Asking HA to build and install %s"
+          args: ['"${cfg_builder_file}"']
+      - lambda: 'lv_label_set_text(id(set_upd_lbl), "Update queued");'
+      - homeassistant.action:
+          action: rest_command.zrated_install
+          data:
+            configuration: ${cfg_builder_file}
+      # the panel restarts when the install lands; if it hasn't in 15 min, reset the label
+      - delay: 15min
+      - lambda: 'lv_label_set_text(id(set_upd_lbl), "Update");'

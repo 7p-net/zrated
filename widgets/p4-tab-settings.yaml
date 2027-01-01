@@ -975,7 +975,7 @@ lvgl:
               - button:
                   x: 20
                   y: 312                  # bottom of the card; a Battery row (hw/p4-battery.yaml) sits above it at y 280
-                  width: 468
+                  width: 228
                   height: 44
                   styles: st_btn
                   radius: 12
@@ -999,6 +999,38 @@ lvgl:
                         text_color: ${c_soft}
                     - label:
                         text: Restart
+                        text_font: f_16
+                        text_color: ${c_soft}
+              - button:
+                  x: 260
+                  y: 312                  # bottom of the card; a Battery row (hw/p4-battery.yaml) sits above it at y 280
+                  width: 228
+                  height: 44
+                  styles: st_btn
+                  radius: 12
+                  scrollable: false
+                  pressed:
+                    bg_color: ${c_press}
+                    bg_opa: COVER
+                  on_short_click:
+                    - script.execute: fw_update_hint
+                  on_long_press:
+                    - script.execute: fw_update
+                  layout:
+                    type: flex
+                    flex_flow: ROW
+                    flex_align_main: CENTER
+                    flex_align_cross: CENTER
+                    flex_align_track: CENTER
+                    pad_column: 8
+                  widgets:
+                    - label:
+                        text: "\U000F06B0"
+                        text_font: mdi_20
+                        text_color: ${c_soft}
+                    - label:
+                        id: set_upd_lbl
+                        text: Update
                         text_font: f_16
                         text_color: ${c_soft}
 

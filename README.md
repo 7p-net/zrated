@@ -39,6 +39,7 @@ Both houses have a `zrated-bedroom-w4`. That is fine: each house has its own Hom
 ### 4.3" Waveshare panels (`s3`)
 - **Home:** large clock, date, a faint rule level with the gap between the two quick-button rows, weather (gold icon), High / Low with the values in white, and four **quick buttons** (the only room-specific part of a 4.3" panel): light, cover, fan, media, action or lock. Hold opens the same pop-up as on the tabs. A lock locks on a tap and unlocks only on a hold.
 - **Now playing:** while the house player plays, the last row of Home shows a gold note and the song title.
+- **Update button** in Settings: hold it and HA rebuilds and installs the panel from the latest push (see Update button).
 - **Volume knob** (rotary encoder) on every 4.3": turn for volume, push for play/pause. While a pop-up is open it drives the pop-up instead: brightness 5 % a click, fan one speed a click, shade clockwise open / counter-clockwise close (push stops); a push closes the brightness and fan pop-ups. While turning, the volume number shows bottom right and a thin gold line along the bottom of the cards grows with it; both go 2.5 s after the last click. A push shows "Playing" / "Paused" in the same place.
 - **Piezo chime** for alerts on every 4.3" (silent where no piezo is fitted).
 - **Tabs used by beacon:** Home, Lights, Shades (shades + ceiling fans), Climate, Media (art, metadata, transport, volume, stations), Scenes.
@@ -312,6 +313,51 @@ Pair it from HA: ESPHome → Settings → Send builds → Pair with a build serv
 This catches YAML, substitution and C++ errors in minutes. It does not catch layout problems or runtime behaviour, so a new screen still gets looked at on the test panel.
 
 ---
+
+## Update button
+
+Settings → Device card → **Update** (hold it; a tap only says "Hold to update").
+Home Assistant asks the ESPHome Device Builder to compile this panel's config
+from the latest push and install it over the air. The panel shows "Update
+queued" and restarts on the new firmware when the job is done. The job shows in
+the Device Builder like any install, and builds on the Mac build server when
+one is paired.
+
+How it works: the panel calls `rest_command.zrated_install`, which POSTs the
+Device Builder's own `install` tool (its MCP endpoint, `/api/mcp`) on the
+add-on's ingress port. HA reaches that port on 127.0.0.1 without a login,
+because the add-on runs on the host network and trusts loopback.
+
+Once per house, in `configuration.yaml` (then restart HA):
+
+```yaml
+rest_command:
+  zrated_install:                      # Z-Rated panels: hold Update in Settings
+    url: http://127.0.0.1:65027/api/mcp   # the add-on's ingress_port
+    method: POST
+    content_type: application/json
+    timeout: 30
+    payload: >-
+      {"jsonrpc":"2.0","id":1,"method":"tools/call",
+       "params":{"name":"install","arguments":{"configuration":"{{ configuration }}"}}}
+  zrated_builder_devices:              # lists the Device Builder's file names (for checking)
+    url: http://127.0.0.1:65027/api/mcp
+    method: POST
+    content_type: application/json
+    timeout: 30
+    payload: '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"list_devices","arguments":{}}}'
+```
+
+- **Ingress port:** `65027` is beacon's. Find a house's in Settings → Apps →
+  ESPHome Device Builder (or the Supervisor API, `ingress_port`). It survives
+  restarts and updates; reinstalling the add-on can change it.
+- **File name:** the panel sends `cfg_builder_file`, default
+  `<device_name>.yaml`. If the panel's file in the Device Builder has another
+  name, set `cfg_builder_file` in its local file's substitutions.
+- **Latest code:** the local files use `refresh: 0s`, so every build fetches
+  the repo. With a longer refresh the button can rebuild old code.
+- Needs the panel's "Allow the device to perform Home Assistant actions"
+  option on (it already is: the panels call light and media actions).
 
 ## Moving or renaming a panel
 
