@@ -323,10 +323,15 @@ queued" and restarts on the new firmware when the job is done. The job shows in
 the Device Builder like any install, and builds on the Mac build server when
 one is paired.
 
-How it works: the panel calls `rest_command.zrated_install`, which POSTs the
-Device Builder's own `install` tool (its MCP endpoint, `/api/mcp`) on the
-add-on's ingress port. HA reaches that port on 127.0.0.1 without a login,
-because the add-on runs on the host network and trusts loopback.
+How it works: the panel calls `script.zrated_update` with its device name.
+The script asks the Device Builder for its device list, finds the panel's
+config file by name (the file can be called anything, e.g. `waveshare1.yaml`),
+then POSTs the Device Builder's own `install` tool (its MCP endpoint,
+`/api/mcp`) on the add-on's ingress port. HA reaches that port on 127.0.0.1
+without a login, because the add-on runs on the host network and trusts
+loopback. If the file isn't found or the Device Builder refuses, the script
+raises an HA notification (`zrated_update_<device>`), so the gear turns green.
+`script.zrated_update` lives in HA (Settings → Scripts), created from the UI.
 
 Once per house, in `configuration.yaml` (then restart HA):
 
@@ -340,7 +345,7 @@ rest_command:
     payload: >-
       {"jsonrpc":"2.0","id":1,"method":"tools/call",
        "params":{"name":"install","arguments":{"configuration":"{{ configuration }}"}}}
-  zrated_builder_devices:              # lists the Device Builder's file names (for checking)
+  zrated_builder_devices:              # the Device Builder's device list (script.zrated_update reads it)
     url: http://127.0.0.1:65027/api/mcp
     method: POST
     content_type: application/json
@@ -351,9 +356,7 @@ rest_command:
 - **Ingress port:** `65027` is beacon's. Find a house's in Settings → Apps →
   ESPHome Device Builder (or the Supervisor API, `ingress_port`). It survives
   restarts and updates; reinstalling the add-on can change it.
-- **File name:** the panel sends `cfg_builder_file`, default
-  `<device_name>.yaml`. If the panel's file in the Device Builder has another
-  name, set `cfg_builder_file` in its local file's substitutions.
+- **File name:** found by device name, so no per-panel setting.
 - **Latest code:** the local files use `refresh: 0s`, so every build fetches
   the repo. With a longer refresh the button can rebuild old code.
 - Needs the panel's "Allow the device to perform Home Assistant actions"
